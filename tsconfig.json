@@ -12,6 +12,9 @@
     "sourceMap": true,
     "types": ["node"]
   },
+  "paths": {
+    "@mariozechner/pi-coding-agent": ["./src/@types/mariozechner__pi-coding-agent/index.d.ts"]
+  },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist", "test", "src/hooks"]
 }

@@ -14,7 +14,7 @@
 /**
  * Supported provider runtimes
  */
-export type ProviderRuntime = 'claude' | 'opencode' | 'gemini' | 'codex' | 'copilot' | 'qwen';
+export type ProviderRuntime = 'claude' | 'opencode' | 'gemini' | 'codex' | 'copilot' | 'qwen' | 'pi';
 /**
  * Expand ~ to home directory (shell doesn't expand in env vars passed to node)
  *
@@ -37,6 +37,7 @@ export declare function expandTilde(filePath: string): string;
  * ```typescript
  * getDirName('claude') // => '.claude'
  * getDirName('opencode') // => '.opencode'
+ * getDirName('pi') // => '.pi-fase'
  * ```
  */
 export declare function getDirName(runtime: ProviderRuntime): string;
@@ -52,6 +53,7 @@ export declare function getDirName(runtime: ProviderRuntime): string;
  * ```typescript
  * getConfigDirFromHome('claude') // => "'.claude'"
  * getConfigDirFromHome('opencode') // => "'.opencode'"
+ * getConfigDirFromHome('pi') // => "'.pi-fase'"
  * ```
  */
 export declare function getConfigDirFromHome(runtime: ProviderRuntime): string;
@@ -64,6 +66,7 @@ export declare function getConfigDirFromHome(runtime: ProviderRuntime): string;
  * @example
  * ```typescript
  * isValidProvider('claude') // => true
+ * isValidProvider('pi') // => true
  * isValidProvider('gpt') // => false
  * ```
  */

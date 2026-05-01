@@ -40,6 +40,7 @@ export function expandTilde(filePath) {
  * ```typescript
  * getDirName('claude') // => '.claude'
  * getDirName('opencode') // => '.opencode'
+ * getDirName('pi') // => '.pi-fase'
  * ```
  */
 export function getDirName(runtime) {
@@ -53,6 +54,8 @@ export function getDirName(runtime) {
         return '.copilot';
     if (runtime === 'qwen')
         return '.qwen';
+    if (runtime === 'pi')
+        return '.pi-fase';
     return '.claude';
 }
 /**
@@ -67,6 +70,7 @@ export function getDirName(runtime) {
  * ```typescript
  * getConfigDirFromHome('claude') // => "'.claude'"
  * getConfigDirFromHome('opencode') // => "'.opencode'"
+ * getConfigDirFromHome('pi') // => "'.pi-fase'"
  * ```
  */
 export function getConfigDirFromHome(runtime) {
@@ -82,11 +86,12 @@ export function getConfigDirFromHome(runtime) {
  * @example
  * ```typescript
  * isValidProvider('claude') // => true
+ * isValidProvider('pi') // => true
  * isValidProvider('gpt') // => false
  * ```
  */
 export function isValidProvider(runtime) {
-    return ['claude', 'opencode', 'gemini', 'codex', 'copilot', 'qwen'].includes(runtime);
+    return ['claude', 'opencode', 'gemini', 'codex', 'copilot', 'qwen', 'pi'].includes(runtime);
 }
 /**
  * Get all supported providers
@@ -94,6 +99,6 @@ export function isValidProvider(runtime) {
  * @returns Array of valid provider runtime names
  */
 export function getSupportedProviders() {
-    return ['claude', 'opencode', 'gemini', 'codex', 'copilot', 'qwen'];
+    return ['claude', 'opencode', 'gemini', 'codex', 'copilot', 'qwen', 'pi'];
 }
 //# sourceMappingURL=providers.js.map

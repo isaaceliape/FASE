@@ -18,7 +18,14 @@ import os from 'os';
 /**
  * Supported provider runtimes
  */
-export type ProviderRuntime = 'claude' | 'opencode' | 'gemini' | 'codex' | 'copilot' | 'qwen';
+export type ProviderRuntime =
+  | 'claude'
+  | 'opencode'
+  | 'gemini'
+  | 'codex'
+  | 'copilot'
+  | 'qwen'
+  | 'pi';
 
 /**
  * Expand ~ to home directory (shell doesn't expand in env vars passed to node)
@@ -48,6 +55,7 @@ export function expandTilde(filePath: string): string {
  * ```typescript
  * getDirName('claude') // => '.claude'
  * getDirName('opencode') // => '.opencode'
+ * getDirName('pi') // => '.pi-fase'
  * ```
  */
 export function getDirName(runtime: ProviderRuntime): string {
@@ -56,6 +64,7 @@ export function getDirName(runtime: ProviderRuntime): string {
   if (runtime === 'codex') return '.codex';
   if (runtime === 'copilot') return '.copilot';
   if (runtime === 'qwen') return '.qwen';
+  if (runtime === 'pi') return '.pi-fase';
   return '.claude';
 }
 
@@ -71,6 +80,7 @@ export function getDirName(runtime: ProviderRuntime): string {
  * ```typescript
  * getConfigDirFromHome('claude') // => "'.claude'"
  * getConfigDirFromHome('opencode') // => "'.opencode'"
+ * getConfigDirFromHome('pi') // => "'.pi-fase'"
  * ```
  */
 export function getConfigDirFromHome(runtime: ProviderRuntime): string {
@@ -87,11 +97,12 @@ export function getConfigDirFromHome(runtime: ProviderRuntime): string {
  * @example
  * ```typescript
  * isValidProvider('claude') // => true
+ * isValidProvider('pi') // => true
  * isValidProvider('gpt') // => false
  * ```
  */
 export function isValidProvider(runtime: string): runtime is ProviderRuntime {
-  return ['claude', 'opencode', 'gemini', 'codex', 'copilot', 'qwen'].includes(runtime);
+  return ['claude', 'opencode', 'gemini', 'codex', 'copilot', 'qwen', 'pi'].includes(runtime);
 }
 
 /**
@@ -100,5 +111,5 @@ export function isValidProvider(runtime: string): runtime is ProviderRuntime {
  * @returns Array of valid provider runtime names
  */
 export function getSupportedProviders(): ProviderRuntime[] {
-  return ['claude', 'opencode', 'gemini', 'codex', 'copilot', 'qwen'];
+  return ['claude', 'opencode', 'gemini', 'codex', 'copilot', 'qwen', 'pi'];
 }
