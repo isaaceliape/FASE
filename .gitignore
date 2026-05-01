@@ -12,7 +12,7 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
-.pi/
+
 *.swp
 *.swo
 

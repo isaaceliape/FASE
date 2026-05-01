@@ -8,6 +8,7 @@ export default tseslint.config(
       'node_modules/**',
       'bin/**',
       'src/hooks/**', // JavaScript files not in TypeScript project
+      '.pi/**', // pi skills use pi's own TypeScript environment
     ],
   },
   // TypeScript recommended config
