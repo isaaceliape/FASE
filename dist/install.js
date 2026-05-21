@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 import fs from 'fs';
 import path from 'path';
-import os from 'os';
 import readline from 'readline';
 import crypto from 'crypto';
 import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { checkAndPromptForUpdate } from './lib/version-check.js';
-import { safeJsonParse as helperSafeJsonParse } from './install/helpers.js';
+import { cyan, green, yellow, red, dim, reset } from './install/constants.js';
+import { safeJsonParse as helperSafeJsonParse, toHomePrefix } from './install/helpers.js';
 import { getConverter } from './lib/converters/index.js';
 import { ValidationError, InstallationError, isFaseError } from './lib/errors.js';
 const __filename = fileURLToPath(import.meta.url);
@@ -24,13 +24,6 @@ function safeJsonParse(jsonStr, context = 'JSON', options = { exitOnError: true 
         return null;
     }
 }
-// Colors
-const cyan = '\x1b[36m';
-const green = '\x1b[32m';
-const yellow = '\x1b[33m';
-const red = '\x1b[31m';
-const dim = '\x1b[2m';
-const reset = '\x1b[0m';
 // Codex config.toml constants
 // Note: Agent TOML files are automatically fixed for escaping issues:
 // - Backticks in code blocks: \` → \\` (escape backslashes for TOML)
@@ -89,20 +82,6 @@ else {
         selectedRuntimes.push('copilot');
     if (hasQwen)
         selectedRuntimes.push('qwen');
-}
-/**
- * Convert a pathPrefix (which uses absolute paths for global installs) to a
- * $HOME-relative form for replacing $HOME/.claude/ references in bash code blocks.
- * Preserves $HOME as a shell variable so paths remain portable across machines.
- */
-function toHomePrefix(pathPrefix) {
-    const home = os.homedir().replace(/\\/g, '/');
-    const normalized = pathPrefix.replace(/\\/g, '/');
-    if (normalized.startsWith(home)) {
-        return '$HOME' + normalized.slice(home.length);
-    }
-    // For relative paths or paths not under $HOME, return as-is
-    return normalized;
 }
 // Helper to get directory name for a runtime (used for local/project installs)
 function getDirName(runtime) {
