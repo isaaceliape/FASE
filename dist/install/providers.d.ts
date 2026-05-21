@@ -77,3 +77,15 @@ export declare function isValidProvider(runtime: string): runtime is ProviderRun
  * @returns Array of valid provider runtime names
  */
 export declare function getSupportedProviders(): ProviderRuntime[];
+/**
+ * Get the local config directory path for a runtime (project-local install)
+ *
+ * @param runtime - Provider runtime name
+ * @returns Full path to the runtime's config directory in the current working directory
+ *
+ * @example
+ * ```typescript
+ * getLocalDir('claude') // => '/current/cwd/.claude'
+ * ```
+ */
+export declare function getLocalDir(runtime: ProviderRuntime): string;

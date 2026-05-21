@@ -15,7 +15,7 @@ import { output, error } from './core.js';
 import { execGit } from './git.js';
 import { requireParam, resolveVerificationPath, loadVerificationFile, outputVerificationResult, isValidCommitHash, fileExists, extractAtReferences, extractBacktickReferences, } from './verification-utils.js';
 export { cmdVerifyArtifacts, cmdVerifyKeyLinks } from './verify/verify-files.js';
-export { cmdVerifyPlanStructure, cmdVerifyPhaseCompleteness, cmdValidateConsistency } from './verify/verify-structure.js';
+export { cmdVerifyPlanStructure, cmdVerifyPhaseCompleteness, cmdValidateConsistency, } from './verify/verify-structure.js';
 export { cmdValidateHealth } from './verify/validate-health.js';
 // ─── Summary Verification ───────────────────────────────────────────────────
 /**
@@ -37,7 +37,7 @@ export function cmdVerifySummary(cwd, summaryPath, checkFileCount, raw) {
                 commits_exist: false,
                 self_check: 'not_found',
             },
-            errors: ['SUMMARY.md não encontrado'],
+            errors: ['SUMMARY.md not found'],
         }, raw, 'failed');
         return;
     }

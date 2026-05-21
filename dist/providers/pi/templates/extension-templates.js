@@ -27,6 +27,10 @@ export const TOOL_TEMPLATE = `
     parameters: {{PARAMETERS_SCHEMA}},
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, '_');
+
         // {{IMPLEMENTATION_NOTES}}
 
         // Stream progress
@@ -40,7 +44,7 @@ export const TOOL_TEMPLATE = `
           content: [
             { type: "text", text: "Tool {{TOOL_NAME}} completed" },
           ],
-          details: { result: "success", toolCallId },
+          details: { result: "success", toolCallId: sanitizedToolCallId },
         };
       } catch (error) {
         ctx.ui.notify(

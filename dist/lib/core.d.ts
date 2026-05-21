@@ -8,6 +8,9 @@
  * Re-exported here for backward compatibility.
  */
 export { EtapaInfo, MilestoneInfo, ArchivedEtapaEntry, RoadmapEtapaInfo, MilestoneEtapaFilter, escapeRegex, normalizeEtapaNome, compareEtapaNum, searchEtapaInDir, findEtapaInternal, getArchivedEtapasDirs, getRoadmapEtapaInternal, getMilestoneInfo, getMilestoneEtapaFilter, } from './phase.js';
+export { loadConfig, safeReadFile } from './config.js';
+export { ensureInsidePlanejamento, isInsidePlanejamento } from './path.js';
+export { searchEtapaInDir as searchPhaseInDir, getRoadmapEtapaInternal as getRoadmapPhaseInternal, } from './phase.js';
 export { toPosixPath } from './path.js';
 export { MODEL_PROFILES, ModelProfile } from './models.js';
 /**

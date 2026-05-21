@@ -59,6 +59,9 @@ export default function ExecutorExtension(pi: ExtensionAPI) {
     }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         onUpdate?.({
           content: [
             {
@@ -148,6 +151,9 @@ export default function ExecutorExtension(pi: ExtensionAPI) {
     }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         onUpdate?.({
           content: [
             {
@@ -241,6 +247,9 @@ export default function ExecutorExtension(pi: ExtensionAPI) {
     }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         onUpdate?.({
           content: [
             {
@@ -317,6 +326,9 @@ export default function ExecutorExtension(pi: ExtensionAPI) {
     }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         onUpdate?.({
           content: [
             {

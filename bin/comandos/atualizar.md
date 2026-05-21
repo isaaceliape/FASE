@@ -24,7 +24,7 @@ Antes de qualquer modificação, criar um snapshot dos arquivos instalados para 
 em caso de falha.
 
 ```bash
-BACKUP_DIR=".fase-ai-local/.backup/pre-update-$(date +%Y%m%d-%H%M%S)"
+BACKUP_DIR=".fase-ai/.backup/pre-update-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$BACKUP_DIR"
 
 # Copiar agentes e comandos instalados de cada runtime detectado
@@ -297,7 +297,7 @@ Exibir para o usuário:
 - <i class="fa fa-chart-bar"></i> Alterações de arquivos: [resumo de diff por runtime]
 - <i class="fa fa-check-circle"></i> Frontmatter válido em todos os agentes (ou lista de problemas)
 - <i class="fa fa-warning"></i> Itens que precisam de atenção (se houver)
-- <i class="fa fa-location-dot"></i> Backup disponível em: `.fase-ai-local/.backup/pre-update-TIMESTAMP/`
+- <i class="fa fa-location-dot"></i> Backup disponível em: `.fase-ai/.backup/pre-update-TIMESTAMP/`
 
 **IMPORTANTE:** Orientar o usuário a **reiniciar o runtime** após a atualização:
 - Claude Code: fechar todas as janelas e reabrir

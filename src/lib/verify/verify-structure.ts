@@ -23,7 +23,7 @@ export function cmdVerifyPlanStructure(cwd: string, filePath: string, raw: boole
   const fullPath = resolveVerificationPath(cwd, filePath);
   const content = loadVerificationFile(fullPath);
   if (!content) {
-    output({ error: 'Arquivo não encontrado', path: filePath }, raw);
+    output({ error: 'File not found', path: filePath }, raw);
     return;
   }
 
@@ -42,7 +42,7 @@ export function cmdVerifyPlanStructure(cwd: string, filePath: string, raw: boole
     'must_haves',
   ];
   for (const field of required) {
-    if (fm[field] === undefined) errors.push(`Campo de frontmatter obrigatório ausente: ${field}`);
+    if (fm[field] === undefined) errors.push(`Missing required frontmatter field: ${field}`);
   }
 
   const taskPattern = /<task[^>]*>([\s\S]*?)<\/task>/g;
@@ -63,8 +63,8 @@ export function cmdVerifyPlanStructure(cwd: string, filePath: string, raw: boole
     const hasVerify = /<verify>/.test(taskContent);
     const hasDone = /<done>/.test(taskContent);
 
-    if (!nameMatch) errors.push('Tarefa sem elemento <name>');
-    if (!hasAction) errors.push(`Tarefa '${taskName}' sem <action>`);
+    if (!nameMatch) errors.push('Task missing <name> element');
+    if (!hasAction) errors.push(`Task '${taskName}' missing <action>`);
     if (!hasVerify) warnings.push(`Tarefa '${taskName}' sem <verify>`);
     if (!hasDone) warnings.push(`Tarefa '${taskName}' sem <done>`);
     if (!hasFiles) warnings.push(`Tarefa '${taskName}' sem <files>`);
@@ -79,12 +79,12 @@ export function cmdVerifyPlanStructure(cwd: string, filePath: string, raw: boole
     parseInt(String(fm['etapa']), 10) > 1 &&
     (!fm['depends_on'] || (Array.isArray(fm['depends_on']) && fm['depends_on'].length === 0))
   ) {
-    warnings.push('Etapa > 1 mas depends_on está vazio');
+    warnings.push('Etapa > 1 but depends_on is empty');
   }
 
   const hasCheckpoints = /<task\s+type=["']?checkpoint/.test(content);
   if (hasCheckpoints && fm['autonomous'] !== 'false' && fm['autonomous'] !== false) {
-    errors.push('Tem tarefas de checkpoint mas autonomous não é false');
+    errors.push('Has checkpoint tasks but autonomous is not false');
   }
 
   output(
@@ -135,12 +135,12 @@ export function cmdVerifyPhaseCompleteness(cwd: string, phase: string, raw: bool
 
   const incompletePlans = [...planIds].filter((id: string) => !summaryIds.has(id));
   if (incompletePlans.length > 0) {
-    errors.push(`Planos sem resumos: ${incompletePlans.join(', ')}`);
+    errors.push(`Plans without summaries: ${incompletePlans.join(', ')}`);
   }
 
   const orphanSummaries = [...summaryIds].filter((id: string) => !planIds.has(id));
   if (orphanSummaries.length > 0) {
-    warnings.push(`Resumos sem planos: ${orphanSummaries.join(', ')}`);
+    warnings.push(`Summaries without plans: ${orphanSummaries.join(', ')}`);
   }
 
   output(
@@ -178,7 +178,7 @@ export function cmdValidateConsistency(cwd: string, raw: boolean): void {
   const roadmapContent = fs.readFileSync(roadmapPath, 'utf-8');
 
   const roadmapPhases = new Set<string>();
-  const phasePattern = /#{2,4}\s*Phase\s+(\d+[A-Z]?(?:\.\d+)*)\s*:/gi;
+  const phasePattern = /#{2,4}\s*(?:Phase|Fase|Etapa)\s+(\d+[A-Z]?(?:\.\d+)*)\s*:/gi;
   let m: RegExpExecArray | null;
   while ((m = phasePattern.exec(roadmapContent)) !== null) {
     roadmapPhases.add(m[1]);
@@ -196,14 +196,14 @@ export function cmdValidateConsistency(cwd: string, raw: boolean): void {
 
   for (const p of roadmapPhases) {
     if (!diskPhases.has(p) && !diskPhases.has(normalizeEtapaNome(p))) {
-      warnings.push(`Fase ${p} em ROADMAP.md mas nenhum diretório no disco`);
+      warnings.push(`Phase ${p} in ROADMAP.md but no directory on disk`);
     }
   }
 
   for (const p of diskPhases) {
     const unpadded = String(parseInt(p, 10));
     if (!roadmapPhases.has(p) && !roadmapPhases.has(unpadded)) {
-      warnings.push(`Fase ${p} existe no disco mas não em ROADMAP.md`);
+      warnings.push(`Phase ${p} exists on disk but not in ROADMAP.md`);
     }
   }
 
@@ -214,7 +214,7 @@ export function cmdValidateConsistency(cwd: string, raw: boolean): void {
 
   for (let i = 1; i < integerPhases.length; i++) {
     if (integerPhases[i] !== integerPhases[i - 1] + 1) {
-      warnings.push(`Lacuna na numeração de fases: ${integerPhases[i - 1]} → ${integerPhases[i]}`);
+      warnings.push(`Gap in phase numbering: ${integerPhases[i - 1]} → ${integerPhases[i]}`);
     }
   }
 

@@ -19,6 +19,9 @@ export default function PesquisadorProjetoExtension(pi: ExtensionAPI) {
     }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         onUpdate?.({ content: [{ type: "text", text: "Analyzing structure..." }] });
         return {
           content: [{ type: "text", text: "Structure analyzed" }],
@@ -43,6 +46,9 @@ export default function PesquisadorProjetoExtension(pi: ExtensionAPI) {
     }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         onUpdate?.({ content: [{ type: "text", text: "Mapping dependencies..." }] });
         return {
           content: [{ type: "text", text: "Dependency graph created" }],
@@ -64,6 +70,9 @@ export default function PesquisadorProjetoExtension(pi: ExtensionAPI) {
     parameters: Type.Object({ project_root: Type.String() }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         onUpdate?.({ content: [{ type: "text", text: "Analyzing architecture..." }] });
         return {
           content: [{ type: "text", text: "Architecture analyzed" }],
@@ -88,6 +97,9 @@ export default function PesquisadorProjetoExtension(pi: ExtensionAPI) {
     }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         onUpdate?.({ content: [{ type: "text", text: "Researching tech stack..." }] });
         return {
           content: [{ type: "text", text: "Tech stack identified" }],

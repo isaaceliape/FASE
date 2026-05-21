@@ -485,11 +485,17 @@ export default function ${agentName}Extension(pi: ExtensionAPI) {
     generateReferences(agent, skillMetadata) {
         const refs = {};
         // Extract key support sections as reference docs
-        const supportSections = ['philosophy', 'discovery_levels', 'task_breakdown', 'dependency_graph'];
+        const supportSections = [
+            'philosophy',
+            'discovery_levels',
+            'task_breakdown',
+            'dependency_graph',
+        ];
         for (const sectionName of supportSections) {
             if (agent.supportSections[sectionName]) {
                 const fileName = sectionName.replace(/_/g, '-').toUpperCase() + '.md';
-                refs[fileName] = `# ${sectionName.replace(/_/g, ' ').toUpperCase()}\n\n${agent.supportSections[sectionName]}`;
+                refs[fileName] =
+                    `# ${sectionName.replace(/_/g, ' ').toUpperCase()}\n\n${agent.supportSections[sectionName]}`;
             }
         }
         return refs;
@@ -506,7 +512,8 @@ export default function ${agentName}Extension(pi: ExtensionAPI) {
         // Extract bash commands from project context as helper scripts
         const setupCommands = this.extractBashCommands(agent.projectContext);
         if (setupCommands.length > 0) {
-            scripts['setup.sh'] = `#!/bin/bash\n# Setup script for ${skillMetadata.name}\n\n${setupCommands[0]}\n`;
+            scripts['setup.sh'] =
+                `#!/bin/bash\n# Setup script for ${skillMetadata.name}\n\n${setupCommands[0]}\n`;
         }
         return scripts;
     }

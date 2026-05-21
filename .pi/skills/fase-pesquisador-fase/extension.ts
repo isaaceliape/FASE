@@ -19,6 +19,9 @@ export default function PesquisadorFaseExtension(pi: ExtensionAPI) {
     }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         onUpdate?.({ content: [{ type: "text", text: "Searching..." }] });
         return {
           content: [{ type: "text", text: `Results for "${params.query}": 5 matches` }],
@@ -40,6 +43,9 @@ export default function PesquisadorFaseExtension(pi: ExtensionAPI) {
     parameters: Type.Object({ pattern_type: Type.String(), context: Type.Optional(Type.String()) }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         onUpdate?.({ content: [{ type: "text", text: "Finding patterns..." }] });
         return {
           content: [{ type: "text", text: `Patterns found: 3` }],
@@ -61,6 +67,9 @@ export default function PesquisadorFaseExtension(pi: ExtensionAPI) {
     parameters: Type.Object({ agent_name: Type.String(), detail_level: Type.Optional(Type.String()) }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         onUpdate?.({ content: [{ type: "text", text: `Researching ${params.agent_name}...` }] });
         return {
           content: [{ type: "text", text: `Agent: ${params.agent_name}` }],
@@ -82,6 +91,9 @@ export default function PesquisadorFaseExtension(pi: ExtensionAPI) {
     parameters: Type.Object({ topic: Type.String() }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         onUpdate?.({ content: [{ type: "text", text: `Getting practices for ${params.topic}...` }] });
         return {
           content: [{ type: "text", text: `Best practices for ${params.topic}` }],

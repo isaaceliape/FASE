@@ -101,4 +101,18 @@ export function isValidProvider(runtime) {
 export function getSupportedProviders() {
     return ['claude', 'opencode', 'gemini', 'codex', 'copilot', 'qwen', 'pi'];
 }
+/**
+ * Get the local config directory path for a runtime (project-local install)
+ *
+ * @param runtime - Provider runtime name
+ * @returns Full path to the runtime's config directory in the current working directory
+ *
+ * @example
+ * ```typescript
+ * getLocalDir('claude') // => '/current/cwd/.claude'
+ * ```
+ */
+export function getLocalDir(runtime) {
+    return path.join(process.cwd(), getDirName(runtime));
+}
 //# sourceMappingURL=providers.js.map

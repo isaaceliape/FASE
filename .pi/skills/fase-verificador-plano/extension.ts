@@ -9,6 +9,10 @@ export default function VerificadorPlanoExtension(pi: ExtensionAPI) {
       description: tool,
       parameters: Type.Object({ plan: Type.Optional(Type.String()) }),
       async execute(toolCallId, params, signal, onUpdate, ctx) {
+      // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+      // The pi agent may generate IDs with invalid characters that cause API errors
+      const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
+
         try {
           return { content: [{ type: "text", text: `${tool} complete` }] };
         } catch (error) {

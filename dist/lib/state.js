@@ -14,7 +14,7 @@ import { output, error } from './core.js';
 import { loadConfig } from './config.js';
 import { extractFrontmatter } from './frontmatter.js';
 import { stateExtractField, stateReplaceField } from './state/field-utils.js';
-import { readTextArgOrFile, buildStateFrontmatter, stripFrontmatter } from './state/frontmatter-sync.js';
+import { readTextArgOrFile, buildStateFrontmatter, stripFrontmatter, } from './state/frontmatter-sync.js';
 import { writeStateMd } from './state/lock.js';
 export { stateExtractField, stateReplaceField } from './state/field-utils.js';
 export { writeStateMd } from './state/lock.js';
@@ -87,7 +87,7 @@ export function cmdStateGet(cwd, section, raw) {
             output({ [section]: sectionMatch[1].trim() }, raw, sectionMatch[1].trim());
             return;
         }
-        output({ error: `Seção ou campo "${section}" não encontrado` }, raw, '');
+        output({ error: `Field or section "${section}" not found` }, raw, '');
     }
     catch (err) {
         process.stderr.write(`[state:cmdStateGet] Error reading STATE.md: ${err.message}\n`);
@@ -162,12 +162,12 @@ export function cmdStateAdvancePlan(cwd, raw) {
     const totalPlans = parseInt(stateExtractField(content, 'Total Plans in Phase') ?? '', 10);
     const today = new Date().toISOString().split('T')[0];
     if (isNaN(currentPlan) || isNaN(totalPlans)) {
-        output({ error: 'Não é possível analisar Plano Atual ou Total de Planos da Fase do STATE.md' }, raw);
+        output({ error: 'Cannot parse Current Plan or Total Plans in Phase from STATE.md' }, raw);
         return;
     }
     if (currentPlan >= totalPlans) {
         content =
-            stateReplaceField(content, 'Status', 'Fase completa — pronta para verificação') ?? content;
+            stateReplaceField(content, 'Status', 'Etapa complete — ready for verification') ?? content;
         content = stateReplaceField(content, 'Last Activity', today) ?? content;
         writeStateMd(statePath, content, cwd);
         output({
@@ -180,8 +180,9 @@ export function cmdStateAdvancePlan(cwd, raw) {
     }
     else {
         const newPlan = currentPlan + 1;
+        content = stateReplaceField(content, 'Current Plan', String(newPlan)) ?? content;
         content = stateReplaceField(content, 'Plano Atual', String(newPlan)) ?? content;
-        content = stateReplaceField(content, 'Status', 'Pronto para executar') ?? content;
+        content = stateReplaceField(content, 'Status', 'Ready to execute') ?? content;
         content = stateReplaceField(content, 'Last Activity', today) ?? content;
         writeStateMd(statePath, content, cwd);
         output({
@@ -204,7 +205,7 @@ export function cmdStateRecordMetric(cwd, options, raw) {
         output({ error: 'fase, plano e duração obrigatórios' }, raw);
         return;
     }
-    const metricsPattern = /(##\s*Métricas de Desempenho[\s\S]*?\n\|[^\n]+\n\|[-|\s]+\n)([\s\S]*?)(?=\n##|\n$|$)/i;
+    const metricsPattern = /(##\s*(?:Métricas de Desempenho|Performance Metrics)[\s\S]*?\n\|[^\n]+\n\|[-|\s]+\n)([\s\S]*?)(?=\n##|\n$|$)/i;
     const metricsMatch = content.match(metricsPattern);
     if (metricsMatch) {
         let tableBody = metricsMatch[2].trimEnd();
@@ -249,8 +250,8 @@ export function cmdStateUpdateProgress(cwd, raw) {
     const filled = Math.round((percent / 100) * barWidth);
     const bar = '\u2588'.repeat(filled) + '\u2591'.repeat(barWidth - filled);
     const progressStr = `[${bar}] ${percent}%`;
-    const boldProgressPattern = /(\*\*Progresso:\*\*\s*).*/i;
-    const plainProgressPattern = /^(Progresso:\s*).*/im;
+    const boldProgressPattern = /(\*\*(?:Progresso|Progress):\*\*\s*).*/i;
+    const plainProgressPattern = /^((?:Progresso|Progress):\s*).*/im;
     if (boldProgressPattern.test(content)) {
         content = content.replace(boldProgressPattern, (_match, prefix) => `${prefix}${progressStr}`);
         writeStateMd(statePath, content, cwd);
@@ -288,13 +289,14 @@ export function cmdStateAddDecision(cwd, options, raw) {
     }
     let content = fs.readFileSync(statePath, 'utf-8');
     const entry = `- [Etapa ${phase ?? '?'}]: ${summaryText}${rationaleText ? ` — ${rationaleText}` : ''}`;
-    const sectionPattern = /(###?\s*(?:Decisões|Decisões Tomadas|Decisões Acumuladas)\s*\n)([\s\S]*?)(?=\n###?|\n##[^#]|$)/i;
+    const sectionPattern = /(###?\s*(?:Decisões|Decisões Tomadas|Decisões Acumuladas|Decisions|Decisions Made|Decisions Taken)\s*\n)([\s\S]*?)(?=\n###?|\n##[^#]|$)/i;
     const match = content.match(sectionPattern);
     if (match) {
         let sectionBody = match[2];
         sectionBody = sectionBody
             .replace(/Nenhuma ainda\.?\s*\n?/gi, '')
-            .replace(/Nenhuma decisão ainda\.?\s*\n?/gi, '');
+            .replace(/Nenhuma decisão ainda\.?\s*\n?/gi, '')
+            .replace(/No decisions yet\.?\s*\n?/gi, '');
         sectionBody = sectionBody.trimEnd() + '\n' + entry + '\n';
         content = content.replace(sectionPattern, (_match, header) => `${header}${sectionBody}`);
         writeStateMd(statePath, content, cwd);
@@ -325,13 +327,14 @@ export function cmdStateAddBlocker(cwd, text, raw) {
     }
     let content = fs.readFileSync(statePath, 'utf-8');
     const entry = `- ${blockerText}`;
-    const sectionPattern = /(###?\s*(?:Bloqueadores|Bloqueadores\/Preocupações|Preocupações)\s*\n)([\s\S]*?)(?=\n###?|\n##[^#]|$)/i;
+    const sectionPattern = /(###?\s*(?:Bloqueadores|Bloqueadores\/Preocupações|Preocupações|Blockers|Blockers\/Concerns|Concerns)\s*\n)([\s\S]*?)(?=\n###?|\n##[^#]|$)/i;
     const match = content.match(sectionPattern);
     if (match) {
         let sectionBody = match[2];
         sectionBody = sectionBody
             .replace(/Nenhum\.?\s*\n?/gi, '')
-            .replace(/Nenhum ainda\.?\s*\n?/gi, '');
+            .replace(/Nenhum ainda\.?\s*\n?/gi, '')
+            .replace(/^None\.?\s*\n?/gim, '');
         sectionBody = sectionBody.trimEnd() + '\n' + entry + '\n';
         content = content.replace(sectionPattern, (_match, header) => `${header}${sectionBody}`);
         writeStateMd(statePath, content, cwd);
@@ -352,7 +355,7 @@ export function cmdStateResolveBlocker(cwd, text, raw) {
         return;
     }
     let content = fs.readFileSync(statePath, 'utf-8');
-    const sectionPattern = /(###?\s*(?:Bloqueadores|Bloqueadores\/Preocupações|Preocupações)\s*\n)([\s\S]*?)(?=\n###?|\n##[^#]|$)/i;
+    const sectionPattern = /(###?\s*(?:Bloqueadores|Bloqueadores\/Preocupações|Preocupações|Blockers|Blockers\/Concerns|Concerns)\s*\n)([\s\S]*?)(?=\n###?|\n##[^#]|$)/i;
     const match = content.match(sectionPattern);
     if (match) {
         const sectionBody = match[2];
@@ -364,7 +367,7 @@ export function cmdStateResolveBlocker(cwd, text, raw) {
         });
         let newBody = filtered.join('\n');
         if (!newBody.trim() || !newBody.includes('- '))
-            newBody = 'Nenhum\n';
+            newBody = 'None\n';
         content = content.replace(sectionPattern, (_match, header) => `${header}${newBody}`);
         writeStateMd(statePath, content, cwd);
         output({ resolved: true, blocker: text }, raw, 'true');
@@ -382,10 +385,20 @@ export function cmdStateRecordSession(cwd, options, raw) {
     let content = fs.readFileSync(statePath, 'utf-8');
     const now = new Date().toISOString();
     const updated = [];
-    let result = stateReplaceField(content, 'Última sessão', now);
+    let result = stateReplaceField(content, 'Last session', now);
+    if (result) {
+        content = result;
+        updated.push('Last session');
+    }
+    result = stateReplaceField(content, 'Última sessão', now);
     if (result) {
         content = result;
         updated.push('Última sessão');
+    }
+    result = stateReplaceField(content, 'Last Date', now);
+    if (result) {
+        content = result;
+        updated.push('Last Date');
     }
     result = stateReplaceField(content, 'Última Data', now);
     if (result) {
@@ -393,7 +406,9 @@ export function cmdStateRecordSession(cwd, options, raw) {
         updated.push('Última Data');
     }
     if (options.stopped_at) {
-        result = stateReplaceField(content, 'Parado Em', options.stopped_at);
+        result = stateReplaceField(content, 'Stopped At', options.stopped_at);
+        if (!result)
+            result = stateReplaceField(content, 'Parado Em', options.stopped_at);
         if (!result)
             result = stateReplaceField(content, 'Parado em', options.stopped_at);
         if (result) {
@@ -401,8 +416,10 @@ export function cmdStateRecordSession(cwd, options, raw) {
             updated.push('Parado Em');
         }
     }
-    const resumeFile = options.resume_file ?? 'Nenhum';
-    result = stateReplaceField(content, 'Arquivo para Retomar', resumeFile);
+    const resumeFile = options.resume_file ?? 'None';
+    result = stateReplaceField(content, 'Resume File', resumeFile);
+    if (!result)
+        result = stateReplaceField(content, 'Arquivo para Retomar', resumeFile);
     if (!result)
         result = stateReplaceField(content, 'Arquivo para retomar', resumeFile);
     if (result) {
@@ -505,6 +522,12 @@ export function cmdStateJson(cwd, raw) {
     }
     const content = fs.readFileSync(statePath, 'utf-8');
     const fm = extractFrontmatter(content);
+    if (fm && Object.keys(fm).length > 0) {
+        const body = stripFrontmatter(content);
+        const currentPhase = stateExtractField(body, 'Current Phase') || stateExtractField(body, 'Fase Atual');
+        if (currentPhase)
+            fm.current_phase = currentPhase;
+    }
     if (!fm || Object.keys(fm).length === 0) {
         const body = stripFrontmatter(content);
         const built = buildStateFrontmatter(body, cwd);

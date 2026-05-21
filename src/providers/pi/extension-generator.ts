@@ -50,6 +50,10 @@ class ToolCodeGenerator {
     parameters: ${paramSchema},
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, '_');
+
         // TODO: Implement tool logic
         // Implementation: ${tool.implementation}
 
@@ -62,7 +66,7 @@ class ToolCodeGenerator {
           content: [
             { type: "text", text: "Tool executed: ${tool.name}" },
           ],
-          details: { params, toolCallId },
+          details: { params, toolCallId: sanitizedToolCallId },
         };
       } catch (error) {
         ctx.ui.notify(\`Error in ${tool.name}: \${error.message}\`, "error");

@@ -38,6 +38,10 @@ class ToolCodeGenerator {
     parameters: ${paramSchema},
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, '_');
+
         // TODO: Implement tool logic
         // Implementation: ${tool.implementation}
 
@@ -50,7 +54,7 @@ class ToolCodeGenerator {
           content: [
             { type: "text", text: "Tool executed: ${tool.name}" },
           ],
-          details: { params, toolCallId },
+          details: { params, toolCallId: sanitizedToolCallId },
         };
       } catch (error) {
         ctx.ui.notify(\`Error in ${tool.name}: \${error.message}\`, "error");
@@ -446,9 +450,7 @@ export class ExtensionConfigBuilder {
                     label: 'Validate Plan',
                     description: 'Validates PLANO.md structure and dependencies',
                     promptSnippet: 'Validate FASE plan files',
-                    promptGuidelines: [
-                        'Use fase_validate_plan to check plan structure before execution',
-                    ],
+                    promptGuidelines: ['Use fase_validate_plan to check plan structure before execution'],
                     parametersSchema: {
                         type: 'object',
                         properties: {
@@ -480,9 +482,7 @@ export class ExtensionConfigBuilder {
                     label: 'Execute Task',
                     description: 'Executes a single task from a plan',
                     promptSnippet: 'Execute FASE plan tasks',
-                    promptGuidelines: [
-                        'Use fase_execute_task to run individual tasks with error handling',
-                    ],
+                    promptGuidelines: ['Use fase_execute_task to run individual tasks with error handling'],
                     parametersSchema: {
                         type: 'object',
                         properties: {
@@ -537,9 +537,7 @@ export class ExtensionConfigBuilder {
                 name: `fase:${agentName}`,
                 description: `Execute FASE ${agentName} workflow`,
                 handler: `Orchestrate ${agentName} workflow with proper sequencing`,
-                argumentCompletion: agentType === 'planejador'
-                    ? ['analyze', 'validate', 'execute']
-                    : undefined,
+                argumentCompletion: agentType === 'planejador' ? ['analyze', 'validate', 'execute'] : undefined,
             },
             {
                 name: `fase:${agentName}-help`,

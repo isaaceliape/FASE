@@ -8,9 +8,9 @@ import { ValidationError } from '../lib/errors.js';
  * @throws ValidationError if JSON parsing fails
  * @returns Parsed JSON object
  */
-export function safeJsonParse(jsonStr: string, context = 'JSON'): unknown {
+export function safeJsonParse<T = unknown>(jsonStr: string, context = 'JSON'): T {
   try {
-    return JSON.parse(jsonStr);
+    return JSON.parse(jsonStr) as T;
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
     throw new ValidationError(`Inválido ${context}: ${message}`, 'JSON_PARSE_FAILED', {

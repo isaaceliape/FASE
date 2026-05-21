@@ -252,8 +252,8 @@ export function cmdEtapaAdd(cwd, description, raw) {
     }
     const content = fs.readFileSync(roadmapPath, 'utf-8');
     const slug = generateSlugInternal(description);
-    // Find highest integer phase number
-    const phasePattern = /#{2,4}\s*Phase\s+(\d+)[A-Z]?(?:\.\d+)*:/gi;
+    // Find highest integer phase number (supports Phase/Fase/Etapa headings)
+    const phasePattern = /#{2,4}\s*(?:Phase|Fase|Etapa)\s+(\d+)[A-Z]?(?:\.\d+)*:/gi;
     let maxEtapa = 0;
     let m;
     while ((m = phasePattern.exec(content)) !== null) {
@@ -267,7 +267,7 @@ export function cmdEtapaAdd(cwd, description, raw) {
     const dirPath = path.join(cwd, '.fase-ai', 'etapas', dirName);
     fs.mkdirSync(dirPath, { recursive: true });
     fs.writeFileSync(path.join(dirPath, '.gitkeep'), '');
-    const phaseEntry = `\n### Fase ${newPhaseNum}: ${description}\n\n**Objetivo:** [A ser planejado]\n**Requisitos**: TBD\n**Depende de:** Fase ${maxEtapa}\n**Planos:** 0 planos\n\nPlanos:\n- [ ] TBD (execute /gsd:plan-phase ${newPhaseNum} para quebrar)\n`;
+    const phaseEntry = `\n### Etapa ${newPhaseNum}: ${description}\n\n**Goal:** [To be planned]\n**Requirements**: TBD\n**Depends on:** Etapa ${maxEtapa}\n**Plans:** 0 plans\n\nPlans:\n- [ ] TBD (run /gsd:plan-phase ${newPhaseNum} to break down)\n`;
     let updatedContent;
     const lastSeparator = content.lastIndexOf('\n---');
     if (lastSeparator > 0) {
@@ -298,9 +298,9 @@ export function cmdEtapaInsert(cwd, afterPhase, description, raw) {
     const normalizedAfter = normalizeEtapaNome(afterPhase);
     const unpadded = normalizedAfter.replace(/^0+/, '');
     const afterPhaseEscaped = unpadded.replace(/\./g, '\\.');
-    const targetPattern = new RegExp(`#{2,4}\\s*Phase\\s+0*${afterPhaseEscaped}:`, 'i');
+    const targetPattern = new RegExp(`#{2,4}\\s*(?:Phase|Fase|Etapa)\\s+0*${afterPhaseEscaped}:`, 'i');
     if (!targetPattern.test(content)) {
-        error(`Fase ${afterPhase} não encontrada em ROADMAP.md`);
+        error(`Phase ${afterPhase} not found in ROADMAP.md`);
     }
     const etapasDir = path.join(cwd, '.fase-ai', 'etapas');
     const normalizedBase = normalizeEtapaNome(afterPhase);
@@ -322,15 +322,15 @@ export function cmdEtapaInsert(cwd, afterPhase, description, raw) {
     const dirPath = path.join(cwd, '.fase-ai', 'etapas', dirName);
     fs.mkdirSync(dirPath, { recursive: true });
     fs.writeFileSync(path.join(dirPath, '.gitkeep'), '');
-    const phaseEntry = `\n### Fase ${decimalEtapa}: ${description} (INSERIDA)\n\n**Objetivo:** [Trabalho urgente - a ser planejado]\n**Requisitos**: TBD\n**Depende de:** Fase ${afterPhase}\n**Planos:** 0 planos\n\nPlanos:\n- [ ] TBD (execute /gsd:plan-phase ${decimalEtapa} para quebrar)\n`;
-    const headerPattern = new RegExp(`(#{2,4}\\s*Phase\\s+0*${afterPhaseEscaped}:[^\\n]*\\n)`, 'i');
+    const phaseEntry = `\n### Etapa ${decimalEtapa}: ${description} (INSERTED)\n\n**Goal:** [Urgent work - to be planned]\n**Requirements**: TBD\n**Depends on:** Etapa ${afterPhase}\n**Plans:** 0 plans\n\nPlans:\n- [ ] TBD (run /gsd:plan-phase ${decimalEtapa} to break down)\n`;
+    const headerPattern = new RegExp(`(#{2,4}\\s*(?:Phase|Fase|Etapa)\\s+0*${afterPhaseEscaped}:[^\\n]*\\n)`, 'i');
     const headerMatch = content.match(headerPattern);
     if (!headerMatch) {
         error(`Não foi possível encontrar cabeçalho da Fase ${afterPhase}`);
     }
     const headerIdx = content.indexOf(headerMatch[0]);
     const afterHeader = content.slice(headerIdx + headerMatch[0].length);
-    const nextPhaseMatch = afterHeader.match(/\n#{2,4}\s+Phase\s+\d/i);
+    const nextPhaseMatch = afterHeader.match(/\n#{2,4}\s+(?:Phase|Fase|Etapa)\s+\d/i);
     let insertIdx;
     if (nextPhaseMatch) {
         insertIdx = headerIdx + headerMatch[0].length + (nextPhaseMatch.index ?? 0);
@@ -477,9 +477,9 @@ export function cmdEtapaRemove(cwd, targetPhase, options, raw) {
     // Update ROADMAP.md
     let roadmapContent = fs.readFileSync(roadmapPath, 'utf-8');
     const targetEscaped = escapeRegex(targetPhase);
-    const sectionPattern = new RegExp(`\\n?#{2,4}\\s*Phase\\s+${targetEscaped}\\s*:[\\s\\S]*?(?=\\n#{2,4}\\s+Phase\\s+\\d|$)`, 'i');
+    const sectionPattern = new RegExp(`\\n?#{2,4}\\s*(?:Phase|Fase|Etapa)\\s+${targetEscaped}\\s*:[\\s\\S]*?(?=\\n#{2,4}\\s+(?:Phase|Fase|Etapa)\\s+\\d|$)`, 'i');
     roadmapContent = roadmapContent.replace(sectionPattern, '');
-    const checkboxPattern = new RegExp(`\\n?-\\s*\\[[ x]\\]\\s*.*Phase\\s+${targetEscaped}[:\\s][^\\n]*`, 'gi');
+    const checkboxPattern = new RegExp(`\\n?-\\s*\\[[ x]\\]\\s*.*(?:Phase|Fase|Etapa)\\s+${targetEscaped}[:\\s][^\\n]*`, 'gi');
     roadmapContent = roadmapContent.replace(checkboxPattern, '');
     const tableRowPattern = new RegExp(`\\n?\\|\\s*${targetEscaped}\\.?\\s[^|]*\\|[^\\n]*`, 'gi');
     roadmapContent = roadmapContent.replace(tableRowPattern, '');
@@ -492,11 +492,11 @@ export function cmdEtapaRemove(cwd, targetPhase, options, raw) {
             const newStr = String(newNum);
             const oldPad = oldStr.padStart(2, '0');
             const newPad = newStr.padStart(2, '0');
-            roadmapContent = roadmapContent.replace(new RegExp(`(#{2,4}\\s*Phase\\s+)${oldStr}(\\s*:)`, 'gi'), `$1${newStr}$2`);
-            roadmapContent = roadmapContent.replace(new RegExp(`(Phase\\s+)${oldStr}([:\\s])`, 'g'), `$1${newStr}$2`);
+            roadmapContent = roadmapContent.replace(new RegExp(`(#{2,4}\\s*(?:Phase|Fase|Etapa)\\s+)${oldStr}(\\s*:)`, 'gi'), `$1${newStr}$2`);
+            roadmapContent = roadmapContent.replace(new RegExp(`((?:Phase|Fase|Etapa)\\s+)${oldStr}([:\\s])`, 'g'), `$1${newStr}$2`);
             roadmapContent = roadmapContent.replace(new RegExp(`${oldPad}-(\\d{2})`, 'g'), `${newPad}-$1`);
             roadmapContent = roadmapContent.replace(new RegExp(`(\\|\\s*)${oldStr}\\.\\s`, 'g'), `$1${newStr}. `);
-            roadmapContent = roadmapContent.replace(new RegExp(`(Depends on:\\*\\*\\s*Phase\\s+)${oldStr}\\b`, 'gi'), `$1${newStr}`);
+            roadmapContent = roadmapContent.replace(new RegExp(`(Depends on:\\*\\*\\s*(?:Phase|Fase|Etapa)\\s+)${oldStr}\\b`, 'gi'), `$1${newStr}`);
         }
     }
     fs.writeFileSync(roadmapPath, roadmapContent, 'utf-8');
@@ -542,17 +542,17 @@ export function cmdEtapaComplete(cwd, etapaNum, raw) {
     const summaryCount = phaseInfo.summaries.length;
     if (fs.existsSync(roadmapPath)) {
         let roadmapContent = fs.readFileSync(roadmapPath, 'utf-8');
-        const checkboxPattern = new RegExp(`(-\\s*\\[)[ ](\\]\\s*.*Phase\\s+${escapeRegex(etapaNum)}[:\\s][^\\n]*)`, 'i');
+        const checkboxPattern = new RegExp(`(-\\s*\\[)[ ](\\]\\s*.*(?:Phase|Fase|Etapa)\\s+${escapeRegex(etapaNum)}[:\\s][^\\n]*)`, 'i');
         roadmapContent = roadmapContent.replace(checkboxPattern, `$1x$2 (completed ${today})`);
         const phaseEscaped = escapeRegex(etapaNum);
         const tablePattern = new RegExp(`(\\|\\s*${phaseEscaped}\\.?\\s[^|]*\\|[^|]*\\|)\\s*[^|]*(\\|)\\s*[^|]*(\\|)`, 'i');
         roadmapContent = roadmapContent.replace(tablePattern, `$1 Complete    $2 ${today} $3`);
-        const planCountPattern = new RegExp(`(#{2,4}\\s*Phase\\s+${phaseEscaped}[\\s\\S]*?\\*\\*Plans:\\*\\*\\s*)[^\\n]+`, 'i');
+        const planCountPattern = new RegExp(`(#{2,4}\\s*(?:Phase|Fase|Etapa)\\s+${phaseEscaped}[\\s\\S]*?\\*\\*Plans:\\*\\*\\s*)[^\\n]+`, 'i');
         roadmapContent = roadmapContent.replace(planCountPattern, `$1${summaryCount}/${planCount} plans complete`);
         fs.writeFileSync(roadmapPath, roadmapContent, 'utf-8');
         const reqPath = path.join(cwd, '.fase-ai', 'REQUIREMENTS.md');
         if (fs.existsSync(reqPath)) {
-            const reqMatch = roadmapContent.match(new RegExp(`Phase\\s+${escapeRegex(etapaNum)}[\\s\\S]*?\\*\\*Requirements:\\*\\*\\s*([^\\n]+)`, 'i'));
+            const reqMatch = roadmapContent.match(new RegExp(`(?:Phase|Fase|Etapa)\\s+${escapeRegex(etapaNum)}[\\s\\S]*?\\*\\*Requirements:\\*\\*\\s*([^\\n]+)`, 'i'));
             if (reqMatch) {
                 const reqIds = reqMatch[1]
                     .replace(/[\[\]]/g, '')
@@ -596,7 +596,7 @@ export function cmdEtapaComplete(cwd, etapaNum, raw) {
     if (isLastEtapa && fs.existsSync(roadmapPath)) {
         try {
             const roadmapForPhases = fs.readFileSync(roadmapPath, 'utf-8');
-            const phasePattern = /#{2,4}\s*Phase\s+(\d+[A-Z]?(?:\.\d+)*)\s*:\s*([^\n]+)/gi;
+            const phasePattern = /#{2,4}\s*(?:Phase|Fase|Etapa)\s+(\d+[A-Z]?(?:\.\d+)*)\s*:\s*([^\n]+)/gi;
             let pm;
             while ((pm = phasePattern.exec(roadmapForPhases)) !== null) {
                 if (compareEtapaNum(pm[1], etapaNum) > 0) {
@@ -619,8 +619,8 @@ export function cmdEtapaComplete(cwd, etapaNum, raw) {
         if (nextPhaseName) {
             stateContent = stateContent.replace(/(\*\*Current Etapa Name:\*\*\s*).*/, `$1${nextPhaseName.replace(/-/g, ' ')}`);
         }
-        stateContent = stateContent.replace(/(\*\*Status:\*\*\s*).*/, `$1${isLastEtapa ? 'Marco completo' : 'Pronto para planejar'}`);
-        stateContent = stateContent.replace(/(\*\*Current Plan:\*\*\s*).*/, `$1Não iniciado`);
+        stateContent = stateContent.replace(/(\*\*Status:\*\*\s*).*/, `$1${isLastEtapa ? 'Milestone complete' : 'Ready to plan'}`);
+        stateContent = stateContent.replace(/(\*\*Current Plan:\*\*\s*).*/, `$1Not started`);
         stateContent = stateContent.replace(/(\*\*Last Activity:\*\*\s*).*/, `$1${today}`);
         stateContent = stateContent.replace(/(\*\*Last Activity Description:\*\*\s*).*/, `$1Etapa ${etapaNum} complete${nextPhaseNum ? `, transitioned to Etapa ${nextPhaseNum}` : ''}`);
         writeStateMd(statePath, stateContent, cwd);

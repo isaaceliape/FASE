@@ -82,16 +82,75 @@ export function spliceFrontmatter(content: string, newObj: ParsedFrontmatter): s
 export function parseMustHavesBlock(content: string, blockName: string): MustHavesItem[] {
   const fm = extractFrontmatter(content);
   const mustHaves = fm.must_haves as Record<string, unknown> | undefined;
-  if (!mustHaves) return [];
-
-  const block = mustHaves[blockName];
-  if (!block) return [];
+  const block = mustHaves?.[blockName];
 
   if (Array.isArray(block)) {
     return block as MustHavesItem[];
   }
 
-  return [];
+  // Fallback parser for legacy PLAN.md frontmatter that uses regex patterns like
+  // "exports\.targetFunc". js-yaml rejects unknown double-quoted escapes, but
+  // these files are valid enough for verification. Parse only must_haves.<block>.
+  const fmMatch = content.match(/^---\n([\s\S]+?)\n---/);
+  if (!fmMatch) return [];
+
+  const lines = fmMatch[1].split('\n');
+  const items: MustHavesItem[] = [];
+  let inMustHaves = false;
+  let inBlock = false;
+  let current: Record<string, string> | null = null;
+
+  const unquote = (value: string): string => {
+    const trimmed = value.trim();
+    if (
+      (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'"))
+    ) {
+      return trimmed.slice(1, -1);
+    }
+    return trimmed;
+  };
+
+  const pushCurrent = () => {
+    if (current && Object.keys(current).length > 0) items.push(current);
+    current = null;
+  };
+
+  for (const line of lines) {
+    if (/^must_haves:\s*$/.test(line)) {
+      inMustHaves = true;
+      inBlock = false;
+      continue;
+    }
+    if (inMustHaves && /^\S/.test(line) && !line.startsWith('must_haves:')) {
+      break;
+    }
+    if (inMustHaves && new RegExp(`^\\s{2,}${blockName}:\\s*$`).test(line)) {
+      inBlock = true;
+      continue;
+    }
+    if (inBlock && /^\s{2,}\w[\w-]*:\s*$/.test(line) && !line.includes(` ${blockName}:`)) {
+      break;
+    }
+    if (!inBlock) continue;
+
+    const itemMatch = line.match(/^\s*-\s*(?:([^:]+):\s*(.*))?$/);
+    if (itemMatch) {
+      pushCurrent();
+      current = {};
+      if (itemMatch[1]) current[itemMatch[1].trim()] = unquote(itemMatch[2] ?? '');
+      continue;
+    }
+
+    const kvMatch = line.match(/^\s+([^:]+):\s*(.*)$/);
+    if (kvMatch) {
+      if (!current) current = {};
+      current[kvMatch[1].trim()] = unquote(kvMatch[2] ?? '');
+    }
+  }
+  pushCurrent();
+
+  return items;
 }
 
 // ─── Frontmatter CRUD commands ────────────────────────────────────────────────

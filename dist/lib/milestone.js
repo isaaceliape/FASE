@@ -22,7 +22,7 @@ export function cmdRequirementsMarkComplete(cwd, reqIdsRaw, raw) {
     }
     const reqPath = path.join(cwd, '.fase-ai', 'REQUIREMENTS.md');
     if (!fs.existsSync(reqPath)) {
-        output({ updated: false, reason: 'REQUIREMENTS.md não encontrado', ids: reqIds }, raw, 'no requirements file');
+        output({ updated: false, reason: 'REQUIREMENTS.md not found', ids: reqIds }, raw, 'no requirements file');
         return;
     }
     let reqContent = fs.readFileSync(reqPath, 'utf-8');
@@ -123,7 +123,7 @@ export function cmdMilestoneComplete(cwd, version, options, raw) {
     // Archive REQUIREMENTS.md
     if (fs.existsSync(reqPath)) {
         const reqContent = fs.readFileSync(reqPath, 'utf-8');
-        const archiveHeader = `# Arquivo de Requisitos: ${version} ${milestoneName}\n\n**Arquivado:** ${today}\n**Status:** ENTREGUE\n\nPara requisitos atuais, veja \`.fase-ai/REQUIREMENTS.md\`.\n\n---\n\n`;
+        const archiveHeader = `# Requirements Archive: ${version} ${milestoneName}\n\n**Archived:** ${today}\n**Status:** SHIPPED\n\nFor current requirements, see \`.fase-ai/REQUIREMENTS.md\`.\n\n---\n\n`;
         fs.writeFileSync(path.join(archiveDir, `${version}-REQUIREMENTS.md`), archiveHeader + reqContent, 'utf-8');
     }
     // Archive audit file if exists

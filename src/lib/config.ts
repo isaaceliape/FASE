@@ -9,6 +9,7 @@
  */
 
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { output } from './core.js';
 import { ConfigError, ValidationError, FileError } from './errors.js';
@@ -184,7 +185,18 @@ export function cmdConfigEnsureSection(cwd: string, raw: boolean): void {
   }
 
   const hasBraveSearch = !!process.env['BRAVE_API_KEY'];
-  const userDefaults: Record<string, unknown> = {};
+  let userDefaults: Record<string, unknown> = {};
+  const defaultsPath = path.join(os.homedir(), '.gsd', 'defaults.json');
+  try {
+    if (fs.existsSync(defaultsPath)) {
+      const parsed = JSON.parse(fs.readFileSync(defaultsPath, 'utf-8'));
+      if (parsed && typeof parsed === 'object') {
+        userDefaults = parsed as Record<string, unknown>;
+      }
+    }
+  } catch {
+    userDefaults = {};
+  }
 
   const hardcoded = {
     model_profile: 'balanced',

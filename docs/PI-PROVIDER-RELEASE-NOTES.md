@@ -460,6 +460,34 @@ This project is licensed under the same license as FASE Framework.
 
 ---
 
+## Known Issues
+
+### ⚠️ Tool Call ID Validation (Upstream)
+
+**Issue:** Pi may generate tool call IDs with invalid characters, causing Anthropic API errors:
+```
+Error: 400 messages.X.content.Y.tool_use.id: String should match pattern '^[a-zA-Z0-9_-]+$'
+```
+
+**Status:** ⚠️ **Requires Pi upstream fix**  
+**Impact:** High - may cause session crashes  
+**Workaround:** Restart Pi when error occurs  
+
+**Details:**
+- This is a bug in Pi's ID generation, not FASE
+- FASE has added sanitization in extension responses
+- Full fix requires Pi maintainer (@mariozechner) to update ID generation
+- Reported issue: https://github.com/mariozechner/pi-coding-agent
+
+**Mitigation:**
+1. Restart Pi if you see this error
+2. Avoid very long sessions (error tends to appear after message 20+)
+3. Monitor for Pi updates that fix this
+
+See `docs/PI-TOOLCALLID-ISSUE.md` for full investigation.
+
+---
+
 ## Feedback
 
 We'd love to hear from you!

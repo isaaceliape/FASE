@@ -7,14 +7,14 @@ export interface TaskProgress {
     current: number;
     total: number;
     label: string;
-    status: "pending" | "running" | "completed" | "failed";
+    status: 'pending' | 'running' | 'completed' | 'failed';
     estimatedTime?: number;
 }
 export declare function renderProgressBar(progress: TaskProgress): string;
 export declare function renderMultiTaskProgress(tasks: TaskProgress[]): string;
 export interface AgentStatus {
     name: string;
-    state: "idle" | "running" | "paused" | "error";
+    state: 'idle' | 'running' | 'paused' | 'error';
     currentTask?: string;
     progress: number;
     startTime?: Date;
@@ -24,7 +24,7 @@ export declare function renderStatusDashboard(agents: AgentStatus[]): string;
 export interface DependencyNode {
     id: string;
     label: string;
-    status: "pending" | "ready" | "running" | "completed" | "blocked";
+    status: 'pending' | 'ready' | 'running' | 'completed' | 'blocked';
     dependencies: string[];
 }
 export declare function renderDependencyGraph(nodes: DependencyNode[]): string;
@@ -32,7 +32,7 @@ export interface TimelineEvent {
     timestamp: Date;
     agent: string;
     event: string;
-    type: "start" | "complete" | "error" | "checkpoint";
+    type: 'start' | 'complete' | 'error' | 'checkpoint';
     details?: string;
 }
 export declare function renderTimeline(events: TimelineEvent[]): string;

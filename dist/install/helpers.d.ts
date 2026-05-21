@@ -5,7 +5,7 @@
  * @throws ValidationError if JSON parsing fails
  * @returns Parsed JSON object
  */
-export declare function safeJsonParse(jsonStr: string, context?: string): unknown;
+export declare function safeJsonParse<T = unknown>(jsonStr: string, context?: string): T;
 /**
  * Convert a pathPrefix (which uses absolute paths for global installs) to a
  * $HOME-relative form for replacing $HOME/.claude/ references in bash code blocks.

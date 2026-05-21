@@ -22,7 +22,7 @@ const COMMAND_FILE = path.join(__dirname, '..', '..', 'bin', 'comandos', 'atuali
 
 function createTempProject() {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fase-atualizar-test-'));
-  fs.mkdirSync(path.join(tmpDir, '.fase-ai-local'), { recursive: true });
+  fs.mkdirSync(path.join(tmpDir, '.fase-ai'), { recursive: true });
   return tmpDir;
 }
 
@@ -50,7 +50,7 @@ function recordMigration(migrationsFile, id) {
 /** Phase 0 — Cria snapshot dos arquivos instalados antes da atualização */
 function createBackup(projectDir) {
   const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19).replace('T', '-');
-  const backupDir = path.join(projectDir, '.fase-ai-local', '.backup', `pre-update-${stamp}`);
+  const backupDir = path.join(projectDir, '.fase-ai', '.backup', `pre-update-${stamp}`);
   fs.mkdirSync(backupDir, { recursive: true });
 
   for (const runtime of ['.claude', '.opencode', '.gemini', '.codex']) {
@@ -149,9 +149,9 @@ describe('atualizar.md — estrutura do arquivo', () => {
     assert.ok(fm.includes('description:'));
   });
 
-  test('Fase 0 define backup com timestamp em .fase-ai-local/.backup', () => {
+  test('Fase 0 define backup com timestamp em .fase-ai/.backup', () => {
     assert.ok(content.includes('Fase 0'));
-    assert.ok(content.includes('.fase-ai-local/.backup'));
+    assert.ok(content.includes('.fase-ai/.backup'));
     assert.ok(content.includes('pre-update-'));
   });
 
@@ -234,7 +234,7 @@ describe('atualizar — framework de migrações versionadas', () => {
 
   beforeEach(() => {
     tmpDir = createTempProject();
-    migrationsFile = path.join(tmpDir, '.fase-ai-local', 'migrations-applied');
+    migrationsFile = path.join(tmpDir, '.fase-ai', 'migrations-applied');
   });
 
   afterEach(() => cleanup(tmpDir));
@@ -279,13 +279,13 @@ describe('atualizar — framework de migrações versionadas', () => {
     assert.strictEqual(lines.length, 1, 'M-001 deve aparecer exatamente uma vez');
   });
 
-  test('M-001: renomeia .planejamento para .fase-ai-local quando existe', () => {
+  test('M-001: renomeia .planejamento para .fase-ai quando existe', () => {
     const legacyDir = path.join(tmpDir, '.planejamento');
     fs.mkdirSync(legacyDir);
     fs.writeFileSync(path.join(legacyDir, 'STATE.md'), '# State\n');
 
     // Aplicar migração
-    const targetDir = path.join(tmpDir, '.fase-ai-local');
+    const targetDir = path.join(tmpDir, '.fase-ai');
     // Mover conteúdo do legado para destino (já existe, então copiar)
     fs.readdirSync(legacyDir).forEach(f => {
       fs.renameSync(path.join(legacyDir, f), path.join(targetDir, f));
@@ -325,9 +325,9 @@ describe('atualizar — mecanismo de backup pré-atualização', () => {
 
   afterEach(() => cleanup(tmpDir));
 
-  test('cria diretório dentro de .fase-ai-local/.backup com prefixo pre-update-', () => {
+  test('cria diretório dentro de .fase-ai/.backup com prefixo pre-update-', () => {
     const backupDir = createBackup(tmpDir);
-    assert.ok(backupDir.includes(path.join('.fase-ai-local', '.backup')));
+    assert.ok(backupDir.includes(path.join('.fase-ai', '.backup')));
     assert.ok(path.basename(backupDir).startsWith('pre-update-'));
     assert.ok(fs.existsSync(backupDir));
   });

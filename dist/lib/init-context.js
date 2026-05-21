@@ -64,7 +64,7 @@ export function buildInitContext(cwd) {
  */
 export function buildPhaseContext(cwd, phase) {
     const baseCtx = buildInitContext(cwd);
-    const phaseInfo = findEtapaInternal(cwd, phase);
+    const diskPhaseInfo = findEtapaInternal(cwd, phase);
     // Extract requirements from roadmap
     const roadmapEtapa = getRoadmapEtapaInternal(cwd, phase);
     const reqMatch = roadmapEtapa?.section?.match(/^\*\*Requirements\*\*:[^\S\n]*([^\n]*)$/m);
@@ -77,6 +77,22 @@ export function buildPhaseContext(cwd, phase) {
             .join(', ')
         : null;
     const phaseReqIds = reqExtracted && reqExtracted !== 'TBD' ? reqExtracted : null;
+    const phaseInfo = diskPhaseInfo ??
+        (roadmapEtapa
+            ? {
+                found: true,
+                directory: null,
+                phase_number: roadmapEtapa.phase_number,
+                phase_name: roadmapEtapa.phase_name,
+                phase_slug: generateSlugInternal(roadmapEtapa.phase_name || 'phase'),
+                plans: [],
+                summaries: [],
+                incomplete_plans: [],
+                has_research: false,
+                has_context: false,
+                has_verification: false,
+            }
+            : null);
     // Phase-specific paths
     const phasePaths = {
         context: null,
@@ -103,26 +119,33 @@ export function buildPhaseContext(cwd, phase) {
         }
         catch { }
     }
-    const phaseBase = () => ({
-        ...baseCtx.base(),
-        phase_found: !!phaseInfo,
-        phase_dir: phaseInfo?.directory || null,
-        phase_number: phaseInfo?.phase_number || null,
-        phase_name: phaseInfo?.phase_name || null,
-        phase_slug: phaseInfo?.phase_slug || null,
-        padded_phase: phaseInfo?.phase_number?.padStart(2, '0') || null,
-        phase_req_ids: phaseReqIds,
-        has_research: phaseInfo?.has_research || false,
-        has_context: phaseInfo?.has_context || false,
-        has_plans: (phaseInfo?.plans?.length || 0) > 0,
-        has_verification: phaseInfo?.has_verification || false,
-        plan_count: phaseInfo?.plans?.length || 0,
-        context_path: phasePaths.context,
-        research_path: phasePaths.research,
-        verification_path: phasePaths.verification,
-        uat_path: phasePaths.uat,
-        requirements_path: '.fase-ai/REQUIREMENTS.md',
-    });
+    const phaseBase = () => {
+        const result = {
+            ...baseCtx.base(),
+            phase_found: !!phaseInfo,
+            phase_dir: phaseInfo?.directory || null,
+            phase_number: phaseInfo?.phase_number || null,
+            phase_name: phaseInfo?.phase_name || null,
+            phase_slug: phaseInfo?.phase_slug || null,
+            padded_phase: phaseInfo?.phase_number?.padStart(2, '0') || null,
+            phase_req_ids: phaseReqIds,
+            has_research: phaseInfo?.has_research || false,
+            has_context: phaseInfo?.has_context || false,
+            has_plans: (phaseInfo?.plans?.length || 0) > 0,
+            has_verification: phaseInfo?.has_verification || false,
+            plan_count: phaseInfo?.plans?.length || 0,
+            requirements_path: '.fase-ai/REQUIREMENTS.md',
+        };
+        if (phasePaths.context)
+            result.context_path = phasePaths.context;
+        if (phasePaths.research)
+            result.research_path = phasePaths.research;
+        if (phasePaths.verification)
+            result.verification_path = phasePaths.verification;
+        if (phasePaths.uat)
+            result.uat_path = phasePaths.uat;
+        return result;
+    };
     return {
         ...baseCtx,
         phase,

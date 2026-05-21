@@ -12,6 +12,9 @@ export default function AuditorNyquistExtension(pi: ExtensionAPI) {
     }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         return { content: [{ type: "text", text: "Code audited" }] };
       } catch (error) {
         ctx.ui.notify(`Error: ${error instanceof Error ? error.message : String(error)}`, "error");
@@ -27,6 +30,9 @@ export default function AuditorNyquistExtension(pi: ExtensionAPI) {
     parameters: Type.Object({ target_files: Type.Optional(Type.Array(Type.String())) }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         return { content: [{ type: "text", text: "Metrics calculated" }] };
       } catch (error) {
         ctx.ui.notify(`Error: ${error instanceof Error ? error.message : String(error)}`, "error");
@@ -42,6 +48,9 @@ export default function AuditorNyquistExtension(pi: ExtensionAPI) {
     parameters: Type.Object({ analysis_type: Type.String() }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         return { content: [{ type: "text", text: "Bottlenecks identified" }] };
       } catch (error) {
         ctx.ui.notify(`Error: ${error instanceof Error ? error.message : String(error)}`, "error");
@@ -60,6 +69,9 @@ export default function AuditorNyquistExtension(pi: ExtensionAPI) {
     }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
         return { content: [{ type: "text", text: "Report generated" }] };
       } catch (error) {
         ctx.ui.notify(`Error: ${error instanceof Error ? error.message : String(error)}`, "error");

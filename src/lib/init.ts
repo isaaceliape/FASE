@@ -348,7 +348,7 @@ export function cmdInitTodos(cwd: string, area: string, raw: boolean): void {
         todos.push({
           file,
           created: createdMatch ? createdMatch[1].trim() : 'unknown',
-          title: titleMatch ? titleMatch[1].trim() : 'Sem título',
+          title: titleMatch ? titleMatch[1].trim() : 'Untitled',
           area: todoArea,
           path: '.fase-ai/todos/pending/' + file,
         });

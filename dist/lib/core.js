@@ -14,6 +14,13 @@ import { execSync } from 'child_process';
 import { MODEL_PROFILES } from './models.js';
 // ─── Re-export from phase.ts for backward compatibility ───────────────────────
 export { escapeRegex, normalizeEtapaNome, compareEtapaNum, searchEtapaInDir, findEtapaInternal, getArchivedEtapasDirs, getRoadmapEtapaInternal, getMilestoneInfo, getMilestoneEtapaFilter, } from './phase.js';
+// ─── Backward-compat re-exports for moved/renamed functions ──────────────────
+// These were previously exported directly from core.ts. Tests and external
+// callers that import from core.js continue to work without modification.
+export { loadConfig, safeReadFile } from './config.js';
+export { ensureInsidePlanejamento, isInsidePlanejamento } from './path.js';
+// Renamed: searchPhaseInDir → searchEtapaInDir, getRoadmapPhaseInternal → getRoadmapEtapaInternal
+export { searchEtapaInDir as searchPhaseInDir, getRoadmapEtapaInternal as getRoadmapPhaseInternal, } from './phase.js';
 // ─── Re-export from path.ts for backward compatibility ────────────────────────
 export { toPosixPath } from './path.js';
 // ─── Re-export from models.ts for backward compatibility ──────────────────────

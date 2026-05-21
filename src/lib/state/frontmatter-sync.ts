@@ -39,17 +39,31 @@ export function readTextArgOrFile(
  * Extracts fields from body and enriches with filesystem-derived metadata.
  */
 export function buildStateFrontmatter(bodyContent: string, cwd: string | null): ParsedFrontmatter {
-  const etapaAtual = stateExtractField(bodyContent, 'Fase Atual');
-  const etapaAtualName = stateExtractField(bodyContent, 'Nome da Fase Atual');
-  const currentPlan = stateExtractField(bodyContent, 'Plano Atual');
-  const totalEtapasRaw = stateExtractField(bodyContent, 'Total de Fases');
-  const totalPlansRaw = stateExtractField(bodyContent, 'Total de Planos na Fase');
+  const etapaAtual =
+    stateExtractField(bodyContent, 'Current Phase') || stateExtractField(bodyContent, 'Fase Atual');
+  const etapaAtualName =
+    stateExtractField(bodyContent, 'Current Etapa Name') ||
+    stateExtractField(bodyContent, 'Nome da Fase Atual');
+  const currentPlan =
+    stateExtractField(bodyContent, 'Current Plan') || stateExtractField(bodyContent, 'Plano Atual');
+  const totalEtapasRaw =
+    stateExtractField(bodyContent, 'Total Phases') ||
+    stateExtractField(bodyContent, 'Total de Fases');
+  const totalPlansRaw =
+    stateExtractField(bodyContent, 'Total Plans in Phase') ||
+    stateExtractField(bodyContent, 'Total de Planos na Fase');
   const status = stateExtractField(bodyContent, 'Status');
-  const progressRaw = stateExtractField(bodyContent, 'Progresso');
-  const lastActivity = stateExtractField(bodyContent, 'Última Atividade');
+  const progressRaw =
+    stateExtractField(bodyContent, 'Progress') || stateExtractField(bodyContent, 'Progresso');
+  const lastActivity =
+    stateExtractField(bodyContent, 'Last Activity') ||
+    stateExtractField(bodyContent, 'Última Atividade');
   const stoppedAt =
-    stateExtractField(bodyContent, 'Parado Em') || stateExtractField(bodyContent, 'Parado em');
-  const pausedAt = stateExtractField(bodyContent, 'Pausado Em');
+    stateExtractField(bodyContent, 'Stopped At') ||
+    stateExtractField(bodyContent, 'Parado Em') ||
+    stateExtractField(bodyContent, 'Parado em');
+  const pausedAt =
+    stateExtractField(bodyContent, 'Paused At') || stateExtractField(bodyContent, 'Pausado Em');
 
   let milestone: string | null = null;
   let milestoneName: string | null = null;
@@ -123,7 +137,7 @@ export function buildStateFrontmatter(bodyContent: string, cwd: string | null): 
     normalizedStatus = 'executing';
   }
 
-  const fm: ParsedFrontmatter = { gsd_state_version: '1.0' };
+  const fm: ParsedFrontmatter = { gsd_state_version: 1.0 };
 
   if (milestone) fm['milestone'] = milestone;
   if (milestoneName) fm['milestone_name'] = milestoneName;

@@ -11,7 +11,7 @@
  */
 export { ValidateHealthOptions } from './verify/types.js';
 export { cmdVerifyArtifacts, cmdVerifyKeyLinks } from './verify/verify-files.js';
-export { cmdVerifyPlanStructure, cmdVerifyPhaseCompleteness, cmdValidateConsistency } from './verify/verify-structure.js';
+export { cmdVerifyPlanStructure, cmdVerifyPhaseCompleteness, cmdValidateConsistency, } from './verify/verify-structure.js';
 export { cmdValidateHealth } from './verify/validate-health.js';
 /**
  * Verify SUMMARY.md file references and commit hashes.

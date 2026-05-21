@@ -439,9 +439,57 @@ To add a new agent:
 - **Getting Started:** [Getting Started Guide](docs/index.html)
 - **Technical Docs:** [/docs](docs/)
 - **Project Structure:** See `scripts/mapeador-codigo.md` output
+- **Pi Provider:** [docs/PI-PROVIDER-DEVELOPER-GUIDE.md](docs/PI-PROVIDER-DEVELOPER-GUIDE.md)
 
 ---
 
-**Last Updated:** 2026-04-21  
+## Pi Provider Integration
+
+FASE agents are available as interactive **Pi Skills** for the [pi coding agent](https://github.com/mariozechner/pi-coding-agent) by Mario Zechner.
+
+### Available Pi Skills
+
+All 13 FASE agents have been converted to pi skills:
+
+| Skill | Command | Description |
+|-------|---------|-------------|
+| **fase-planejador** | `/fase:planejador` | Create executable phase plans |
+| **fase-executor** | `/fase:execute` | Execute plans with checkpoint tracking |
+| **fase-verificador** | `/fase:verify` | Verify implementation quality |
+| **fase-pesquisador-fase** | `/fase:research-fase` | Research FASE framework capabilities |
+| **fase-pesquisador-projeto** | `/fase:research-project` | Analyze project structure |
+| **fase-arquiteto** | `/fase:architect` | Design system architecture |
+| **fase-auditor-nyquist** | `/fase:audit` | Audit code quality |
+| **fase-depurador** | `/fase:debug` | Debug issues systematically |
+| **fase-mapeador-codigo** | `/fase:map-code` | Map codebase structure |
+| **fase-roadmapper** | `/fase:roadmap` | Create development roadmaps |
+| **fase-sintetizador-pesquisa** | `/fase:synthesize` | Synthesize research findings |
+| **fase-verificador-plano** | `/fase:validate-plan` | Validate plan structure |
+| **fase-verificador-integracao** | `/fase:verify-integration` | Test component integration |
+
+### Installation
+
+```bash
+# Skills are automatically available when using FASE with pi
+# The .pi/skills/ directory contains all converted skills
+```
+
+### Using FASE Skills in Pi
+
+1. **Start pi** in your FASE project directory
+2. **Invoke skills** using commands like `/fase:planejador`
+3. **Use custom tools** that the skills register (e.g., `fase_validate_plan`)
+4. **Monitor progress** via UI components (widgets, status indicators)
+
+### Documentation
+
+- [Pi Provider Developer Guide](docs/PI-PROVIDER-DEVELOPER-GUIDE.md) - Technical details for extending
+- [Pi Installation & Integration](docs/PI-INSTALLATION-INTEGRATION.md) - Setup instructions
+- [FASE in Pi User Guide](docs/FASE-IN-PI-USER-GUIDE.md) - End-user documentation
+- [Pi Architecture](docs/PI-ARCHITECTURE.md) - Architecture and conversion strategy
+
+---
+
+**Last Updated:** 2026-05-01  
 **FASE Version:** 4.0.2  
 **Total Agents:** 13

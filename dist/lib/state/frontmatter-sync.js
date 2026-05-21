@@ -7,7 +7,7 @@
 import fs from 'fs';
 import path from 'path';
 import { getMilestoneInfo, getMilestoneEtapaFilter } from '../core.js';
-import { reconstructFrontmatter } from '../frontmatter.js';
+import { reconstructFrontmatter, } from '../frontmatter.js';
 import { stateExtractField } from './field-utils.js';
 /**
  * Read text from argument or file path.
@@ -29,16 +29,22 @@ export function readTextArgOrFile(cwd, value, filePath, label) {
  * Extracts fields from body and enriches with filesystem-derived metadata.
  */
 export function buildStateFrontmatter(bodyContent, cwd) {
-    const etapaAtual = stateExtractField(bodyContent, 'Fase Atual');
-    const etapaAtualName = stateExtractField(bodyContent, 'Nome da Fase Atual');
-    const currentPlan = stateExtractField(bodyContent, 'Plano Atual');
-    const totalEtapasRaw = stateExtractField(bodyContent, 'Total de Fases');
-    const totalPlansRaw = stateExtractField(bodyContent, 'Total de Planos na Fase');
+    const etapaAtual = stateExtractField(bodyContent, 'Current Phase') || stateExtractField(bodyContent, 'Fase Atual');
+    const etapaAtualName = stateExtractField(bodyContent, 'Current Etapa Name') ||
+        stateExtractField(bodyContent, 'Nome da Fase Atual');
+    const currentPlan = stateExtractField(bodyContent, 'Current Plan') || stateExtractField(bodyContent, 'Plano Atual');
+    const totalEtapasRaw = stateExtractField(bodyContent, 'Total Phases') ||
+        stateExtractField(bodyContent, 'Total de Fases');
+    const totalPlansRaw = stateExtractField(bodyContent, 'Total Plans in Phase') ||
+        stateExtractField(bodyContent, 'Total de Planos na Fase');
     const status = stateExtractField(bodyContent, 'Status');
-    const progressRaw = stateExtractField(bodyContent, 'Progresso');
-    const lastActivity = stateExtractField(bodyContent, 'Última Atividade');
-    const stoppedAt = stateExtractField(bodyContent, 'Parado Em') || stateExtractField(bodyContent, 'Parado em');
-    const pausedAt = stateExtractField(bodyContent, 'Pausado Em');
+    const progressRaw = stateExtractField(bodyContent, 'Progress') || stateExtractField(bodyContent, 'Progresso');
+    const lastActivity = stateExtractField(bodyContent, 'Last Activity') ||
+        stateExtractField(bodyContent, 'Última Atividade');
+    const stoppedAt = stateExtractField(bodyContent, 'Stopped At') ||
+        stateExtractField(bodyContent, 'Parado Em') ||
+        stateExtractField(bodyContent, 'Parado em');
+    const pausedAt = stateExtractField(bodyContent, 'Paused At') || stateExtractField(bodyContent, 'Pausado Em');
     let milestone = null;
     let milestoneName = null;
     if (cwd) {
@@ -115,7 +121,7 @@ export function buildStateFrontmatter(bodyContent, cwd) {
     else if (statusLower.includes('ready to execute')) {
         normalizedStatus = 'executing';
     }
-    const fm = { gsd_state_version: '1.0' };
+    const fm = { gsd_state_version: 1.0 };
     if (milestone)
         fm['milestone'] = milestone;
     if (milestoneName)

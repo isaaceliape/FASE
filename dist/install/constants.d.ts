@@ -1,6 +1,7 @@
 export declare const cyan = "\u001B[36m";
 export declare const green = "\u001B[32m";
 export declare const yellow = "\u001B[33m";
+export declare const red = "\u001B[31m";
 export declare const dim = "\u001B[2m";
 export declare const reset = "\u001B[0m";
 export declare const FASE_CODEX_MARKER = "# FASE Agent Configuration \u2014 managed by fase-ai installer";

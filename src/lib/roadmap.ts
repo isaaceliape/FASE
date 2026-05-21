@@ -10,7 +10,7 @@ export function cmdRoadmapGetPhase(cwd: string, etapaNum: string, raw: boolean):
   const roadmapPath = path.join(cwd, '.fase-ai', 'ROADMAP.md');
 
   if (!fs.existsSync(roadmapPath)) {
-    output({ found: false, error: 'ROADMAP.md não encontrado' }, raw, '');
+    output({ found: false, error: 'ROADMAP.md not found' }, raw, '');
     return;
   }
 
@@ -53,11 +53,10 @@ export function cmdRoadmapGetPhase(cwd: string, etapaNum: string, raw: boolean):
     const etapaNome = headerMatch[1].trim();
     const headerIndex = headerMatch.index ?? 0;
     const restOfContent = content.slice(headerIndex);
-    const nextHeaderMatch = restOfContent.match(/\n#{2,4}\s+Phase\s+\d/i);
+    const nextHeaderMatch = restOfContent.match(/\n#{2,4}\s+(?:Phase|Fase|Etapa)\s+\d/i);
     const sectionEnd = nextHeaderMatch
       ? headerIndex + (nextHeaderMatch.index ?? 0)
       : content.length;
-
     const section = content.slice(headerIndex, sectionEnd).trim();
     const goalMatch = section.match(/\*\*Goal:\*\*\s*([^\n]+)/i);
     const goal = goalMatch ? goalMatch[1].trim() : null;
@@ -94,10 +93,7 @@ export function cmdRoadmapAnalyze(cwd: string, raw: boolean): void {
   const roadmapPath = path.join(cwd, '.fase-ai', 'ROADMAP.md');
 
   if (!fs.existsSync(roadmapPath)) {
-    output(
-      { error: 'ROADMAP.md não encontrado', milestones: [], phases: [], current_phase: null },
-      raw
-    );
+    output({ error: 'ROADMAP.md not found', milestones: [], phases: [], current_phase: null }, raw);
     return;
   }
 
@@ -125,7 +121,7 @@ export function cmdRoadmapAnalyze(cwd: string, raw: boolean): void {
 
     const sectionStart = match.index;
     const restOfContent = content.slice(sectionStart);
-    const nextHeader = restOfContent.match(/\n#{2,4}\s+Phase\s+\d/i);
+    const nextHeader = restOfContent.match(/\n#{2,4}\s+(?:Phase|Fase|Etapa)\s+\d/i);
     const sectionEnd = nextHeader ? sectionStart + (nextHeader.index ?? 0) : content.length;
     const section = content.slice(sectionStart, sectionEnd);
 
@@ -166,7 +162,7 @@ export function cmdRoadmapAnalyze(cwd: string, raw: boolean): void {
     } catch {}
 
     const checkboxPattern = new RegExp(
-      `-\\s*\\[(x| )\\]\\s*.*Phase\\s+${escapeRegex(etapaNum)}`,
+      `-\\s*\\[(x| )\\]\\s*.*(?:Phase|Fase|Etapa)\\s+${escapeRegex(etapaNum)}`,
       'i'
     );
     const checkboxMatch = content.match(checkboxPattern);
@@ -208,7 +204,7 @@ export function cmdRoadmapAnalyze(cwd: string, raw: boolean): void {
   const totalSummaries = phases.reduce((sum, p) => sum + p.summary_count, 0);
   const completedPhases = phases.filter((p) => p.disk_status === 'complete').length;
 
-  const checklistPattern = /-\s*\[[ x]\]\s*\*\*Phase\s+(\d+[A-Z]?(?:\.\d+)*)/gi;
+  const checklistPattern = /-\s*\[[ x]\]\s*\*\*(?:Phase|Fase|Etapa)\s+(\d+[A-Z]?(?:\.\d+)*)/gi;
   const checklistPhases = new Set<string>();
   let checklistMatch: RegExpExecArray | null;
   while ((checklistMatch = checklistPattern.exec(content)) !== null) {
@@ -260,7 +256,7 @@ export function cmdRoadmapUpdatePlanProgress(cwd: string, etapaNum: string, raw:
   }
 
   const isComplete = summaryCount >= planCount;
-  const status = isComplete ? 'Completo' : summaryCount > 0 ? 'Em Progresso' : 'Planejado';
+  const status = isComplete ? 'Complete' : summaryCount > 0 ? 'In Progress' : 'Planned';
   const today = new Date().toISOString().split('T')[0];
 
   if (!fs.existsSync(roadmapPath)) {
@@ -301,7 +297,7 @@ export function cmdRoadmapUpdatePlanProgress(cwd: string, etapaNum: string, raw:
 
   if (isComplete) {
     const checkboxPattern = new RegExp(
-      `(-\\s*\\[)[ ](\\]\\s*.*Phase\\s+${phaseEscaped}[:\\s][^\\n]*)`,
+      `(-\\s*\\[)[ ](\\]\\s*.*(?:Phase|Fase|Etapa)\\s+${phaseEscaped}[:\\s][^\\n]*)`,
       'i'
     );
     roadmapContent = roadmapContent.replace(checkboxPattern, `$1x$2 (completed ${today})`);

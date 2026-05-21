@@ -75,7 +75,7 @@ export function cmdVerifySummary(
           commits_exist: false,
           self_check: 'not_found',
         },
-        errors: ['SUMMARY.md não encontrado'],
+        errors: ['SUMMARY.md not found'],
       },
       raw,
       'failed'

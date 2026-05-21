@@ -144,7 +144,7 @@ export function findEtapaInternal(cwd, etapa) {
         return null;
     const etapasDir = path.join(cwd, '.fase-ai', 'etapas');
     const normalized = normalizeEtapaNome(etapa);
-    const current = searchEtapaInDir(etapasDir, '.fase-ai/phases', normalized);
+    const current = searchEtapaInDir(etapasDir, '.fase-ai/etapas', normalized);
     if (current)
         return current;
     const milestonesDir = path.join(cwd, '.fase-ai', 'milestones');
@@ -291,7 +291,7 @@ export function getMilestoneEtapaFilter(cwd) {
     const milestonePhaseNums = new Set();
     try {
         const roadmap = fs.readFileSync(path.join(cwd, '.fase-ai', 'ROADMAP.md'), 'utf-8');
-        const phasePattern = /#{2,4}\s*Phase\s+(\d+[A-Z]?(?:\.\d+)*)\s*:/gi;
+        const phasePattern = /#{2,4}\s*(?:Phase|Fase|Etapa)\s+(\d+[A-Z]?(?:\.\d+)*)\s*:/gi;
         let m;
         while ((m = phasePattern.exec(roadmap)) !== null) {
             milestonePhaseNums.add(m[1]);

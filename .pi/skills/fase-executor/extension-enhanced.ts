@@ -51,6 +51,10 @@ export default function ExecutorEnhancedExtension(pi: ExtensionAPI) {
     }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
+
         executionState.active = true;
         executionState.currentPhase = params.phase_number;
         executionState.totalPhases = params.total_phases;
@@ -117,6 +121,10 @@ Phase ${params.phase_number} of ${params.total_phases} finished
     parameters: Type.Object({}),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
+      try {
         // Mock agent statuses
         const agents: AgentStatus[] = [
           { name: "Planejador", state: "idle", progress: 100, currentTask: "Planning complete" },
@@ -147,6 +155,10 @@ Phase ${params.phase_number} of ${params.total_phases} finished
     description: "Display execution flow visualization",
     parameters: Type.Object({}),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
+      try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
       try {
         const steps: ExecutionStep[] = [
           { stepNumber: 1, name: "Initialize execution", agent: "Executor", status: "completed", duration: 2 },
@@ -180,6 +192,10 @@ Phase ${params.phase_number} of ${params.total_phases} finished
     description: "Display execution statistics",
     parameters: Type.Object({}),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
+      try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
       try {
         const stats: ExecutionStats = {
           totalTasks: 12,
@@ -219,6 +235,10 @@ Phase ${params.phase_number} of ${params.total_phases} finished
       tasks: Type.Array(Type.String()),
     }),
     async execute(toolCallId, params, signal, onUpdate, ctx) {
+      try {
+        // Sanitize toolCallId to match Anthropic API pattern: ^[a-zA-Z0-9_-]+$
+        // The pi agent may generate IDs with invalid characters that cause API errors
+        const sanitizedToolCallId = toolCallId.replace(/[^a-zA-Z0-9_-]/g, "_");
       try {
         const tasks: TaskProgress[] = params.tasks.map((name, i) => ({
           current: 0,
