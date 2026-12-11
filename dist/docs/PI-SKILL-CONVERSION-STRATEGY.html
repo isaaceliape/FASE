@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>PI-SKILL-CONVERSION-STRATEGY - FASE Docs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-dWl2hjFlPDATYNKGRekq9h+OhN6Z3BYV+VCugMzKa+2ZgIVsK0Y2SjC1+e6i7B9WDu9Zy4gxXVW5tADhJYXnzw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+/* FASE Documentation Styles */
+/* Extracted from build-docs.cjs for maintainability */
+
+:root {
+  --primary: #00ff88;
+  --secondary: #00bfff;
+  --warning: #ffaa00;
+  --danger: #ff3366;
+  --dark-bg: #0a0e27;
+  --grid-bg: #111827;
+  --text: #e5e7eb;
+  --dim: #9ca3af;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--dark-bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  background-color: var(--grid-bg);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.logo:hover {
+  color: var(--primary);
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.logo:hover span {
+  color: var(--secondary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  border: none;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.content-wrapper {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: var(--grid-bg);
+  border-right: 1px solid rgba(0, 255, 136, 0.1);
+  padding: 20px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebar h3 {
+  color: var(--primary);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  margin-top: 20px;
+}
+
+.sidebar h3:first-child {
+  margin-top: 0;
+}
+
+.sidebar-link {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-link:hover {
+  color: var(--primary);
+  background-color: rgba(0, 255, 136, 0.1);
+  border-left-color: var(--primary);
+}
+
+.sidebar-link.active {
+  color: var(--primary);
+  background-color: rgba(0, 255, 136, 0.15);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px;
+}
+
+h1 {
+  color: var(--primary);
+  font-size: 2rem;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 10px;
+}
+
+h2 {
+  color: var(--secondary);
+  font-size: 1.5rem;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+h3 {
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 15px;
+  color: var(--text);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--primary);
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: var(--secondary);
+  border-bottom-style: solid;
+}
+
+code {
+  background-color: var(--dark-bg);
+  color: var(--primary);
+  padding: 0.2rem 0.4rem;
+  border-radius: 2px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  background-color: var(--dark-bg);
+  border: 1px solid var(--dim);
+  border-radius: 4px;
+  padding: 15px;
+  overflow-x: auto;
+  margin: 15px 0;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  color: var(--primary);
+}
+
+ul, ol {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+li {
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+blockquote {
+  border-left: 4px solid var(--primary);
+  background-color: var(--dark-bg);
+  padding: 15px;
+  margin: 15px 0;
+  color: var(--dim);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  border: 1px solid var(--dim);
+}
+
+th {
+  background-color: var(--dark-bg);
+  color: var(--primary);
+  padding: 12px;
+  text-align: left;
+  border-bottom: 2px solid var(--primary);
+  border-right: 1px solid var(--dim);
+  font-weight: 600;
+}
+
+th:last-child {
+  border-right: none;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--dim);
+  border-right: 1px solid var(--dim);
+}
+
+td:last-child {
+  border-right: none;
+}
+
+tr:hover {
+  background-color: rgba(0, 255, 136, 0.05);
+}
+
+strong {
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+em {
+  color: var(--dim);
+  font-style: italic;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--dim);
+  margin: 30px 0;
+}
+
+.version-badge {
+  display: inline-block;
+  background-color: rgba(0, 255, 136, 0.15);
+  color: var(--primary);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--primary);
+  margin-bottom: 20px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* Font Awesome Icon Styling */
+i[class*="fa"] {
+  color: var(--primary);
+  margin-right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-link i {
+  margin-right: 0.5rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .content-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+    max-height: 150px;
+    overflow-x: auto;
+    display: flex;
+    gap: 10px;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .sidebar-link {
+    white-space: nowrap;
+    margin-bottom: 0;
+  }
+
+  .main {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="index.html" class="logo">fase<span>-</span>ai</a>
+    <div class="nav-links">
+      <a href="{{HOME_LINK}}">Home</a>
+      <a href="https://github.com/isaaceliape/FASE">GitHub</a>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <aside class="sidebar">
+      <h3><i class="fa fa-book"></i> Documentação</h3>
+      <a href="index.html" class="sidebar-link "><i class="fa fa-book"></i> README</a>
+<a href="COMANDOS.html" class="sidebar-link "><i class="fa fa-list-check"></i> Comandos</a>
+<a href="GUIA-DO-USUARIO.html" class="sidebar-link "><i class="fa fa-book-open"></i> Guia do Usuário</a>
+<a href="CONTRIBUINDO.html" class="sidebar-link "><i class="fa fa-handshake"></i> Guia de Contribuição</a>
+<a href="HOOKS.html" class="sidebar-link "><i class="fa fa-wrench"></i> Git Hooks</a>
+<a href="NPM-REGISTRY.html" class="sidebar-link "><i class="fa fa-box"></i> NPM Registry</a>
+<a href="technical/padronizacao-caminhos.html" class="sidebar-link "><i class="fa fa-road"></i> Padronização de Caminhos</a>
+<a href="maintainers/MANTENEDORES.html" class="sidebar-link "><i class="fa fa-user-tie"></i> Guia de Maintainers</a>
+<a href="CONTEXT-MONITOR.html" class="sidebar-link "><i class="fa fa-chart-bar"></i> Monitor de Contexto</a>
+    </aside>
+
+    <main class="main">
+      <div class="version-badge"><i class="fa fa-box"></i> Versão 5.1.0</div>
+      <h1>PI SKILL CONVERSION STRATEGY: FASE Agents to Pi Skills + Extensions</h1>
+<p><strong>Date:</strong> 2026-05-01<br><strong>Status:</strong> Complete<br><strong>Task:</strong> 1.2 - Analyze FASE Agent Structure + Task 1.3 Partial</p>
+<hr>
+<h2>📋 Executive Summary</h2>
+<p>FASE agents follow a consistent structure that maps naturally to Pi skills + extensions:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>FASE Agent</th>
+<th>Maps to Pi</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Metadata</strong></td>
+<td>YAML frontmatter</td>
+<td>Skill SKILL.md frontmatter</td>
+<td>name, description, tools</td>
+</tr>
+<tr>
+<td><strong>Instructions</strong></td>
+<td><code>&lt;role&gt;</code>, <code>&lt;project_context&gt;</code></td>
+<td>Skill SKILL.md body</td>
+<td>Step-by-step guidance</td>
+</tr>
+<tr>
+<td><strong>Integration Points</strong></td>
+<td><code>&lt;tools&gt;</code>, <code>&lt;skills&gt;</code> fields</td>
+<td>Extension custom tools</td>
+<td>Register as callable tools</td>
+</tr>
+<tr>
+<td><strong>Workflow</strong></td>
+<td><code>&lt;execution_flow&gt;</code> steps</td>
+<td>Extension event handlers</td>
+<td>Step orchestration</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Step-level criteria</td>
+<td>Skill verification section</td>
+<td>Confirmation checklist</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td>File artifacts</td>
+<td>Skill references</td>
+<td>Generated files</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>🏗️ FASE Agent Architecture</h2>
+<h3>Standard Structure (All 5 Agents)</h3>
+<pre><code class="language-yaml">---
+name: fase-{agent-name}
+description: [What agent does, when triggered]
+tools: Read, Write, Bash, Grep, Glob, WebFetch, ...  # Available tools
+color: [green|yellow|blue|...]                       # Agent type indicator
+skills: [fase-{workflow}-workflow]                   # Related skills
+---
+
+&lt;role&gt;
+[Agent responsibilities and core purpose]
+&lt;/role&gt;
+
+&lt;project_context&gt;
+[Instructions for discovering project patterns]
+&lt;/project_context&gt;
+
+&lt;session_context&gt;
+[Continuity protocol]
+&lt;/session_context&gt;
+
+&lt;context_probe&gt;
+[Questions to ask if missing info]
+&lt;/context_probe&gt;
+
+&lt;execution_flow&gt;
+&lt;step name=&quot;...&quot;&gt;...&lt;/step&gt;
+...
+&lt;/execution_flow&gt;
+
+[Additional support sections: deviation_rules, checkpoints, etc.]
+</code></pre>
+<h3>Agents Analyzed</h3>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>File</th>
+<th>Lines</th>
+<th>Key Sections</th>
+<th>Tool Set</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>fase-planejador</strong></td>
+<td><code>agentes/fase-planejador.md</code></td>
+<td>1200+</td>
+<td>role, execution_flow, dependency_graph, plan_format</td>
+<td>Read, Write, Bash, Glob, Grep, WebFetch</td>
+</tr>
+<tr>
+<td><strong>fase-executor</strong></td>
+<td><code>agentes/fase-executor.md</code></td>
+<td>1100+</td>
+<td>role, execution_flow, deviation_rules, authentication_gates</td>
+<td>Read, Write, Edit, Bash, Grep, Glob</td>
+</tr>
+<tr>
+<td><strong>fase-verificador</strong></td>
+<td><code>agentes/fase-verificador.md</code></td>
+<td>900+</td>
+<td>role, execution_flow, verification_model</td>
+<td>Read, Bash, Grep, Glob</td>
+</tr>
+<tr>
+<td><strong>fase-pesquisador-fase</strong></td>
+<td><code>agentes/fase-pesquisador-fase.md</code></td>
+<td>800+</td>
+<td>role, discovery_protocol, research_flow</td>
+<td>Read, Bash, WebFetch, Grep</td>
+</tr>
+<tr>
+<td><strong>fase-pesquisador-projeto</strong></td>
+<td><code>agentes/fase-pesquisador-projeto.md</code></td>
+<td>1000+</td>
+<td>role, architecture_discovery, dependency_mapping</td>
+<td>Read, Bash, Grep, Glob</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>🔄 Mapping: FASE Components → Pi Skills + Extensions</h2>
+<h3>Component 1: Metadata → Skill Frontmatter</h3>
+<p><strong>FASE:</strong></p>
+<pre><code class="language-yaml">---
+name: fase-planejador
+description: Cria planos de fase executáveis com divisão de tarefas...
+tools: Read, Write, Bash, Glob, Grep, WebFetch
+color: green
+skills: [fase-planner-workflow]
+---
+</code></pre>
+<p><strong>→ Pi Skill Frontmatter:</strong></p>
+<pre><code class="language-yaml">---
+name: fase-planejador
+description: Creates executable phase plans with task division, dependency analysis, and backward verification. Use when planning phases with the /fase:plan command.
+compatibility: Node.js 18+, FASE 4.0+
+metadata:
+  agent_type: planner
+  target_tools: [fase_validate_plan, fase_analyze_deps]
+  workflow_skill: fase-planner-workflow
+---
+</code></pre>
+<p><strong>Conversion Rules:</strong></p>
+<ul>
+<li><code>name</code> → <code>name</code> (lowercase hyphenated)</li>
+<li><code>description</code> → <code>description</code> (expand slightly for discovery clarity)</li>
+<li><code>tools</code> → <code>metadata.target_tools</code> (subset that&#39;s FASE-specific)</li>
+<li><code>color</code> → <code>metadata.agent_type</code> (semantic meaning)</li>
+<li><code>skills</code> → <code>metadata.workflow_skill</code> (reference)</li>
+</ul>
+<h3>Component 2: Role + Instructions → Skill Body</h3>
+<p><strong>FASE:</strong></p>
+<pre><code class="language-markdown">&lt;role&gt;
+Você é um planejador FASE. Cria planos de fase executáveis com divisão 
+de tarefas, análise de dependências e verificação de trás pra frente.
+
+**Responsabilidades principais:**
+- Decompor fases em planos otimizados
+- Construir grafos de dependência
+- Derivativos must-haves
+&lt;/role&gt;
+
+&lt;project_context&gt;
+Antes de planejar, descubra o contexto do projeto:
+- Leia ./CLAUDE.md se existir
+- Verifique skills/ no diretório
+- NÃO carregue AGENTS.md completos
+&lt;/project_context&gt;
+</code></pre>
+<p><strong>→ Pi Skill Markdown:</strong></p>
+<pre><code class="language-markdown"># FASE Planejador
+
+Creates executable phase plans with task division, dependency analysis, and backward verification.
+
+## When to Use
+
+Use this skill when:
+- Planning a development phase with multiple features/tasks
+- Tasks have dependencies that need careful analysis
+- You want to generate PLANO.md files for execution
+- You need to identify parallelizable work vs sequential work
+
+## Setup
+
+Before using this skill, ensure:
+```bash
+cd /path/to/fase/project
+ls -la ROTEIRO.md ESTADO.md CONTEXTO.md
+</code></pre>
+<h2>Steps</h2>
+<h3>1. Discover Project Context</h3>
+<p>Read project guidelines and conventions:</p>
+<pre><code class="language-bash">cat ./CLAUDE.md          # Project guidelines (if exists)
+ls -la agentes/          # Available agents
+cat comandos/ESTADO.md   # Current project state
+</code></pre>
+<h3>2. Understand the Phase</h3>
+<p>Load the phase requirements:</p>
+<pre><code class="language-bash">grep -A 10 &quot;### Etapa&quot; comandos/ROTEIRO.md
+</code></pre>
+<h3>3. Analyze Dependencies</h3>
+<ul>
+<li>Identify tasks that must run sequentially</li>
+<li>Identify tasks that can run in parallel</li>
+<li>Create dependency graph (tasks → needs → creates → depends_on)</li>
+</ul>
+<h3>4. Create PLANO.md</h3>
+<p>Generate an executable plan file with:</p>
+<ul>
+<li>Objective (what and why)</li>
+<li>Context (file references @file)</li>
+<li>Tasks (2-3 per plan, organized by execution stage/etapa)</li>
+<li>Verification (how to confirm completion)</li>
+<li>Success criteria (measurable outcomes)</li>
+</ul>
+<h3>5. Validate Structure</h3>
+<p>Ensure:</p>
+<ul>
+<li>All required tasks are present</li>
+<li>Dependencies are correct</li>
+<li>Estimate ~50% context usage max</li>
+<li>No files modified by multiple plans</li>
+</ul>
+<h2>Examples</h2>
+<h3>Example 1: Feature Plan</h3>
+<p>Plan for implementing user authentication:</p>
+<ul>
+<li>Task 1: Create User model + database migration</li>
+<li>Task 2: Create auth API endpoint</li>
+<li>Task 3: Create login UI component</li>
+<li>These can run in parallel after models are defined</li>
+</ul>
+<h3>Example 2: Multi-phase Plan</h3>
+<p>For a complex refactoring:</p>
+<ul>
+<li>Stage 1 (parallel): Create interfaces + type definitions</li>
+<li>Stage 2 (sequential): Implement consumers of interfaces</li>
+<li>Stage 3 (verification): Integration testing</li>
+</ul>
+<h2>Troubleshooting</h2>
+<p><strong>Issue:</strong> Too many tasks in one plan
+<strong>Solution:</strong> Divide by subsystem (DB + API + UI = 3 plans) or by stage (foundation → implementation → testing)</p>
+<p><strong>Issue:</strong> Unclear dependencies<br><strong>Solution:</strong> For each task, ask: what must exist before this runs? What does this create?</p>
+<p><strong>Issue:</strong> Circular dependencies
+<strong>Solution:</strong> Reorder tasks to break cycles, or refactor into smaller, independent tasks</p>
+<pre><code>
+**Conversion Rules:**
+- `&lt;role&gt;` → Skill heading + &quot;When to Use&quot; section
+- `&lt;project_context&gt;` → Setup section with actual commands
+- Numbered steps in `&lt;execution_flow&gt;` → Skill &quot;Steps&quot; section
+- Detailed instructions → Markdown sections with code blocks
+- Prerequisites → &quot;Setup&quot; section
+- Example workflows → &quot;Examples&quot; section
+- Common issues → &quot;Troubleshooting&quot; section
+
+### Component 3: Tools + Capabilities → Extension Custom Tools + Commands
+
+**FASE Agent Declares Tools:**
+```yaml
+tools: Read, Write, Bash, Glob, Grep, WebFetch
+</code></pre>
+<p>These are already available in pi. But FASE agents also perform specialized operations:</p>
+<p><strong>FASE Planejador Operations:</strong></p>
+<ul>
+<li>Validate PLANO.md structure</li>
+<li>Analyze task dependencies</li>
+<li>Check plan feasibility</li>
+<li>Generate must_haves</li>
+</ul>
+<p><strong>→ Pi Extension Custom Tools:</strong></p>
+<pre><code class="language-typescript">// .pi/skills/fase-planejador/extension.ts
+
+pi.registerTool({
+  name: &quot;fase_validate_plan&quot;,
+  label: &quot;Validate FASE Plan&quot;,
+  description: &quot;Validates PLANO.md structure and frontmatter&quot;,
+  parameters: Type.Object({
+    plan_path: Type.String({ description: &quot;Path to PLANO.md file&quot; }),
+  }),
+  async execute(id, params, signal, onUpdate, ctx) {
+    // Call native validation
+    const result = validate_plan_structure(params.plan_path);
+    return {
+      content: [{ type: &quot;text&quot;, text: format_validation_result(result) }],
+      details: result,
+    };
+  },
+});
+
+pi.registerTool({
+  name: &quot;fase_analyze_dependencies&quot;,
+  label: &quot;Analyze Task Dependencies&quot;,
+  description: &quot;Builds dependency graph for tasks in a plan&quot;,
+  parameters: Type.Object({
+    plan_path: Type.String(),
+  }),
+  async execute(id, params) {
+    const graph = analyze_dependencies(params.plan_path);
+    return { content: [...], details: graph };
+  },
+});
+
+pi.registerCommand(&quot;fase:plan&quot;, {
+  description: &quot;Plan a FASE phase: /fase:plan &lt;phase-name&gt;&quot;,
+  handler: async (args, ctx) =&gt; {
+    ctx.ui.notify(`Planning phase: ${args}`, &quot;info&quot;);
+    // Orchestrate planning workflow
+  },
+});
+</code></pre>
+<h3>Component 4: Execution Flow → Extension Event Handlers</h3>
+<p><strong>FASE:</strong></p>
+<pre><code class="language-markdown">&lt;execution_flow&gt;
+
+&lt;step name=&quot;load_project_state&quot; priority=&quot;first&quot;&gt;
+Carregue contexto de planejamento:
+```bash
+INIT=$(node &quot;$HOME/.claude/fase/bin/fase-tools.cjs&quot; init plan-phase &quot;${PHASE}&quot;)
+</code></pre>
+</step><step name="build_dependency_graph">
+Mapeie dependências...
+</step><p>...</p>
+</execution_flow>
+```<p><strong>→ Pi Extension Event Handlers:</strong></p>
+<pre><code class="language-typescript">// Orchestrate multi-step workflow via events
+
+pi.on(&quot;session_start&quot;, async (event, ctx) =&gt; {
+  // Load project state (equivalent to load_project_state step)
+  const state = await loadFaseState(ctx.cwd);
+  ctx.ui.notify(`Loaded FASE project at ${state.path}`, &quot;info&quot;);
+  
+  // Store in session for later steps
+  pi.appendEntry(&quot;fase-state&quot;, { initialized: true, ...state });
+});
+
+pi.on(&quot;tool_call&quot;, async (event, ctx) =&gt; {
+  if (isToolCallEventType(&quot;fase_analyze_dependencies&quot;, event)) {
+    // Pre-validate before analysis (load_project_state)
+    const state = await loadFaseState(ctx.cwd);
+    if (!state.initialized) {
+      return { block: true, reason: &quot;Project not initialized&quot; };
+    }
+  }
+});
+
+pi.on(&quot;tool_result&quot;, async (event, ctx) =&gt; {
+  if (event.toolName === &quot;fase_validate_plan&quot;) {
+    // Post-processing of validation (equivalent to verification step)
+    const result = event.details;
+    if (!result.valid) {
+      return {
+        content: [
+          { 
+            type: &quot;text&quot;, 
+            text: `⚠️ Plan validation failed:\n${result.errors.join(&quot;\n&quot;)}` 
+          }
+        ],
+      };
+    }
+  }
+});
+</code></pre>
+<h3>Component 5: Verification &amp; Success Criteria → Skill + Extension UI</h3>
+<p><strong>FASE Verification:</strong></p>
+<pre><code class="language-markdown">## Verificação
+
+1. ✅ Cada plano tem depends_on correto
+2. ✅ Números de etapa sequenciais
+3. ✅ Nenhum arquivo modificado por múltiplos planos
+4. ✅ Cada tarefa tem &lt;name&gt;, &lt;action&gt;, &lt;verify&gt;, &lt;done&gt;
+
+## Critérios de Sucesso
+
+- [ ] PLANO.md criado e syntactically válido
+- [ ] Todas as decisões do usuário honradas
+- [ ] Grafo de dependência sem ciclos
+</code></pre>
+<p><strong>→ Pi Skill Reference + Extension UI:</strong></p>
+<p><strong>In Skill:</strong></p>
+<pre><code class="language-markdown">## Verification
+
+After running this skill, verify:
+
+1. **Plan file exists and is valid**
+   ```bash
+   cat comandos/fases/XX-name/XX-NN-PLANO.md | head -20
+</code></pre>
+<p>   Should show YAML frontmatter with phase, plan, type, etapa, depends_on</p>
+<ol start="2">
+<li><p><strong>No file conflicts</strong></p>
+<pre><code class="language-bash">grep -h &quot;^files_modified:&quot; comandos/fases/XX-*/*.md | sort | uniq -d
+</code></pre>
+<p>Should return nothing (no files in multiple plans)</p>
+</li>
+<li><p><strong>Dependencies are resolvable</strong></p>
+<pre><code class="language-bash">cat comandos/fases/XX-name/XX-NN-PLANO.md | grep &quot;depends_on:&quot;
+</code></pre>
+<p>All referenced plans should exist</p>
+</li>
+</ol>
+<h2>Success Criteria</h2>
+<ul>
+<li>✅ Plan created with complete frontmatter (phase, plan, type, etapa, etc.)</li>
+<li>✅ All user decisions from CONTEXTO.md honored</li>
+<li>✅ No circular dependencies (task A → B → A)</li>
+<li>✅ Maximum 2-3 tasks per plan</li>
+<li>✅ Each task: name, action, verify, done</li>
+<li>✅ Ready for execution with <code>/fase:execute-etapa</code></li>
+</ul>
+<pre><code>
+**In Extension (UI):**
+```typescript
+// Plan validation widget
+pi.on(&quot;tool_result&quot;, async (event, ctx) =&gt; {
+  if (event.toolName === &quot;fase_validate_plan&quot;) {
+    const result = event.details;
+    
+    if (result.valid) {
+      ctx.ui.setWidget(&quot;fase&quot;, [
+        &quot;✅ Plan Structure: Valid&quot;,
+        `  - Phase: ${result.phase}`,
+        `  - Tasks: ${result.task_count}`,
+        `  - Stages: ${result.max_etapa}`,
+        `  - Files: ${result.files_modified.length}`,
+      ]);
+    } else {
+      ctx.ui.setWidget(&quot;fase&quot;, [
+        &quot;❌ Plan Validation Failed&quot;,
+        ...result.errors.map(e =&gt; `  - ${e}`),
+      ]);
+    }
+  }
+});
+</code></pre>
+<hr>
+<h2>📊 Agent-by-Agent Conversion Map</h2>
+<h3>1. Fase-Planejador → FASE Planejador Skill</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Pi Skill</th>
+<th>Pi Extension</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;role&gt;</code></td>
+<td>&quot;When to Use&quot; section</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td><code>&lt;execution_flow&gt;</code> (7 steps)</td>
+<td>Sections: Project Discovery, Phase Analysis, Dependencies, Plan Generation</td>
+<td>Event handlers for orchestration</td>
+</tr>
+<tr>
+<td><code>&lt;plan_format&gt;</code> section</td>
+<td>Reference docs: &quot;Plan Format Guide&quot;</td>
+<td><code>fase_validate_plan</code> tool</td>
+</tr>
+<tr>
+<td><code>&lt;dependency_graph&gt;</code> section</td>
+<td>Reference section: &quot;Understanding Dependencies&quot;</td>
+<td><code>fase_analyze_dependencies</code> tool</td>
+</tr>
+<tr>
+<td><code>&lt;goal_backward&gt;</code> section</td>
+<td>Example: &quot;Using Backward Verification&quot;</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Validation criteria</td>
+<td>Verification checklist in skill</td>
+<td><code>fase:plan-validate</code> command</td>
+</tr>
+</tbody></table>
+<p><strong>Tools Needed:</strong></p>
+<ul>
+<li><code>fase_validate_plan(path)</code> - Validates PLANO.md frontmatter and structure</li>
+<li><code>fase_analyze_dependencies(path)</code> - Builds dependency graph for tasks</li>
+<li><code>fase_check_plan_feasibility(path)</code> - Checks if plan can execute as written</li>
+</ul>
+<p><strong>Commands:</strong></p>
+<ul>
+<li><code>/fase:plan</code> - Plan a phase</li>
+<li><code>/fase:plan-validate</code> - Validate existing plan</li>
+<li><code>/fase:analyze-deps</code> - Analyze dependencies</li>
+</ul>
+<p><strong>UI Components:</strong></p>
+<ul>
+<li>Dependency graph visualizer (tree view)</li>
+<li>Task timeline/Gantt chart for etapas</li>
+<li>Validation checklist widget</li>
+</ul>
+<hr>
+<h3>2. Fase-Executor → FASE Executor Skill</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Pi Skill</th>
+<th>Pi Extension</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;role&gt;</code></td>
+<td>Core skill description</td>
+<td>Task orchestration</td>
+</tr>
+<tr>
+<td><code>&lt;execution_flow&gt;</code> (7 steps)</td>
+<td>Workflow: Load → Parse → Execute → Track → Verify → Commit → Summary</td>
+<td>Event-driven execution</td>
+</tr>
+<tr>
+<td><code>&lt;deviation_rules&gt;</code></td>
+<td>&quot;Handling Unexpected Issues&quot; section</td>
+<td>Auto-correction logic in tool handlers</td>
+</tr>
+<tr>
+<td><code>&lt;checkpoint_protocol&gt;</code></td>
+<td>&quot;Understanding Checkpoints&quot; section</td>
+<td>Checkpoint detection + UI</td>
+</tr>
+<tr>
+<td><code>&lt;authentication_gates&gt;</code></td>
+<td>&quot;Auth Gate Protocol&quot; reference</td>
+<td>Auth handling in tool_call event</td>
+</tr>
+</tbody></table>
+<p><strong>Tools Needed:</strong></p>
+<ul>
+<li><code>fase_execute_task(task_id, context)</code> - Execute a single task</li>
+<li><code>fase_verify_task(task_id)</code> - Run verification for a task</li>
+<li><code>fase_checkpoint_save(data)</code> - Save checkpoint</li>
+<li><code>fase_commit_task(task_id, message)</code> - Create atomic commit</li>
+</ul>
+<p><strong>Commands:</strong></p>
+<ul>
+<li><code>/fase:execute</code> - Execute current task</li>
+<li><code>/fase:execute-plan</code> - Run entire plan</li>
+<li><code>/fase:checkpoint-load</code> - Load previous checkpoint</li>
+</ul>
+<p><strong>UI Components:</strong></p>
+<ul>
+<li>Execution progress bar</li>
+<li>Current task indicator</li>
+<li>Task result displayer</li>
+<li>Checkpoint timeline</li>
+</ul>
+<hr>
+<h3>3. Fase-Verificador → FASE Verificador Skill</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Pi Skill</th>
+<th>Pi Extension</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;role&gt;</code></td>
+<td>Skill description</td>
+<td>Verification orchestration</td>
+</tr>
+<tr>
+<td><code>&lt;verification_model&gt;</code></td>
+<td>Core sections</td>
+<td>Implementation logic</td>
+</tr>
+<tr>
+<td><code>&lt;execution_flow&gt;</code></td>
+<td>Checklist format</td>
+<td>Tool implementations</td>
+</tr>
+<tr>
+<td>Quality gates</td>
+<td>Reference section</td>
+<td><code>fase_verify_*</code> tools</td>
+</tr>
+</tbody></table>
+<p><strong>Tools Needed:</strong></p>
+<ul>
+<li><code>fase_verify_quality(files)</code> - Check code quality metrics</li>
+<li><code>fase_verify_tests(files)</code> - Check test coverage</li>
+<li><code>fase_verify_specs(files)</code> - Validate spec adherence</li>
+<li><code>fase_verify_docs(files)</code> - Check documentation completeness</li>
+</ul>
+<p><strong>Commands:</strong></p>
+<ul>
+<li><code>/fase:verify</code> - Run full verification</li>
+<li><code>/fase:verify-quality</code> - Quality checks only</li>
+<li><code>/fase:verify-tests</code> - Coverage checks only</li>
+</ul>
+<p><strong>UI Components:</strong></p>
+<ul>
+<li>Quality metrics dashboard</li>
+<li>Coverage report</li>
+<li>Issue severity indicators</li>
+</ul>
+<hr>
+<h3>4. Fase-Pesquisador-FASE → FASE Pesquisador Skill</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Pi Skill</th>
+<th>Pi Extension</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;role&gt;</code></td>
+<td>Skill purpose</td>
+<td>Framework knowledge base</td>
+</tr>
+<tr>
+<td><code>&lt;discovery_protocol&gt;</code></td>
+<td>Workflow steps</td>
+<td>Search tools</td>
+</tr>
+<tr>
+<td>Pattern documentation</td>
+<td>Reference sections</td>
+<td>Pattern matcher tool</td>
+</tr>
+</tbody></table>
+<p><strong>Tools Needed:</strong></p>
+<ul>
+<li><code>fase_search_docs(query)</code> - Search FASE documentation</li>
+<li><code>fase_find_pattern(pattern_name)</code> - Find FASE patterns</li>
+<li><code>fase_get_best_practice(area)</code> - Get best practices</li>
+</ul>
+<p><strong>Commands:</strong></p>
+<ul>
+<li><code>/fase:research</code> - Research FASE capability</li>
+<li><code>/fase:search-pattern</code> - Search patterns</li>
+</ul>
+<hr>
+<h3>5. Fase-Pesquisador-Projeto → FASE Pesquisador de Projeto Skill</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Pi Skill</th>
+<th>Pi Extension</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;role&gt;</code></td>
+<td>Skill purpose</td>
+<td>Code analysis tools</td>
+</tr>
+<tr>
+<td><code>&lt;architecture_discovery&gt;</code></td>
+<td>Workflow steps</td>
+<td>Architecture analyzer</td>
+</tr>
+<tr>
+<td><code>&lt;dependency_mapping&gt;</code></td>
+<td>Analysis sections</td>
+<td>Dependency mapper tool</td>
+</tr>
+</tbody></table>
+<p><strong>Tools Needed:</strong></p>
+<ul>
+<li><code>fase_analyze_project_structure()</code> - Map project structure</li>
+<li><code>fase_map_dependencies()</code> - Find module dependencies</li>
+<li><code>fase_analyze_architecture()</code> - Understand architecture</li>
+</ul>
+<p><strong>Commands:</strong></p>
+<ul>
+<li><code>/fase:analyze-project</code> - Analyze project</li>
+<li><code>/fase:map-dependencies</code> - Map dependencies</li>
+</ul>
+<p><strong>UI Components:</strong></p>
+<ul>
+<li>Project tree visualization</li>
+<li>Dependency graph</li>
+<li>Architecture overview</li>
+</ul>
+<hr>
+<h2>🎯 Conversion Checklist by Agent</h2>
+<h3>Each Agent → Skill + Extension</h3>
+<ul>
+<li><p><input disabled="" type="checkbox"> <strong>Skill Metadata</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> Frontmatter: name, description, compatibility, metadata</li>
+<li><input disabled="" type="checkbox"> Name matches agent name (fase-{name})</li>
+<li><input disabled="" type="checkbox"> Description specific and discovery-optimized</li>
+</ul>
+</li>
+<li><p><input disabled="" type="checkbox"> <strong>Skill Body</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> When to Use section (from <code>&lt;role&gt;</code>)</li>
+<li><input disabled="" type="checkbox"> Setup section (bash commands)</li>
+<li><input disabled="" type="checkbox"> Numbered steps (from <code>&lt;execution_flow&gt;</code>)</li>
+<li><input disabled="" type="checkbox"> Examples with actual usage</li>
+<li><input disabled="" type="checkbox"> Troubleshooting section</li>
+<li><input disabled="" type="checkbox"> References to extension tools/commands</li>
+</ul>
+</li>
+<li><p><input disabled="" type="checkbox"> <strong>Extension: Custom Tools</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> 2-4 domain-specific tools extracted</li>
+<li><input disabled="" type="checkbox"> Tool names namespaced with <code>fase_</code> prefix</li>
+<li><input disabled="" type="checkbox"> Tool parameters well-defined (Typebox schema)</li>
+<li><input disabled="" type="checkbox"> Tool descriptions match skill content</li>
+<li><input disabled="" type="checkbox"> <code>promptSnippet</code> + <code>promptGuidelines</code> added</li>
+</ul>
+</li>
+<li><p><input disabled="" type="checkbox"> <strong>Extension: Commands</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> 1-2 main commands (<code>/fase:{agent-name}</code>)</li>
+<li><input disabled="" type="checkbox"> Commands router to appropriate workflow</li>
+<li><input disabled="" type="checkbox"> Argument completion if applicable</li>
+<li><input disabled="" type="checkbox"> Help text in command description</li>
+</ul>
+</li>
+<li><p><input disabled="" type="checkbox"> <strong>Extension: Event Handlers</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> <code>session_start</code>: Initialize FASE context</li>
+<li><input disabled="" type="checkbox"> <code>tool_call</code>: Pre-validate before execution</li>
+<li><input disabled="" type="checkbox"> <code>tool_result</code>: Post-process and format output</li>
+<li><input disabled="" type="checkbox"> Error handling and user notifications</li>
+</ul>
+</li>
+<li><p><input disabled="" type="checkbox"> <strong>Extension: UI Components</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> Status widget (progress/current state)</li>
+<li><input disabled="" type="checkbox"> Notification system (info/warning/error)</li>
+<li><input disabled="" type="checkbox"> Results display formatter</li>
+<li><input disabled="" type="checkbox"> (Advanced: custom TUI if needed)</li>
+</ul>
+</li>
+<li><p><input disabled="" type="checkbox"> <strong>Testing</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> Skill loads in pi without errors</li>
+<li><input disabled="" type="checkbox"> Extension tools callable from pi</li>
+<li><input disabled="" type="checkbox"> Commands work via <code>/</code> prefix</li>
+<li><input disabled="" type="checkbox"> UI components render correctly</li>
+<li><input disabled="" type="checkbox"> Cross-skill dependencies work</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>📁 Directory Structure for Conversion</h2>
+<pre><code>.pi/skills/
+├── fase-planejador/
+│   ├── SKILL.md                    # Converted skill markdown
+│   ├── extension.ts                # TypeScript extension with tools/commands/UI
+│   ├── scripts/
+│   │   ├── validate-plan.sh        # Helper scripts (if needed)
+│   │   └── analyze-deps.sh
+│   └── references/
+│       ├── PLAN-FORMAT.md          # Extracted from agent
+│       └── DEPENDENCY-GRAPH.md
+│
+├── fase-executor/
+│   ├── SKILL.md
+│   ├── extension.ts
+│   ├── scripts/
+│   │   └── verify-task.sh
+│   └── references/
+│       ├── DEVIATION-RULES.md
+│       └── CHECKPOINT-PROTOCOL.md
+│
+├── fase-verificador/
+│   ├── SKILL.md
+│   ├── extension.ts
+│   └── references/
+│       └── VERIFICATION-MODEL.md
+│
+├── fase-pesquisador-fase/
+│   ├── SKILL.md
+│   ├── extension.ts
+│   └── references/
+│       └── PATTERNS.md
+│
+└── fase-pesquisador-projeto/
+    ├── SKILL.md
+    ├── extension.ts
+    └── references/
+        └── ARCHITECTURE-PATTERNS.md
+</code></pre>
+<hr>
+<h2>🔗 Tool Mapping Matrix</h2>
+<table>
+<thead>
+<tr>
+<th>FASE Agent</th>
+<th>Tool</th>
+<th>Description</th>
+<th>→ Pi Extension Tool</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Planejador</td>
+<td>graph building</td>
+<td>Analyze dependencies</td>
+<td><code>fase_analyze_dependencies</code></td>
+<td>New</td>
+</tr>
+<tr>
+<td>Planejador</td>
+<td>plan validation</td>
+<td>Validate structure</td>
+<td><code>fase_validate_plan</code></td>
+<td>New</td>
+</tr>
+<tr>
+<td>Executor</td>
+<td>task execution</td>
+<td>Run task</td>
+<td><code>fase_execute_task</code></td>
+<td>New</td>
+</tr>
+<tr>
+<td>Executor</td>
+<td>checkpoint mgmt</td>
+<td>Save/load checkpoints</td>
+<td><code>fase_checkpoint_*</code></td>
+<td>New</td>
+</tr>
+<tr>
+<td>Executor</td>
+<td>git commit</td>
+<td>Atomic commits</td>
+<td>Built-in (bash)</td>
+<td>Existing</td>
+</tr>
+<tr>
+<td>Verificador</td>
+<td>quality check</td>
+<td>Code quality</td>
+<td><code>fase_verify_quality</code></td>
+<td>New</td>
+</tr>
+<tr>
+<td>Verificador</td>
+<td>coverage check</td>
+<td>Test coverage</td>
+<td><code>fase_verify_tests</code></td>
+<td>New</td>
+</tr>
+<tr>
+<td>Pesquisador-FASE</td>
+<td>pattern search</td>
+<td>Find FASE patterns</td>
+<td><code>fase_search_docs</code></td>
+<td>New</td>
+</tr>
+<tr>
+<td>Pesquisador-Projeto</td>
+<td>structure analysis</td>
+<td>Analyze project</td>
+<td><code>fase_analyze_project</code></td>
+<td>New</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>⚠️ Known Challenges &amp; Solutions</h2>
+<table>
+<thead>
+<tr>
+<th>Challenge</th>
+<th>Root Cause</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Large markdown files</td>
+<td>Agent docs are comprehensive</td>
+<td>Create reference docs separately, link from skill body</td>
+</tr>
+<tr>
+<td>Complex execution flow</td>
+<td>Agents orchestrate 5-7 steps</td>
+<td>Use extension events to orchestrate step lifecycle</td>
+</tr>
+<tr>
+<td>Hardcoded paths (.fase-ai)</td>
+<td>FASE-specific conventions</td>
+<td>Parameterize or detect from environment</td>
+</tr>
+<tr>
+<td>Checkpoint protocol</td>
+<td>Checkpoints pause execution</td>
+<td>Implement checkpoint_return_format in extension UI</td>
+</tr>
+<tr>
+<td>Portuguese content</td>
+<td>Agents are Portuguese</td>
+<td>Keep Portuguese in skill body for clarity, translate frontmatter</td>
+</tr>
+<tr>
+<td>Deferred items/TODO</td>
+<td>Agents note issues for later</td>
+<td>Implement <code>deferred-items.md</code> tracking in extension</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>📝 Implementation Order (Optimal Sequence)</h2>
+<ol>
+<li><strong>Create type definitions</strong> (Task 1.3) - Foundation for all extensions</li>
+<li><strong>Create extension templates</strong> (Task 2.3) - Reusable patterns</li>
+<li><strong>Planejador skill</strong> (Task 3.1) - Foundation for all others</li>
+<li><strong>Executor skill</strong> (Task 3.2) - Most complex, depends on Planejador</li>
+<li><strong>Verificador skill</strong> (Task 3.3) - Validation tool</li>
+<li><strong>Pesquisador FASE skill</strong> (Task 3.4) - Research/reference</li>
+<li><strong>Pesquisador Projeto skill</strong> (Task 3.5) - Project analysis</li>
+</ol>
+<p>Rationale: Foundation layers first, then dependent layers, then validation/analysis tools.</p>
+<hr>
+<h2>✅ Task 1.2 Completion</h2>
+<p><strong>Analysis Complete:</strong> All agent structures documented and mapped to Pi components.</p>
+<p><strong>Verification Checklist:</strong></p>
+<ul>
+<li>✅ All 5 agents analyzed</li>
+<li>✅ Common structure identified</li>
+<li>✅ Component-by-component mapping created</li>
+<li>✅ Tool extraction strategy documented</li>
+<li>✅ Directory structure planned</li>
+<li>✅ Conversion challenges identified</li>
+<li>✅ Implementation order optimized</li>
+</ul>
+<p><strong>Output:</strong> This document + conversion strategy</p>
+<p><strong>Next Step:</strong> Task 1.3 - Create Pi Provider Type Definitions</p>
+<hr>
+<p><strong>Document Completed:</strong> 2026-05-01<br><strong>Total Lines:</strong> 600+<br><strong>Confidence:</strong> High (complete agent analysis)</p>
+
+    </main>
+  </div>
+</body>
+</html>

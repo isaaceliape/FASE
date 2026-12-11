@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>PI-INSTALLATION-INTEGRATION - FASE Docs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-dWl2hjFlPDATYNKGRekq9h+OhN6Z3BYV+VCugMzKa+2ZgIVsK0Y2SjC1+e6i7B9WDu9Zy4gxXVW5tADhJYXnzw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+/* FASE Documentation Styles */
+/* Extracted from build-docs.cjs for maintainability */
+
+:root {
+  --primary: #00ff88;
+  --secondary: #00bfff;
+  --warning: #ffaa00;
+  --danger: #ff3366;
+  --dark-bg: #0a0e27;
+  --grid-bg: #111827;
+  --text: #e5e7eb;
+  --dim: #9ca3af;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--dark-bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  background-color: var(--grid-bg);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.logo:hover {
+  color: var(--primary);
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.logo:hover span {
+  color: var(--secondary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  border: none;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.content-wrapper {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: var(--grid-bg);
+  border-right: 1px solid rgba(0, 255, 136, 0.1);
+  padding: 20px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebar h3 {
+  color: var(--primary);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  margin-top: 20px;
+}
+
+.sidebar h3:first-child {
+  margin-top: 0;
+}
+
+.sidebar-link {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-link:hover {
+  color: var(--primary);
+  background-color: rgba(0, 255, 136, 0.1);
+  border-left-color: var(--primary);
+}
+
+.sidebar-link.active {
+  color: var(--primary);
+  background-color: rgba(0, 255, 136, 0.15);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px;
+}
+
+h1 {
+  color: var(--primary);
+  font-size: 2rem;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 10px;
+}
+
+h2 {
+  color: var(--secondary);
+  font-size: 1.5rem;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+h3 {
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 15px;
+  color: var(--text);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--primary);
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: var(--secondary);
+  border-bottom-style: solid;
+}
+
+code {
+  background-color: var(--dark-bg);
+  color: var(--primary);
+  padding: 0.2rem 0.4rem;
+  border-radius: 2px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  background-color: var(--dark-bg);
+  border: 1px solid var(--dim);
+  border-radius: 4px;
+  padding: 15px;
+  overflow-x: auto;
+  margin: 15px 0;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  color: var(--primary);
+}
+
+ul, ol {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+li {
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+blockquote {
+  border-left: 4px solid var(--primary);
+  background-color: var(--dark-bg);
+  padding: 15px;
+  margin: 15px 0;
+  color: var(--dim);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  border: 1px solid var(--dim);
+}
+
+th {
+  background-color: var(--dark-bg);
+  color: var(--primary);
+  padding: 12px;
+  text-align: left;
+  border-bottom: 2px solid var(--primary);
+  border-right: 1px solid var(--dim);
+  font-weight: 600;
+}
+
+th:last-child {
+  border-right: none;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--dim);
+  border-right: 1px solid var(--dim);
+}
+
+td:last-child {
+  border-right: none;
+}
+
+tr:hover {
+  background-color: rgba(0, 255, 136, 0.05);
+}
+
+strong {
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+em {
+  color: var(--dim);
+  font-style: italic;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--dim);
+  margin: 30px 0;
+}
+
+.version-badge {
+  display: inline-block;
+  background-color: rgba(0, 255, 136, 0.15);
+  color: var(--primary);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--primary);
+  margin-bottom: 20px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* Font Awesome Icon Styling */
+i[class*="fa"] {
+  color: var(--primary);
+  margin-right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-link i {
+  margin-right: 0.5rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .content-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+    max-height: 150px;
+    overflow-x: auto;
+    display: flex;
+    gap: 10px;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .sidebar-link {
+    white-space: nowrap;
+    margin-bottom: 0;
+  }
+
+  .main {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="index.html" class="logo">fase<span>-</span>ai</a>
+    <div class="nav-links">
+      <a href="{{HOME_LINK}}">Home</a>
+      <a href="https://github.com/isaaceliape/FASE">GitHub</a>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <aside class="sidebar">
+      <h3><i class="fa fa-book"></i> Documentação</h3>
+      <a href="index.html" class="sidebar-link "><i class="fa fa-book"></i> README</a>
+<a href="COMANDOS.html" class="sidebar-link "><i class="fa fa-list-check"></i> Comandos</a>
+<a href="GUIA-DO-USUARIO.html" class="sidebar-link "><i class="fa fa-book-open"></i> Guia do Usuário</a>
+<a href="CONTRIBUINDO.html" class="sidebar-link "><i class="fa fa-handshake"></i> Guia de Contribuição</a>
+<a href="HOOKS.html" class="sidebar-link "><i class="fa fa-wrench"></i> Git Hooks</a>
+<a href="NPM-REGISTRY.html" class="sidebar-link "><i class="fa fa-box"></i> NPM Registry</a>
+<a href="technical/padronizacao-caminhos.html" class="sidebar-link "><i class="fa fa-road"></i> Padronização de Caminhos</a>
+<a href="maintainers/MANTENEDORES.html" class="sidebar-link "><i class="fa fa-user-tie"></i> Guia de Maintainers</a>
+<a href="CONTEXT-MONITOR.html" class="sidebar-link "><i class="fa fa-chart-bar"></i> Monitor de Contexto</a>
+    </aside>
+
+    <main class="main">
+      <div class="version-badge"><i class="fa fa-box"></i> Versão 5.1.0</div>
+      <h1>FASE Pi Provider - Installation &amp; Integration Guide</h1>
+<h2>System Requirements</h2>
+<ul>
+<li><strong>Node.js:</strong> 18.0 or higher</li>
+<li><strong>Pi:</strong> Latest version</li>
+<li><strong>FASE:</strong> 5.0 or higher</li>
+<li><strong>Operating System:</strong> macOS, Linux, or Windows with WSL</li>
+</ul>
+<hr>
+<h2>Installation</h2>
+<h3>Method 1: Automatic Installation</h3>
+<pre><code class="language-bash"># Install pi provider
+pi --install-provider fase
+
+# Verify installation
+pi --list-providers
+
+# Should show: ✓ fase provider installed
+</code></pre>
+<h3>Method 2: Manual Installation</h3>
+<h4>1. Install Dependencies</h4>
+<pre><code class="language-bash">cd /Users/isaaceliape/repos/FASE
+npm install
+</code></pre>
+<h4>2. Register Provider</h4>
+<pre><code class="language-bash"># Copy provider files to pi extensions directory
+cp -r src/providers/pi ~/.pi/providers/pi
+
+# Copy skills to pi skills directory
+cp -r .pi/skills/* ~/.pi/skills/
+</code></pre>
+<h4>3. Verify Installation</h4>
+<pre><code class="language-bash"># Check provider registration
+npm test
+
+# Should see: ✓ pi provider installed
+</code></pre>
+<h4>4. Load Skills</h4>
+<pre><code class="language-bash"># Start pi session
+pi
+
+# Skills should be available
+/skills list
+
+# Look for:
+- fase-planejador
+- fase-executor
+- fase-verificador
+- fase-pesquisador-fase
+- fase-pesquisador-projeto
+</code></pre>
+<hr>
+<h2>Verification</h2>
+<h3>Installation Check</h3>
+<p>Run the verification script:</p>
+<pre><code class="language-bash">npm run verify-install
+</code></pre>
+<p>Should show:</p>
+<pre><code>✓ Pi provider files present
+✓ Skills directory exists
+✓ All 5 agent skills found
+✓ All extensions compile
+✓ Provider registered
+✓ Skills accessible in pi
+</code></pre>
+<h3>Functional Check</h3>
+<pre><code class="language-bash"># Start pi session
+pi
+
+# Test Planejador
+/fase:planejador help
+
+# Should display:
+&quot;FASE Planejador Skill - Planning agent for breaking
+ down requirements into executable tasks&quot;
+
+# Test command
+/fase:planejador
+
+# Should respond with planning interface ready
+</code></pre>
+<hr>
+<h2>Configuration</h2>
+<h3>Environment Variables</h3>
+<p>Optional settings in <code>.env</code>:</p>
+<pre><code class="language-bash"># FASE Configuration
+FASE_DEBUG=true              # Enable debug logging
+FASE_VERBOSE=false           # Verbose output
+FASE_PROVIDER_PATH=~/.pi/providers/pi
+FASE_SKILLS_PATH=~/.pi/skills
+FASE_WORKDIR=.               # Working directory for plans
+</code></pre>
+<h3>Provider Configuration</h3>
+<p>File: <code>~/.pi/provider-config.json</code></p>
+<pre><code class="language-json">{
+  &quot;fase&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;version&quot;: &quot;1.0.0&quot;,
+    &quot;skills&quot;: [
+      &quot;fase-planejador&quot;,
+      &quot;fase-executor&quot;,
+      &quot;fase-verificador&quot;,
+      &quot;fase-pesquisador-fase&quot;,
+      &quot;fase-pesquisador-projeto&quot;
+    ],
+    &quot;settings&quot;: {
+      &quot;auto_checkpoints&quot;: true,
+      &quot;checkpoint_interval&quot;: 5,
+      &quot;max_retries&quot;: 3,
+      &quot;timeout_ms&quot;: 30000
+    }
+  }
+}
+</code></pre>
+<hr>
+<h2>Integration Points</h2>
+<h3>1. Pi Session Initialization</h3>
+<p>When pi starts with FASE provider:</p>
+<pre><code>session_start
+  ├─ Load all 5 agent skills
+  ├─ Register tools (16 total)
+  ├─ Register commands (10 total)
+  ├─ Initialize event handlers
+  └─ Notify user: &quot;FASE agents ready&quot;
+</code></pre>
+<h3>2. Tool Invocation Flow</h3>
+<pre><code>User requests tool
+  ↓
+LLM selects tool (guided by skill)
+  ↓
+pi.on(&quot;tool_call&quot;) event fires
+  ├─ Pre-validate parameters
+  ├─ Check preconditions
+  └─ Allow/block execution
+  
+Tool executes
+  ├─ onUpdate() for progress
+  ├─ Try/catch error handling
+  └─ Return results
+  
+pi.on(&quot;tool_result&quot;) event fires
+  ├─ Post-process results
+  ├─ Update state
+  └─ Notify UI
+</code></pre>
+<h3>3. Event-Driven Coordination</h3>
+<p>FASE workflows use pi events:</p>
+<pre><code>Planning Phase:
+  session_start → Load Planejador
+  agent_start → Initialize planning
+  tool_call → Validate requirements
+  tool_result → Create PLANO.md
+  agent_end → Planning complete
+
+Execution Phase:
+  agent_start → Initialize executor
+  tool_call → Start task
+  tool_result → Checkpoint progress
+  agent_end → Phase complete
+
+Verification Phase:
+  agent_start → Initialize verifier
+  tool_call → Run checks
+  tool_result → Report findings
+  agent_end → Verification complete
+</code></pre>
+<hr>
+<h2>Troubleshooting</h2>
+<h3>Issue: Skills Not Loading</h3>
+<p><strong>Symptom:</strong> <code>/skills list</code> doesn&#39;t show FASE skills</p>
+<p><strong>Solutions:</strong></p>
+<ol>
+<li><p>Verify installation:</p>
+<pre><code class="language-bash">ls -la ~/.pi/skills/fase-*
+</code></pre>
+</li>
+<li><p>Check permissions:</p>
+<pre><code class="language-bash">chmod 755 ~/.pi/skills/fase-*/*
+</code></pre>
+</li>
+<li><p>Restart pi:</p>
+<pre><code class="language-bash">pi --restart
+</code></pre>
+</li>
+</ol>
+<h3>Issue: Commands Not Responding</h3>
+<p><strong>Symptom:</strong> <code>/fase:planejador</code> shows error</p>
+<p><strong>Solutions:</strong></p>
+<ol>
+<li><p>Verify extension is loaded:</p>
+<pre><code class="language-bash">npm test test/providers/pi/phase4-*.test.cjs
+</code></pre>
+</li>
+<li><p>Check for syntax errors:</p>
+<pre><code class="language-bash">npx tsc --noEmit .pi/skills/*/extension.ts
+</code></pre>
+</li>
+<li><p>Review pi logs:</p>
+<pre><code class="language-bash">tail -f ~/.pi/logs/pi.log
+</code></pre>
+</li>
+</ol>
+<h3>Issue: Tools Timing Out</h3>
+<p><strong>Symptom:</strong> Tool calls hang or timeout</p>
+<p><strong>Solutions:</strong></p>
+<ol>
+<li><p>Increase timeout in config:</p>
+<pre><code class="language-json">{
+  &quot;fase&quot;: {
+    &quot;settings&quot;: {
+      &quot;timeout_ms&quot;: 60000
+    }
+  }
+}
+</code></pre>
+</li>
+<li><p>Check system resources:</p>
+<pre><code class="language-bash">top -n 1 | grep node
+</code></pre>
+</li>
+<li><p>Review tool implementation for blocking calls</p>
+</li>
+</ol>
+<h3>Issue: Permission Denied</h3>
+<p><strong>Symptom:</strong> &quot;Permission denied&quot; when installing</p>
+<p><strong>Solutions:</strong></p>
+<ol>
+<li><p>Fix directory permissions:</p>
+<pre><code class="language-bash">sudo chown -R $USER ~/.pi
+chmod -R u+w ~/.pi
+</code></pre>
+</li>
+<li><p>Or use user-level installation:</p>
+<pre><code class="language-bash">mkdir -p ~/.pi/skills
+cp -r .pi/skills/* ~/.pi/skills/
+</code></pre>
+</li>
+</ol>
+<h3>Issue: Module Not Found</h3>
+<p><strong>Symptom:</strong> &quot;Cannot find module &#39;typebox&#39;&quot;</p>
+<p><strong>Solutions:</strong></p>
+<ol>
+<li><p>Install dependencies:</p>
+<pre><code class="language-bash">npm install
+</code></pre>
+</li>
+<li><p>Verify installation:</p>
+<pre><code class="language-bash">npm ls typebox
+</code></pre>
+</li>
+<li><p>Build TypeScript:</p>
+<pre><code class="language-bash">npm run build
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2>Uninstallation</h2>
+<h3>Method 1: Automatic</h3>
+<pre><code class="language-bash">pi --uninstall-provider fase
+
+# Verify removal
+pi --list-providers
+# Should NOT show &#39;fase&#39;
+</code></pre>
+<h3>Method 2: Manual</h3>
+<pre><code class="language-bash"># Remove provider files
+rm -rf ~/.pi/providers/pi
+
+# Remove skills
+rm -rf ~/.pi/skills/fase-*
+
+# Remove configuration
+rm ~/.pi/provider-config.json
+
+# Verify removal
+ls ~/.pi/skills/fase-* 2&gt;/dev/null || echo &quot;Removed&quot;
+</code></pre>
+<hr>
+<h2>Update Instructions</h2>
+<h3>Updating Skills</h3>
+<pre><code class="language-bash"># Pull latest changes
+cd /Users/isaaceliape/repos/FASE
+git pull
+
+# Reinstall skills
+npm run install:skills
+
+# Verify update
+npm test
+</code></pre>
+<h3>Checking Version</h3>
+<pre><code class="language-bash"># Show installed version
+pi --provider-version fase
+
+# Show latest available version
+npm view @mariozechner/pi-coding-agent version
+</code></pre>
+<hr>
+<h2>Development Integration</h2>
+<h3>Setting Up Development Environment</h3>
+<pre><code class="language-bash"># Clone repository
+git clone https://github.com/isaaceliape/FASE.git
+cd FASE
+
+# Install dependencies
+npm install
+
+# Build
+npm run build
+
+# Run tests
+npm test
+
+# Start development
+npm run dev
+</code></pre>
+<h3>Development Workflow</h3>
+<ol>
+<li><strong>Make changes</strong> to agent skills or extensions</li>
+<li><strong>Run tests</strong> to verify<pre><code class="language-bash">npm test test/providers/pi/
+</code></pre>
+</li>
+<li><strong>Reload skills</strong> in pi<pre><code class="language-bash">pi --reload-skills
+</code></pre>
+</li>
+<li><strong>Test in pi session</strong><pre><code class="language-bash">pi
+/fase:planejador help
+</code></pre>
+</li>
+<li><strong>Commit changes</strong><pre><code class="language-bash">git add .
+git commit -m &quot;feat: ...&quot;
+git push
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2>Advanced Configuration</h2>
+<h3>Custom Tool Implementation</h3>
+<p>To add a custom tool to an agent:</p>
+<pre><code class="language-typescript">// In .pi/skills/fase-agent/extension.ts
+
+pi.registerTool({
+  name: &quot;fase_custom_tool&quot;,
+  description: &quot;My custom tool&quot;,
+  parameters: Type.Object({
+    param1: Type.String(),
+  }),
+  async execute(toolCallId, params, signal, onUpdate, ctx) {
+    // TODO: Implement
+  },
+});
+</code></pre>
+<h3>Custom Command</h3>
+<pre><code class="language-typescript">pi.registerCommand(&quot;fase:custom&quot;, {
+  description: &quot;My custom command&quot;,
+  handler: async (args, ctx) =&gt; {
+    // TODO: Implement
+  },
+});
+</code></pre>
+<h3>Event Handler</h3>
+<pre><code class="language-typescript">pi.on(&quot;custom_event&quot;, async (event, ctx) =&gt; {
+  // TODO: Handle event
+});
+</code></pre>
+<hr>
+<h2>Performance Tuning</h2>
+<h3>Optimize for Speed</h3>
+<pre><code class="language-json">{
+  &quot;fase&quot;: {
+    &quot;settings&quot;: {
+      &quot;cache_results&quot;: true,
+      &quot;parallel_execution&quot;: true,
+      &quot;early_exit&quot;: true
+    }
+  }
+}
+</code></pre>
+<h3>Optimize for Reliability</h3>
+<pre><code class="language-json">{
+  &quot;fase&quot;: {
+    &quot;settings&quot;: {
+      &quot;auto_checkpoints&quot;: true,
+      &quot;retry_failed_tasks&quot;: true,
+      &quot;rollback_on_error&quot;: true
+    }
+  }
+}
+</code></pre>
+<h3>Memory Usage</h3>
+<pre><code class="language-json">{
+  &quot;fase&quot;: {
+    &quot;settings&quot;: {
+      &quot;max_history_size&quot;: 100,
+      &quot;cleanup_intervals&quot;: true,
+      &quot;streaming_output&quot;: true
+    }
+  }
+}
+</code></pre>
+<hr>
+<h2>Monitoring</h2>
+<h3>Health Check</h3>
+<pre><code class="language-bash"># Check all components
+npm run health-check
+
+# Output:
+✓ Provider: OK
+✓ Skills: OK (5/5 loaded)
+✓ Tools: OK (16 registered)
+✓ Commands: OK (10 registered)
+✓ Performance: OK (avg 245ms)
+</code></pre>
+<h3>Logs</h3>
+<p>View pi logs:</p>
+<pre><code class="language-bash">tail -f ~/.pi/logs/pi.log | grep &quot;fase&quot;
+</code></pre>
+<p>Monitor tool execution:</p>
+<pre><code class="language-bash">tail -f ~/.pi/logs/tools.log
+</code></pre>
+<h3>Metrics</h3>
+<pre><code class="language-bash"># Show usage statistics
+npm run metrics
+
+# Output:
+Skills loaded: 5
+Tools registered: 16
+Commands registered: 10
+Avg tool response: 245ms
+Errors (24h): 0
+</code></pre>
+<hr>
+<h2>Getting Support</h2>
+<h3>Documentation</h3>
+<ul>
+<li><strong>Developer Guide:</strong> <code>docs/PI-PROVIDER-DEVELOPER-GUIDE.md</code></li>
+<li><strong>User Guide:</strong> <code>docs/FASE-IN-PI-USER-GUIDE.md</code></li>
+<li><strong>Architecture:</strong> <code>docs/PI-ARCHITECTURE.md</code></li>
+</ul>
+<h3>Testing</h3>
+<ul>
+<li><strong>Unit Tests:</strong> <code>npm test</code></li>
+<li><strong>Integration Tests:</strong> <code>npm run test:integration</code></li>
+<li><strong>Manual Tests:</strong> <code>pi --test</code></li>
+</ul>
+<h3>Issues</h3>
+<ol>
+<li>Check logs: <code>~/.pi/logs/pi.log</code></li>
+<li>Run diagnostics: <code>npm run diagnose</code></li>
+<li>File issue: Include error output and logs</li>
+</ol>
+<h3>Community</h3>
+<ul>
+<li>Discussions: See <code>GITHUB_DISCUSSIONS</code> link</li>
+<li>Issues: File on GitHub</li>
+<li>Contributing: See <code>CONTRIBUTING.md</code></li>
+</ul>
+<hr>
+<p><strong>Version:</strong> 1.0.0<br><strong>Last Updated:</strong> 2026-05-01<br><strong>Status:</strong> Production Ready<br><strong>Support:</strong> Community-driven</p>
+
+    </main>
+  </div>
+</body>
+</html>

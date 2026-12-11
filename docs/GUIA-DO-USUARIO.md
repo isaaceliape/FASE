@@ -32,15 +32,15 @@ Referência detalhada de fluxos de trabalho, resolução de problemas e configur
               │      PARA CADA FASE:       │
               │                            │
               │  ┌──────────────────────┐  │
-              │  │ /fase-discutir-fase   │  │  <- Definir preferências
+              │  │ /fase-discutir-etapa   │  │  <- Definir preferências
               │  └──────────┬───────────┘  │
               │             │              │
               │  ┌──────────▼──────────┐   │
-              │  │ /fase-planejar-fase  │   │  <- Pesquisa + Plano + Verificação
+              │  │ /fase-planejar-etapa  │   │  <- Pesquisa + Plano + Verificação
               │  └──────────┬──────────┘   │
               │             │              │
               │  ┌──────────▼──────────┐   │
-              │  │ /fase-executar-fase  │   │  <- Execução paralela
+              │  │ /fase-executar-etapa  │   │  <- Execução paralela
               │  └──────────┬──────────┘   │
               │             │              │
               │  ┌──────────▼────────────┐ │
@@ -68,7 +68,7 @@ Referência detalhada de fluxos de trabalho, resolução de problemas e configur
 ### Coordenação do Agente de Planejamento
 
 ```
-  /fase-planejar-fase N
+  /fase-planejar-etapa N
           │
           ├── Pesquisador de Fase (x4 em paralelo)
           │     ├── Pesquisador de pilha tecnológica
@@ -112,12 +112,12 @@ O verificador de plano aplica isso como uma 8ª dimensão de verificação: plan
 
 **Desabilitar:** Defina `workflow.nyquist_validation: false` em `/fase-configuracoes` para fases de prototipagem rápida onde a infraestrutura de testes não é o foco.
 
-### Validação Retroativa (`/fase-validar-fase`)
+### Validação Retroativa (`/fase-validar-etapa`)
 
 Para fases executadas antes da validação Nyquist existir, ou para bases de código existentes com apenas suítes de testes tradicionais, audite retroativamente e preencha lacunas de cobertura:
 
 ```
-  /fase-validar-fase N
+  /fase-validar-etapa N
           |
           +-- Detectar estado (VALIDACAO.md existe? RESUMO.md existe?)
           |
@@ -140,7 +140,7 @@ O auditor nunca modifica o código de implementação — apenas arquivos de tes
 ### Coordenação de Ondas de Execução
 
 ```
-  /fase-executar-fase N
+  /fase-executar-etapa N
           │
           ├── Analisar dependências do plano
           │
@@ -183,9 +183,9 @@ O auditor nunca modifica o código de implementação — apenas arquivos de tes
 |---------|----------|-------------|
 | `/fase-novo-projeto` | Inicialização completa: perguntas, pesquisa, requisitos, plano de entregas | Início de um novo projeto |
 | `/fase-novo-projeto --auto @ideia.md` | Inicialização automatizada a partir de documento | Quando você tem um documento de requisitos ou documento de ideia pronto |
-| `/fase-discutir-fase [N]` | Capturar decisões de implementação | Antes do planejamento, para definir como será construído |
-| `/fase-planejar-fase [N]` | Pesquisa + plano + verificação | Antes de executar uma fase |
-| `/fase-executar-fase <N>` | Executar todos os planos em ondas paralelas | Após o planejamento estar completo |
+| `/fase-discutir-etapa [N]` | Capturar decisões de implementação | Antes do planejamento, para definir como será construído |
+| `/fase-planejar-etapa [N]` | Pesquisa + plano + verificação | Antes de executar uma fase |
+| `/fase-executar-etapa <N>` | Executar todos os planos em ondas paralelas | Após o planejamento estar completo |
 | `/fase-verificar-trabalho [N]` | Teste de aceitação do usuário manual com diagnóstico automático | Após a execução ser concluída |
 | `/fase-auditar-marco` | Verificar se o marco atingiu sua definição de pronto | Antes de completar o marco |
 | `/fase-completar-marco` | Arquivar marco, criar tag de lançamento | Após todas as fases serem verificadas |
@@ -205,12 +205,12 @@ O auditor nunca modifica o código de implementação — apenas arquivos de tes
 
 | Comando | Propósito | Quando Usar |
 |---------|----------|-------------|
-| `/fase-adicionar-fase` | Adicionar nova fase ao plano de entregas | Escopo cresce após planejamento inicial |
-| `/fase-inserir-fase [N]` | Inserir trabalho urgente (numeração decimal) | Correção urgente no meio do marco |
-| `/fase-remover-fase [N]` | Remover fase futura e renumerar | Reduzir escopo de uma funcionalidade |
+| `/fase-adicionar-etapa` | Adicionar nova fase ao plano de entregas | Escopo cresce após planejamento inicial |
+| `/fase-inserir-etapa [N]` | Inserir trabalho urgente (numeração decimal) | Correção urgente no meio do marco |
+| `/fase-remover-etapa [N]` | Remover fase futura e renumerar | Reduzir escopo de uma funcionalidade |
 | `/fase-listar-premissas [N]` | Prévia da abordagem pretendida pelo Claude | Antes do planejamento, para validar direção |
 | `/fase-planejar-lacunas` | Criar fases para lacunas da auditoria | Após auditoria encontrar itens faltando |
-| `/fase-pesquisar-fase [N]` | Pesquisa profunda do ecossistema apenas | Domínio complexo ou desconhecido |
+| `/fase-pesquisar-etapa [N]` | Pesquisa profunda do ecossistema apenas | Domínio complexo ou desconhecido |
 
 ### Arquitetura e Contexto
 
@@ -342,12 +342,12 @@ Desabilite essas opções para acelerar fases em domínios familiares ou para ec
 claude --dangerously-skip-permissions
 /fase-novo-projeto            # Responda perguntas, configure, aprove o plano de entregas
 /clear
-/fase-discutir-fase 1        # Defina suas preferências
-/fase-planejar-fase 1        # Pesquisa + plano + verificação
-/fase-executar-fase 1        # Execução paralela
+/fase-discutir-etapa 1        # Defina suas preferências
+/fase-planejar-etapa 1        # Pesquisa + plano + verificação
+/fase-executar-etapa 1        # Execução paralela
 /fase-verificar-trabalho 1   # Teste de aceitação do usuário manual
 /clear
-/fase-discutir-fase 2        # Repita para cada fase
+/fase-discutir-etapa 2        # Repita para cada fase
 ...
 /fase-auditar-marco          # Verifique tudo que foi entregue
 /fase-completar-marco        # Arquive, crie tag, pronto
@@ -358,7 +358,7 @@ claude --dangerously-skip-permissions
 ```bash
 /fase-novo-projeto --auto @prd.md   # Executa automaticamente pesquisa/requisitos/plano de entregas do seu documento
 /clear
-/fase-discutir-fase 1               # Fluxo normal a partir daqui
+/fase-discutir-etapa 1               # Fluxo normal a partir daqui
 ```
 
 ### Base de Código Existente
@@ -403,11 +403,11 @@ claude --dangerously-skip-permissions
 ### Mudanças de Escopo no Meio do Marco
 
 ```bash
-/fase-adicionar-fase         # Adicionar nova fase ao plano de entregas
+/fase-adicionar-etapa         # Adicionar nova fase ao plano de entregas
 # ou
-/fase-inserir-fase 3         # Inserir trabalho urgente entre fases 3 e 4
+/fase-inserir-etapa 3         # Inserir trabalho urgente entre fases 3 e 4
 # ou
-/fase-remover-fase 7         # Remover escopo da fase 7 e renumerar
+/fase-remover-etapa 7         # Remover escopo da fase 7 e renumerar
 ```
 
 ---
@@ -424,7 +424,7 @@ Limpe sua janela de contexto entre comandos principais: `/clear` no Claude Code.
 
 ### Planos Parecem Errados ou Desalinhados
 
-Execute `/fase-discutir-fase [N]` antes do planejamento. A maioria dos problemas de qualidade do plano vem do Claude fazendo suposições que o `CONTEXTO.md` teria prevenido. Você também pode executar `/fase-listar-premissas [N]` para ver o que o Claude pretende fazer antes de se comprometer com um plano.
+Execute `/fase-discutir-etapa [N]` antes do planejamento. A maioria dos problemas de qualidade do plano vem do Claude fazendo suposições que o `CONTEXTO.md` teria prevenido. Você também pode executar `/fase-listar-premissas [N]` para ver o que o Claude pretende fazer antes de se comprometer com um plano.
 
 ### Execução Falha ou Produz Esboços
 
@@ -436,7 +436,7 @@ Execute `/fase-progresso`. Ele lê todos os arquivos de estado e diz exatamente 
 
 ### Precisa Mudar Algo Após a Execução
 
-Não reexecute `/fase-executar-fase`. Use `/fase-rapido` para correções pontuais, ou `/fase-verificar-trabalho` para identificar e corrigir problemas sistematicamente via teste de aceitação do usuário.
+Não reexecute `/fase-executar-etapa`. Use `/fase-rapido` para correções pontuais, ou `/fase-verificar-trabalho` para identificar e corrigir problemas sistematicamente via teste de aceitação do usuário.
 
 ### Custos de Modelo Muito Altos
 
@@ -472,7 +472,7 @@ Edite seu `~/.claude/settings.json` e remova o hook `fase-check-update.js` da se
 
 Após 3 tentativas de gap closure sem sucesso, o FASE para automaticamente e exibe uma seção `## <i class="fa fa-warning"></i> Escalação Humana Necessária` no `VERIFICACAO.md`. Isso significa que o gap é resistente à automação — normalmente por bloqueio arquitetural ou dependência externa.
 
-Leia a seção de escalação para entender o que foi tentado, depois resolva manualmente antes de tentar novamente com `/fase-planejar-fase --gaps`.
+Leia a seção de escalação para entender o que foi tentado, depois resolva manualmente antes de tentar novamente com `/fase-planejar-etapa --gaps`.
 
 ### Subagente Parece Ter Falhado Mas o Trabalho Foi Feito
 
@@ -486,12 +486,12 @@ Existe uma solução conhecida para um bug de classificação do Claude Code. Os
 |---------|---------|
 | Contexto perdido / nova sessão | `/fase-retomar-trabalho`, `/fase-progresso` ou `/fase-contexto` |
 | Fase deu errado | `git revert` nos commits da fase, depois replaneje |
-| Precisa mudar escopo | `/fase-adicionar-fase`, `/fase-inserir-fase` ou `/fase-remover-fase` |
-| Gap closure travado após 3 tentativas | Resolver manualmente, depois `/fase-planejar-fase --gaps` |
+| Precisa mudar escopo | `/fase-adicionar-etapa`, `/fase-inserir-etapa` ou `/fase-remover-etapa` |
+| Gap closure travado após 3 tentativas | Resolver manualmente, depois `/fase-planejar-etapa --gaps` |
 | Auditoria de marco encontrou lacunas | `/fase-planejar-lacunas` |
 | Algo quebrou | `/fase-debug "descrição"` |
 | Correção pontual rápida | `/fase-rapido` |
-| Plano não corresponde à sua visão | `/fase-discutir-fase [N]` e replaneje |
+| Plano não corresponde à sua visão | `/fase-discutir-etapa [N]` e replaneje |
 | Custos altos | `/fase-definir-perfil budget` e `/fase-configuracoes` para desligar agentes |
 | Atualização quebrou mudanças locais | `/fase-reaplicar-patches` |
 

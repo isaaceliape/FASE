@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>FASE-IN-PI-USER-GUIDE - FASE Docs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-dWl2hjFlPDATYNKGRekq9h+OhN6Z3BYV+VCugMzKa+2ZgIVsK0Y2SjC1+e6i7B9WDu9Zy4gxXVW5tADhJYXnzw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+/* FASE Documentation Styles */
+/* Extracted from build-docs.cjs for maintainability */
+
+:root {
+  --primary: #00ff88;
+  --secondary: #00bfff;
+  --warning: #ffaa00;
+  --danger: #ff3366;
+  --dark-bg: #0a0e27;
+  --grid-bg: #111827;
+  --text: #e5e7eb;
+  --dim: #9ca3af;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--dark-bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  background-color: var(--grid-bg);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.logo:hover {
+  color: var(--primary);
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.logo:hover span {
+  color: var(--secondary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  border: none;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.content-wrapper {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: var(--grid-bg);
+  border-right: 1px solid rgba(0, 255, 136, 0.1);
+  padding: 20px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebar h3 {
+  color: var(--primary);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  margin-top: 20px;
+}
+
+.sidebar h3:first-child {
+  margin-top: 0;
+}
+
+.sidebar-link {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-link:hover {
+  color: var(--primary);
+  background-color: rgba(0, 255, 136, 0.1);
+  border-left-color: var(--primary);
+}
+
+.sidebar-link.active {
+  color: var(--primary);
+  background-color: rgba(0, 255, 136, 0.15);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px;
+}
+
+h1 {
+  color: var(--primary);
+  font-size: 2rem;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 10px;
+}
+
+h2 {
+  color: var(--secondary);
+  font-size: 1.5rem;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+h3 {
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 15px;
+  color: var(--text);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--primary);
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: var(--secondary);
+  border-bottom-style: solid;
+}
+
+code {
+  background-color: var(--dark-bg);
+  color: var(--primary);
+  padding: 0.2rem 0.4rem;
+  border-radius: 2px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  background-color: var(--dark-bg);
+  border: 1px solid var(--dim);
+  border-radius: 4px;
+  padding: 15px;
+  overflow-x: auto;
+  margin: 15px 0;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  color: var(--primary);
+}
+
+ul, ol {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+li {
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+blockquote {
+  border-left: 4px solid var(--primary);
+  background-color: var(--dark-bg);
+  padding: 15px;
+  margin: 15px 0;
+  color: var(--dim);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  border: 1px solid var(--dim);
+}
+
+th {
+  background-color: var(--dark-bg);
+  color: var(--primary);
+  padding: 12px;
+  text-align: left;
+  border-bottom: 2px solid var(--primary);
+  border-right: 1px solid var(--dim);
+  font-weight: 600;
+}
+
+th:last-child {
+  border-right: none;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--dim);
+  border-right: 1px solid var(--dim);
+}
+
+td:last-child {
+  border-right: none;
+}
+
+tr:hover {
+  background-color: rgba(0, 255, 136, 0.05);
+}
+
+strong {
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+em {
+  color: var(--dim);
+  font-style: italic;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--dim);
+  margin: 30px 0;
+}
+
+.version-badge {
+  display: inline-block;
+  background-color: rgba(0, 255, 136, 0.15);
+  color: var(--primary);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--primary);
+  margin-bottom: 20px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* Font Awesome Icon Styling */
+i[class*="fa"] {
+  color: var(--primary);
+  margin-right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-link i {
+  margin-right: 0.5rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .content-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+    max-height: 150px;
+    overflow-x: auto;
+    display: flex;
+    gap: 10px;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .sidebar-link {
+    white-space: nowrap;
+    margin-bottom: 0;
+  }
+
+  .main {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="index.html" class="logo">fase<span>-</span>ai</a>
+    <div class="nav-links">
+      <a href="{{HOME_LINK}}">Home</a>
+      <a href="https://github.com/isaaceliape/FASE">GitHub</a>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <aside class="sidebar">
+      <h3><i class="fa fa-book"></i> Documentação</h3>
+      <a href="index.html" class="sidebar-link "><i class="fa fa-book"></i> README</a>
+<a href="COMANDOS.html" class="sidebar-link "><i class="fa fa-list-check"></i> Comandos</a>
+<a href="GUIA-DO-USUARIO.html" class="sidebar-link "><i class="fa fa-book-open"></i> Guia do Usuário</a>
+<a href="CONTRIBUINDO.html" class="sidebar-link "><i class="fa fa-handshake"></i> Guia de Contribuição</a>
+<a href="HOOKS.html" class="sidebar-link "><i class="fa fa-wrench"></i> Git Hooks</a>
+<a href="NPM-REGISTRY.html" class="sidebar-link "><i class="fa fa-box"></i> NPM Registry</a>
+<a href="technical/padronizacao-caminhos.html" class="sidebar-link "><i class="fa fa-road"></i> Padronização de Caminhos</a>
+<a href="maintainers/MANTENEDORES.html" class="sidebar-link "><i class="fa fa-user-tie"></i> Guia de Maintainers</a>
+<a href="CONTEXT-MONITOR.html" class="sidebar-link "><i class="fa fa-chart-bar"></i> Monitor de Contexto</a>
+    </aside>
+
+    <main class="main">
+      <div class="version-badge"><i class="fa fa-box"></i> Versão 5.1.0</div>
+      <h1>FASE Agents in Pi - User Guide</h1>
+<h2>Quick Start</h2>
+<h3>Installation</h3>
+<ol>
+<li><p><strong>Load the pi provider:</strong></p>
+<pre><code class="language-bash">pi --install-provider fase
+</code></pre>
+</li>
+<li><p><strong>Available agents automatically loaded:</strong></p>
+<ul>
+<li><code>/fase:planejador</code> - Plan phases</li>
+<li><code>/fase:executor</code> - Execute plans</li>
+<li><code>/fase:verificador</code> - Verify implementations</li>
+<li><code>/fase:pesquisador-fase</code> - Research FASE</li>
+<li><code>/fase:pesquisador-projeto</code> - Research project</li>
+</ul>
+</li>
+</ol>
+<h3>Your First Session</h3>
+<pre><code>&gt; Start pi session
+pi
+
+&gt; List available skills
+/skills
+
+&gt; Use Planejador to plan
+/skill:fase-planejador
+I need to add authentication to the API
+
+&gt; Create plan
+/fase:planejador analyze
+
+&gt; Execute the plan
+/fase:executor
+
+&gt; Verify implementation
+/fase:verificador
+</code></pre>
+<hr>
+<h2>The FASE Cycle in Pi</h2>
+<h3>Full Workflow</h3>
+<pre><code>1. Planning Phase
+   ↓
+   /fase:planejador analyze
+   → Creates structured PLANO.md
+   
+2. Execution Phase
+   ↓
+   /fase:executor run
+   → Executes tasks atomically
+   → Creates checkpoints
+   → Handles deviations
+   
+3. Verification Phase
+   ↓
+   /fase:verificador check
+   → Validates implementation
+   → Reports gaps
+   → Suggests fixes
+   
+4. Loop (if needed)
+   → /fase:planejador gap-close
+   → Fix specific issues
+   → Re-verify
+</code></pre>
+<hr>
+<h2>Agent Skills</h2>
+<h3>Planejador (Planning Agent)</h3>
+<p><strong>What it does:</strong> Breaks down requirements into executable plans</p>
+<p><strong>Key skills:</strong></p>
+<ul>
+<li>Analyze requirements into phases</li>
+<li>Identify task dependencies</li>
+<li>Create PLANO.md files</li>
+<li>Handle gap-closure (fixing verification failures)</li>
+</ul>
+<p><strong>Commands:</strong></p>
+<pre><code>/fase:planejador analyze &lt;requirement&gt;
+  → Analyzes requirement and suggests tasks
+
+/fase:planejador create-plan
+  → Creates detailed PLANO.md
+
+/fase:planejador help
+  → Shows planning guide
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>Requirement: Add user authentication to API
+
+User: /fase:planejador analyze
+
+Planejador:
+✓ Phase 1: Database schema
+  - Create User table
+  - Create Session table
+  
+✓ Phase 2: Authentication API
+  - Implement login endpoint
+  - Implement logout endpoint
+  
+✓ Phase 3: Frontend integration
+  - Add login form
+  - Add auth interceptor
+</code></pre>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>Starting new features</li>
+<li>Breaking down complex work</li>
+<li>Fixing verification gaps</li>
+<li>Planning refactoring</li>
+</ul>
+<hr>
+<h3>Executor (Execution Agent)</h3>
+<p><strong>What it does:</strong> Executes plans atomically with automatic deviation handling</p>
+<p><strong>Key skills:</strong></p>
+<ul>
+<li>Execute tasks from plans</li>
+<li>Create checkpoints for recovery</li>
+<li>Handle deviations automatically</li>
+<li>Track completion</li>
+<li>Generate execution summaries</li>
+</ul>
+<p><strong>Commands:</strong></p>
+<pre><code>/fase:executor start &lt;phase&gt;
+  → Begins executing a phase
+
+/fase:executor continue
+  → Resumes from last checkpoint
+
+/fase:executor checkpoint
+  → Creates recovery point
+
+/fase:executor status
+  → Shows execution progress
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>User: /fase:executor start phase-1
+
+Executor:
+[████░░░░░░] 40% Complete
+- ✓ Task: Create User table
+- ✓ Task: Create Session table  
+- → Task: Create indexes (in progress)
+- ⏳ Task: Add constraints (waiting)
+</code></pre>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>Executing planned phases</li>
+<li>Resuming interrupted work</li>
+<li>Handling errors during execution</li>
+<li>Tracking long-running tasks</li>
+</ul>
+<hr>
+<h3>Verificador (Verification Agent)</h3>
+<p><strong>What it does:</strong> Validates implementations against requirements</p>
+<p><strong>Key skills:</strong></p>
+<ul>
+<li>Check specification adherence</li>
+<li>Validate code quality</li>
+<li>Verify test coverage</li>
+<li>Identify missing pieces</li>
+<li>Report verification results</li>
+</ul>
+<p><strong>Commands:</strong></p>
+<pre><code>/fase:verificador check &lt;component&gt;
+  → Validates specific component
+
+/fase:verificador full
+  → Full verification of implementation
+
+/fase:verificador report
+  → Shows verification summary
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>User: /fase:verificador check authentication
+
+Verificador:
+✓ Specification adherence: 95%
+✓ Test coverage: 87%
+✓ API contracts: Valid
+⚠ Missing: Password reset flow
+⚠ Gap: Email verification not implemented
+</code></pre>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>After execution completes</li>
+<li>Before committing changes</li>
+<li>Checking for regressions</li>
+<li>Validating spec compliance</li>
+</ul>
+<hr>
+<h3>Pesquisador FASE (Framework Researcher)</h3>
+<p><strong>What it does:</strong> Researches FASE framework capabilities and patterns</p>
+<p><strong>Key skills:</strong></p>
+<ul>
+<li>Search framework documentation</li>
+<li>Find implementation patterns</li>
+<li>Research agent capabilities</li>
+<li>Discover best practices</li>
+<li>Answer FASE questions</li>
+</ul>
+<p><strong>Commands:</strong></p>
+<pre><code>/fase:pesquisador-fase search &lt;topic&gt;
+  → Search framework documentation
+
+/fase:pesquisador-fase find-pattern &lt;pattern&gt;
+  → Find similar implementations
+
+/fase:pesquisador-fase best-practices &lt;topic&gt;
+  → Show best practices for topic
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>User: /fase:pesquisador-fase search dependency-analysis
+
+Pesquisador FASE:
+Framework capability: Dependency analysis
+- Used in: Planejador phase planning
+- Purpose: Identify task ordering
+- Pattern: Extract imports, build graph
+- Example: See fase-mapeador-codigo agent
+</code></pre>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>Learning FASE workflows</li>
+<li>Understanding agent capabilities</li>
+<li>Discovering patterns</li>
+<li>Finding best practices</li>
+</ul>
+<hr>
+<h3>Pesquisador Projeto (Project Researcher)</h3>
+<p><strong>What it does:</strong> Analyzes project structure and architecture</p>
+<p><strong>Key skills:</strong></p>
+<ul>
+<li>Map project structure</li>
+<li>Analyze dependencies</li>
+<li>Identify architecture patterns</li>
+<li>Discover tech stack</li>
+<li>Research code organization</li>
+</ul>
+<p><strong>Commands:</strong></p>
+<pre><code>/fase:pesquisador-projeto analyze-structure
+  → Map project layout
+
+/fase:pesquisador-projeto dependencies
+  → Build dependency graph
+
+/fase:pesquisador-projeto architecture
+  → Identify architecture pattern
+
+/fase:pesquisador-projeto tech-stack
+  → Show technology stack
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>User: /fase:pesquisador-projeto architecture
+
+Pesquisador Projeto:
+Architecture Pattern: Layered with DDD
+- Layer 1: API controllers
+- Layer 2: Service layer
+- Layer 3: Data access (repositories)
+- Database: PostgreSQL
+
+Tech Stack:
+- Language: TypeScript
+- Runtime: Node.js
+- Framework: Express
+- ORM: Prisma
+</code></pre>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>Understanding codebase</li>
+<li>Planning architectural changes</li>
+<li>Onboarding to project</li>
+<li>Refactoring planning</li>
+</ul>
+<hr>
+<h2>Common Workflows</h2>
+<h3>Workflow 1: Add a New Feature</h3>
+<pre><code>Step 1: Research existing patterns
+&gt; /fase:pesquisador-projeto find-pattern authentication
+
+Step 2: Plan the feature
+&gt; /fase:planejador analyze
+&gt; Describe: &quot;Add two-factor authentication&quot;
+
+Step 3: Review plan
+&gt; Review PLANO.md created by Planejador
+
+Step 4: Execute
+&gt; /fase:executor start phase-1
+&gt; (Monitor progress)
+
+Step 5: Verify
+&gt; /fase:verificador check
+&gt; (Check for gaps)
+
+Step 6: Fix gaps (if any)
+&gt; /fase:planejador gap-close
+&gt; /fase:executor
+&gt; /fase:verificador
+</code></pre>
+<h3>Workflow 2: Fix a Bug</h3>
+<pre><code>Step 1: Understand bug context
+&gt; /fase:pesquisador-projeto analyze-structure
+&gt; (Find relevant code)
+
+Step 2: Plan fix
+&gt; /fase:planejador analyze
+&gt; Describe: &quot;Fix race condition in caching&quot;
+
+Step 3: Execute fix
+&gt; /fase:executor
+&gt; (Run tasks to fix)
+
+Step 4: Verify fix
+&gt; /fase:verificador check
+&gt; (Verify no regression)
+</code></pre>
+<h3>Workflow 3: Refactor Component</h3>
+<pre><code>Step 1: Research current architecture
+&gt; /fase:pesquisador-projeto architecture
+
+Step 2: Plan refactoring
+&gt; /fase:planejador analyze
+&gt; Describe: &quot;Refactor authentication service&quot;
+
+Step 3: Execute in phases
+&gt; /fase:executor start phase-1
+&gt; (Extract to interface)
+&gt; /fase:executor start phase-2
+&gt; (Implement new strategy)
+
+Step 4: Verify no regression
+&gt; /fase:verificador full
+</code></pre>
+<hr>
+<h2>Understanding Agent Output</h2>
+<h3>Planejador Output</h3>
+<pre><code>Created PLANO.md with:
+- Phase objective: Clear goal
+- Context: What you&#39;re building from
+- Tasks: Atomic work units
+- Dependencies: Task ordering
+- Verification: How to prove success
+</code></pre>
+<h3>Executor Output</h3>
+<pre><code>Created SUMARIO.md with:
+- Tasks completed: What was done
+- Deviations handled: What changed
+- Checkpoints created: Recovery points
+- Commits made: Changes per task
+- Status: Success or remaining work
+</code></pre>
+<h3>Verificador Output</h3>
+<pre><code>Created verification report with:
+- Specification adherence: % complete
+- Code quality: Issues found
+- Test coverage: % covered
+- Gaps identified: Missing pieces
+- Recommendations: How to fix
+</code></pre>
+<hr>
+<h2>Tips &amp; Tricks</h2>
+<h3>Tip 1: Use Gap-Closure Planning</h3>
+<p>After verification finds gaps:</p>
+<pre><code>/fase:planejador gap-close &lt;gap-name&gt;
+</code></pre>
+<p>Planejador creates focused plan just for fixing that gap.</p>
+<h3>Tip 2: Checkpoint Recovery</h3>
+<p>If execution fails partway:</p>
+<pre><code>/fase:executor continue
+</code></pre>
+<p>Executor resumes from last checkpoint.</p>
+<h3>Tip 3: Review Plans Before Executing</h3>
+<p>Always review PLANO.md before running executor:</p>
+<ul>
+<li>Check task order makes sense</li>
+<li>Verify dependency analysis</li>
+<li>Confirm verification strategy</li>
+</ul>
+<h3>Tip 4: Use Pesquisador for Learning</h3>
+<p>New to project?</p>
+<pre><code>/fase:pesquisador-projeto analyze-structure
+/fase:pesquisador-projeto tech-stack
+/fase:pesquisador-projeto architecture
+</code></pre>
+<p>This teaches you the codebase.</p>
+<h3>Tip 5: Combine with Model</h3>
+<p>Use LLM reasoning to guide agents:</p>
+<pre><code>User: &quot;Let&#39;s add real-time updates. First, let&#39;s
+understand the current architecture&quot;
+
+&gt; /fase:pesquisador-projeto architecture
+&gt; (Model sees architecture)
+
+Model: &quot;I see we&#39;re using REST. Let&#39;s:
+1. Plan WebSocket integration
+2. Execute incrementally
+3. Verify each phase&quot;
+
+&gt; /fase:planejador analyze
+&gt; /fase:executor
+&gt; /fase:verificador
+</code></pre>
+<hr>
+<h2>Troubleshooting</h2>
+<h3>Problem: Plan looks incomplete</h3>
+<p><strong>Solution:</strong></p>
+<ol>
+<li>Ask Planejador to elaborate</li>
+<li>Provide more context</li>
+<li>Use gap-closure for specific areas</li>
+</ol>
+<h3>Problem: Executor fails on a task</h3>
+<p><strong>Solution:</strong></p>
+<ol>
+<li>Executor handles deviations automatically</li>
+<li>Check SUMARIO.md for details</li>
+<li>Fix and continue with <code>/fase:executor continue</code></li>
+</ol>
+<h3>Problem: Verification finds many gaps</h3>
+<p><strong>Solution:</strong></p>
+<ol>
+<li>Use gap-closure planning for each gap</li>
+<li>Execute and verify each fix</li>
+<li>May take multiple iterations</li>
+</ol>
+<h3>Problem: Can&#39;t find relevant patterns</h3>
+<p><strong>Solution:</strong></p>
+<ol>
+<li>Use Pesquisador to research</li>
+<li>Ask Pesquisador FASE for framework patterns</li>
+<li>Combine multiple research queries</li>
+</ol>
+<hr>
+<h2>Best Practices</h2>
+<h3>Planning</h3>
+<ul>
+<li>✅ Provide clear requirements</li>
+<li>✅ Reference existing code when relevant</li>
+<li>✅ Review plans before executing</li>
+<li>❌ Don&#39;t skip verification steps</li>
+</ul>
+<h3>Execution</h3>
+<ul>
+<li>✅ Monitor executor progress</li>
+<li>✅ Create checkpoints before risky ops</li>
+<li>✅ Let executor handle deviations</li>
+<li>❌ Don&#39;t interrupt mid-execution</li>
+</ul>
+<h3>Verification</h3>
+<ul>
+<li>✅ Verify after each phase</li>
+<li>✅ Address gaps immediately</li>
+<li>✅ Use gap-closure planning</li>
+<li>❌ Don&#39;t ignore verification warnings</li>
+</ul>
+<h3>Research</h3>
+<ul>
+<li>✅ Research before planning</li>
+<li>✅ Learn architecture upfront</li>
+<li>✅ Ask about patterns</li>
+<li>❌ Don&#39;t guess at architecture</li>
+</ul>
+<hr>
+<h2>Getting Help</h2>
+<h3>Commands</h3>
+<pre><code>/fase:planejador help          → Planning guide
+/fase:executor help            → Execution guide
+/fase:verificador help         → Verification guide
+/fase:pesquisador-fase help    → Framework guide
+/fase:pesquisador-projeto help → Project guide
+</code></pre>
+<h3>Examples</h3>
+<p>See <code>.pi/skills/fase-*/SKILL.md</code> for detailed documentation.</p>
+<h3>Issues</h3>
+<p>Check SUMARIO.md, PLANO.md, and ESTADO.md for execution state.</p>
+<hr>
+<p><strong>Version:</strong> 1.0.0<br><strong>Last Updated:</strong> 2026-05-01<br><strong>Status:</strong> Production Ready</p>
+
+    </main>
+  </div>
+</body>
+</html>

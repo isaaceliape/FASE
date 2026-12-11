@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>PI-PROVIDER-DEVELOPER-GUIDE - FASE Docs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-dWl2hjFlPDATYNKGRekq9h+OhN6Z3BYV+VCugMzKa+2ZgIVsK0Y2SjC1+e6i7B9WDu9Zy4gxXVW5tADhJYXnzw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+/* FASE Documentation Styles */
+/* Extracted from build-docs.cjs for maintainability */
+
+:root {
+  --primary: #00ff88;
+  --secondary: #00bfff;
+  --warning: #ffaa00;
+  --danger: #ff3366;
+  --dark-bg: #0a0e27;
+  --grid-bg: #111827;
+  --text: #e5e7eb;
+  --dim: #9ca3af;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--dark-bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  background-color: var(--grid-bg);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.logo:hover {
+  color: var(--primary);
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.logo:hover span {
+  color: var(--secondary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  border: none;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.content-wrapper {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: var(--grid-bg);
+  border-right: 1px solid rgba(0, 255, 136, 0.1);
+  padding: 20px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebar h3 {
+  color: var(--primary);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  margin-top: 20px;
+}
+
+.sidebar h3:first-child {
+  margin-top: 0;
+}
+
+.sidebar-link {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-link:hover {
+  color: var(--primary);
+  background-color: rgba(0, 255, 136, 0.1);
+  border-left-color: var(--primary);
+}
+
+.sidebar-link.active {
+  color: var(--primary);
+  background-color: rgba(0, 255, 136, 0.15);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px;
+}
+
+h1 {
+  color: var(--primary);
+  font-size: 2rem;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 10px;
+}
+
+h2 {
+  color: var(--secondary);
+  font-size: 1.5rem;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+h3 {
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 15px;
+  color: var(--text);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--primary);
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: var(--secondary);
+  border-bottom-style: solid;
+}
+
+code {
+  background-color: var(--dark-bg);
+  color: var(--primary);
+  padding: 0.2rem 0.4rem;
+  border-radius: 2px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  background-color: var(--dark-bg);
+  border: 1px solid var(--dim);
+  border-radius: 4px;
+  padding: 15px;
+  overflow-x: auto;
+  margin: 15px 0;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  color: var(--primary);
+}
+
+ul, ol {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+li {
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+blockquote {
+  border-left: 4px solid var(--primary);
+  background-color: var(--dark-bg);
+  padding: 15px;
+  margin: 15px 0;
+  color: var(--dim);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  border: 1px solid var(--dim);
+}
+
+th {
+  background-color: var(--dark-bg);
+  color: var(--primary);
+  padding: 12px;
+  text-align: left;
+  border-bottom: 2px solid var(--primary);
+  border-right: 1px solid var(--dim);
+  font-weight: 600;
+}
+
+th:last-child {
+  border-right: none;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--dim);
+  border-right: 1px solid var(--dim);
+}
+
+td:last-child {
+  border-right: none;
+}
+
+tr:hover {
+  background-color: rgba(0, 255, 136, 0.05);
+}
+
+strong {
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+em {
+  color: var(--dim);
+  font-style: italic;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--dim);
+  margin: 30px 0;
+}
+
+.version-badge {
+  display: inline-block;
+  background-color: rgba(0, 255, 136, 0.15);
+  color: var(--primary);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--primary);
+  margin-bottom: 20px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* Font Awesome Icon Styling */
+i[class*="fa"] {
+  color: var(--primary);
+  margin-right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-link i {
+  margin-right: 0.5rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .content-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+    max-height: 150px;
+    overflow-x: auto;
+    display: flex;
+    gap: 10px;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .sidebar-link {
+    white-space: nowrap;
+    margin-bottom: 0;
+  }
+
+  .main {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="index.html" class="logo">fase<span>-</span>ai</a>
+    <div class="nav-links">
+      <a href="{{HOME_LINK}}">Home</a>
+      <a href="https://github.com/isaaceliape/FASE">GitHub</a>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <aside class="sidebar">
+      <h3><i class="fa fa-book"></i> Documentação</h3>
+      <a href="index.html" class="sidebar-link "><i class="fa fa-book"></i> README</a>
+<a href="COMANDOS.html" class="sidebar-link "><i class="fa fa-list-check"></i> Comandos</a>
+<a href="GUIA-DO-USUARIO.html" class="sidebar-link "><i class="fa fa-book-open"></i> Guia do Usuário</a>
+<a href="CONTRIBUINDO.html" class="sidebar-link "><i class="fa fa-handshake"></i> Guia de Contribuição</a>
+<a href="HOOKS.html" class="sidebar-link "><i class="fa fa-wrench"></i> Git Hooks</a>
+<a href="NPM-REGISTRY.html" class="sidebar-link "><i class="fa fa-box"></i> NPM Registry</a>
+<a href="technical/padronizacao-caminhos.html" class="sidebar-link "><i class="fa fa-road"></i> Padronização de Caminhos</a>
+<a href="maintainers/MANTENEDORES.html" class="sidebar-link "><i class="fa fa-user-tie"></i> Guia de Maintainers</a>
+<a href="CONTEXT-MONITOR.html" class="sidebar-link "><i class="fa fa-chart-bar"></i> Monitor de Contexto</a>
+    </aside>
+
+    <main class="main">
+      <div class="version-badge"><i class="fa fa-box"></i> Versão 5.1.0</div>
+      <h1>Pi Provider Developer Guide</h1>
+<h2>Overview</h2>
+<p>The FASE Pi Provider enables FASE agents to run as interactive pi skills and extensions. This guide helps developers understand, extend, and integrate the system.</p>
+<hr>
+<h2>Architecture</h2>
+<h3>Three-Layer Design</h3>
+<pre><code>Layer 1: FASE Agents (Original)
+├─ fase-planejador.md
+├─ fase-executor.md
+├─ fase-verificador.md
+├─ fase-pesquisador-fase.md
+└─ fase-pesquisador-projeto.md
+
+    ↓ (Conversion)
+
+Layer 2: Pi Skills (Markdown)
+├─ .pi/skills/fase-planejador/SKILL.md
+├─ .pi/skills/fase-executor/SKILL.md
+└─ ...
+
+    ↓ (Extension Registration)
+
+Layer 3: Pi Extensions (TypeScript)
+├─ .pi/skills/fase-planejador/extension.ts
+├─ .pi/skills/fase-executor/extension.ts
+└─ ...
+
+    ↓ (Integration)
+
+Pi Session (Runtime)
+</code></pre>
+<h3>Component Responsibilities</h3>
+<p><strong>FASE Agents</strong> (Original)</p>
+<ul>
+<li>Define agent role and capabilities</li>
+<li>Specify execution flow and tools</li>
+<li>Document best practices and patterns</li>
+</ul>
+<p><strong>Pi Skills</strong> (Markdown)</p>
+<ul>
+<li>Guide LLM behavior and understanding</li>
+<li>Progressive disclosure of capabilities</li>
+<li>Best practices and examples</li>
+<li>User-facing documentation</li>
+</ul>
+<p><strong>Pi Extensions</strong> (TypeScript)</p>
+<ul>
+<li>Implement custom tools</li>
+<li>Register commands</li>
+<li>Handle events</li>
+<li>Manage UI components</li>
+</ul>
+<hr>
+<h2>Conversion Pipeline</h2>
+<h3>1. Parser Phase (FaseAgentParser)</h3>
+<p><strong>Input:</strong> FASE agent markdown file</p>
+<p><strong>Process:</strong></p>
+<pre><code>Extract YAML Frontmatter
+  ├─ name, description
+  ├─ tools, color
+  └─ skills, keywords
+
+Extract XML-Tagged Sections
+  ├─ &lt;role&gt;
+  ├─ &lt;capabilities&gt;
+  ├─ &lt;execution_flow&gt;
+  └─ ...
+
+Parse Execution Steps
+  ├─ Extract step names and priorities
+  ├─ Analyze dependencies
+  └─ Build execution graph
+</code></pre>
+<p><strong>Output:</strong> Structured agent data</p>
+<h3>2. Generator Phase (SkillMarkdownGenerator)</h3>
+<p><strong>Input:</strong> Parsed agent data</p>
+<p><strong>Process:</strong></p>
+<pre><code>Generate Skill Markdown
+  ├─ ## When to Use This Skill
+  ├─ ## Key Concepts
+  ├─ ## Workflow Steps
+  ├─ ## Tools Available
+  ├─ ## Commands Reference
+  ├─ ## Best Practices
+  └─ ## Examples
+</code></pre>
+<p><strong>Output:</strong> Valid pi skill markdown</p>
+<h3>3. Extension Phase (ExtensionGenerator)</h3>
+<p><strong>Input:</strong> Parsed agent data + skill markdown</p>
+<p><strong>Process:</strong></p>
+<pre><code>Generate Extension TypeScript
+  ├─ Tool Registration (registerTool)
+  ├─ Command Registration (registerCommand)
+  ├─ Event Handlers (pi.on)
+  └─ UI Components (ctx.ui)
+</code></pre>
+<p><strong>Output:</strong> Valid TypeScript extension</p>
+<hr>
+<h2>Tool Development</h2>
+<h3>Tool Structure</h3>
+<pre><code class="language-typescript">pi.registerTool({
+  name: &quot;fase_tool_name&quot;,           // Required: debe_* naming
+  label: &quot;Human Readable Name&quot;,      // Required
+  description: &quot;What it does&quot;,       // Required
+  promptSnippet: &quot;Short hint&quot;,       // For LLM
+  promptGuidelines: [&quot;...&quot;, &quot;...&quot;],  // LLM guidance
+  parameters: Type.Object({          // Typebox schema
+    param1: Type.String(),
+    param2: Type.Optional(Type.Number()),
+  }),
+  async execute(toolCallId, params, signal, onUpdate, ctx) {
+    try {
+      // TODO: Implement actual logic
+      return {
+        content: [{ type: &quot;text&quot;, text: &quot;Result&quot; }],
+        details: { /* optional metadata */ },
+      };
+    } catch (error) {
+      ctx.ui.notify(`Error: ${error.message}`, &quot;error&quot;);
+      return { content: [...], isError: true };
+    }
+  },
+});
+</code></pre>
+<h3>Tool Best Practices</h3>
+<ol>
+<li><p><strong>Naming Convention:</strong> <code>fase_[verb]_[noun]</code></p>
+<ul>
+<li>✅ <code>fase_execute_task</code></li>
+<li>✅ <code>fase_validate_plan</code></li>
+<li>❌ <code>executeTask</code> (should be lowercase with underscore)</li>
+</ul>
+</li>
+<li><p><strong>Error Handling:</strong> Always wrap in try/catch</p>
+<pre><code class="language-typescript">try {
+  // implementation
+} catch (error) {
+  ctx.ui.notify(`Error: ${error.message}`, &quot;error&quot;);
+  return { content: [...], isError: true };
+}
+</code></pre>
+</li>
+<li><p><strong>Parameter Validation:</strong> Use Typebox for type safety</p>
+<pre><code class="language-typescript">parameters: Type.Object({
+  command: Type.String({ description: &quot;What to execute&quot; }),
+  timeout: Type.Optional(Type.Number({ minimum: 100 })),
+})
+</code></pre>
+</li>
+<li><p><strong>User Feedback:</strong> Use ctx.ui.notify for progress</p>
+<pre><code class="language-typescript">onUpdate?.({ content: [{ type: &quot;text&quot;, text: &quot;Processing...&quot; }] });
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2>Command Development</h2>
+<h3>Command Structure</h3>
+<pre><code class="language-typescript">pi.registerCommand(&quot;fase:agent-name&quot;, {
+  description: &quot;Short description&quot;,
+  getArgumentCompletions: (prefix: string) =&gt; {
+    // Optional: provide argument suggestions
+    return [
+      { value: &quot;option1&quot;, label: &quot;First option&quot; },
+      { value: &quot;option2&quot;, label: &quot;Second option&quot; },
+    ];
+  },
+  handler: async (args, ctx) =&gt; {
+    try {
+      ctx.ui.notify(`Executing...`, &quot;info&quot;);
+      // TODO: Implement command logic
+      ctx.ui.notify(`Complete`, &quot;success&quot;);
+    } catch (error) {
+      ctx.ui.notify(`Error: ${error.message}`, &quot;error&quot;);
+    }
+  },
+});
+</code></pre>
+<h3>Command Best Practices</h3>
+<ol>
+<li><p><strong>Naming:</strong> <code>/fase:agent-name</code></p>
+<ul>
+<li>Consistent across all agents</li>
+<li>Lowercase with hyphens</li>
+</ul>
+</li>
+<li><p><strong>Help Commands:</strong> Include <code>-help</code> variant</p>
+<ul>
+<li><code>/fase:planejador</code> - Main command</li>
+<li><code>/fase:planejador-help</code> - Help command</li>
+</ul>
+</li>
+<li><p><strong>Error Handling:</strong> Always wrap in try/catch</p>
+</li>
+<li><p><strong>User Feedback:</strong> Notify user of progress</p>
+</li>
+</ol>
+<hr>
+<h2>Event Handlers</h2>
+<h3>Session Lifecycle Events</h3>
+<pre><code class="language-typescript">// Session starts
+pi.on(&quot;session_start&quot;, async (event, ctx) =&gt; {
+  try {
+    ctx.ui.notify(&quot;FASE Agent loaded&quot;, &quot;info&quot;);
+  } catch (error) {
+    // Graceful error handling
+  }
+});
+
+// Agent starts execution
+pi.on(&quot;agent_start&quot;, async (event, ctx) =&gt; {
+  try {
+    ctx.ui.setStatus(&quot;agent-name&quot;, &quot;Running...&quot;);
+  } catch (error) {}
+});
+
+// Tool is called
+pi.on(&quot;tool_call&quot;, async (event, ctx) =&gt; {
+  // Validate before execution
+});
+
+// Tool completes
+pi.on(&quot;tool_result&quot;, async (event, ctx) =&gt; {
+  // Post-process results
+});
+
+// Agent completes
+pi.on(&quot;agent_end&quot;, async (event, ctx) =&gt; {
+  try {
+    ctx.ui.setStatus(&quot;agent-name&quot;, &quot;Idle&quot;);
+  } catch (error) {}
+});
+
+// Session shuts down
+pi.on(&quot;session_shutdown&quot;, async (event, ctx) =&gt; {
+  // Cleanup resources
+});
+</code></pre>
+<h3>Available Events</h3>
+<ul>
+<li><code>session_start</code> - Session initialized</li>
+<li><code>session_shutdown</code> - Session ending</li>
+<li><code>agent_start</code> - Agent executing</li>
+<li><code>agent_end</code> - Agent complete</li>
+<li><code>tool_call</code> - Tool invoked</li>
+<li><code>tool_result</code> - Tool completed</li>
+<li><code>turn_start</code> - Turn begins</li>
+<li><code>turn_end</code> - Turn completes</li>
+<li><code>model_select</code> - Model selected</li>
+<li>... (50+ total events)</li>
+</ul>
+<hr>
+<h2>UI Components</h2>
+<h3>Notifications</h3>
+<pre><code class="language-typescript">// Informational
+ctx.ui.notify(&quot;Processing plan...&quot;, &quot;info&quot;);
+
+// Success
+ctx.ui.notify(&quot;Plan created successfully!&quot;, &quot;success&quot;);
+
+// Error
+ctx.ui.notify(&quot;Failed to create plan&quot;, &quot;error&quot;);
+
+// Warning
+ctx.ui.notify(&quot;Plan has 5 blocking dependencies&quot;, &quot;warning&quot;);
+</code></pre>
+<h3>Status Updates</h3>
+<pre><code class="language-typescript">// Set status for agent/component
+ctx.ui.setStatus(&quot;fase-executor&quot;, &quot;Executing phase 1 of 3&quot;);
+
+// Clear status
+ctx.ui.setStatus(&quot;fase-executor&quot;, null);
+</code></pre>
+<h3>Progress Indicators (Future)</h3>
+<pre><code class="language-typescript">// Progress bar (extension point)
+ctx.ui.setProgress(&quot;fase-executor&quot;, {
+  current: 1,
+  total: 3,
+  label: &quot;Phase 1 of 3&quot;,
+});
+</code></pre>
+<hr>
+<h2>Extension Template</h2>
+<pre><code class="language-typescript">/**
+ * FASE [Agent Name] Extension
+ * [Description]
+ */
+
+import type { ExtensionAPI } from &quot;@mariozechner/pi-coding-agent&quot;;
+import { Type } from &quot;typebox&quot;;
+
+export default function [AgentName]Extension(pi: ExtensionAPI) {
+  // Register tools
+  pi.registerTool({
+    name: &quot;fase_[tool]&quot;,
+    label: &quot;[Label]&quot;,
+    description: &quot;[Description]&quot;,
+    parameters: Type.Object({ /* ... */ }),
+    async execute(toolCallId, params, signal, onUpdate, ctx) {
+      try {
+        // TODO: Implement
+        return { content: [{ type: &quot;text&quot;, text: &quot;Success&quot; }] };
+      } catch (error) {
+        ctx.ui.notify(`Error: ${error.message}`, &quot;error&quot;);
+        return { content: [...], isError: true };
+      }
+    },
+  });
+
+  // Register commands
+  pi.registerCommand(&quot;fase:[name]&quot;, {
+    description: &quot;[Description]&quot;,
+    handler: async (args, ctx) =&gt; {
+      try {
+        ctx.ui.notify(&quot;Executing...&quot;, &quot;info&quot;);
+        // TODO: Implement
+        ctx.ui.notify(&quot;Complete&quot;, &quot;success&quot;);
+      } catch (error) {
+        ctx.ui.notify(`Error: ${error.message}`, &quot;error&quot;);
+      }
+    },
+  });
+
+  // Register event handlers
+  pi.on(&quot;session_start&quot;, async (event, ctx) =&gt; {
+    try {
+      ctx.ui.notify(&quot;[Agent] loaded&quot;, &quot;info&quot;);
+    } catch (error) {}
+  });
+
+  pi.on(&quot;agent_start&quot;, async (event, ctx) =&gt; {
+    try {
+      ctx.ui.setStatus(&quot;fase-[agent]&quot;, &quot;Executing...&quot;);
+    } catch (error) {}
+  });
+}
+
+export function create[AgentName]Extension() {
+  return [AgentName]Extension;
+}
+</code></pre>
+<hr>
+<h2>Testing Extensions</h2>
+<h3>Unit Tests</h3>
+<pre><code class="language-typescript">const { test } = require(&#39;node:test&#39;);
+const assert = require(&#39;node:assert&#39;);
+const fs = require(&#39;fs&#39;);
+
+test(&#39;Extension should register tools&#39;, () =&gt; {
+  const content = fs.readFileSync(&#39;extension.ts&#39;, &#39;utf8&#39;);
+  assert.ok(content.includes(&#39;registerTool&#39;));
+  assert.ok(content.includes(&#39;fase_&#39;));
+});
+
+test(&#39;All tools should have error handling&#39;, () =&gt; {
+  const content = fs.readFileSync(&#39;extension.ts&#39;, &#39;utf8&#39;);
+  assert.ok(content.includes(&#39;try&#39;));
+  assert.ok(content.includes(&#39;catch&#39;));
+  assert.ok(content.includes(&#39;ctx.ui.notify&#39;));
+});
+</code></pre>
+<h3>Integration Tests</h3>
+<p>Run the extension in a pi session:</p>
+<pre><code>pi --skill ./extension.ts --test
+</code></pre>
+<hr>
+<h2>Performance Optimization</h2>
+<h3>Code Size</h3>
+<ul>
+<li>Keep tools under 10 KB each</li>
+<li>Keep extensions under 20 KB total</li>
+<li>Minimize dependencies</li>
+</ul>
+<h3>Execution Speed</h3>
+<ul>
+<li>Use async/await properly</li>
+<li>Avoid blocking operations</li>
+<li>Cache expensive computations</li>
+</ul>
+<h3>Memory Usage</h3>
+<ul>
+<li>Clean up resources in handlers</li>
+<li>Use try/catch for error isolation</li>
+<li>Avoid memory leaks in loops</li>
+</ul>
+<hr>
+<h2>Troubleshooting</h2>
+<h3>Tool Not Appearing</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Registered with <code>pi.registerTool()</code>?</li>
+<li><input disabled="" type="checkbox"> Name starts with <code>fase_</code>?</li>
+<li><input disabled="" type="checkbox"> Extension exported correctly?</li>
+</ul>
+<h3>Command Not Responding</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Registered with <code>pi.registerCommand()</code>?</li>
+<li><input disabled="" type="checkbox"> Handler is async?</li>
+<li><input disabled="" type="checkbox"> Using correct command name format?</li>
+</ul>
+<h3>Tool Errors Not Showing</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Using <code>ctx.ui.notify()</code> for errors?</li>
+<li><input disabled="" type="checkbox"> Tool wrapped in try/catch?</li>
+<li><input disabled="" type="checkbox"> Error message includes helpful detail?</li>
+</ul>
+<h3>Extension Not Loading</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Valid TypeScript syntax?</li>
+<li><input disabled="" type="checkbox"> All imports present?</li>
+<li><input disabled="" type="checkbox"> Export default function?</li>
+<li><input disabled="" type="checkbox"> Run <code>npm test</code> to validate?</li>
+</ul>
+<hr>
+<h2>Resources</h2>
+<h3>Documentation</h3>
+<ul>
+<li>Pi Skills: <code>/opt/homebrew/lib/node_modules/@mariozechner/pi-coding-agent/docs/skills.md</code></li>
+<li>Pi Extensions: <code>/opt/homebrew/lib/node_modules/@mariozechner/pi-coding-agent/docs/extensions.md</code></li>
+<li>Typebox: <code>https://github.com/sinclairzx81/typebox</code></li>
+</ul>
+<h3>Examples</h3>
+<ul>
+<li><code>.pi/skills/fase-planejador/extension.ts</code></li>
+<li><code>.pi/skills/fase-executor/extension.ts</code></li>
+<li><code>test/providers/pi/phase4-*.test.cjs</code></li>
+</ul>
+<h3>Tools</h3>
+<ul>
+<li>Type Checker: <code>npx tsc --noEmit</code></li>
+<li>Test Runner: <code>npm test</code></li>
+<li>Linter: <code>npx eslint . --fix</code></li>
+</ul>
+<hr>
+<p><strong>Version:</strong> 1.0.0<br><strong>Last Updated:</strong> 2026-05-01<br><strong>Status:</strong> Production Ready</p>
+
+    </main>
+  </div>
+</body>
+</html>

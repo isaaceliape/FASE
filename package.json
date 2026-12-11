@@ -1,11 +1,11 @@
 {
   "name": "fase-ai",
-  "version": "5.1.0",
-  "description": "FASE. - Framework de Automação Sem Enrolação. Brazilian Portuguese translation of get-shit-done for AI coding assistants",
+  "version": "6.0.0",
+  "description": "FASE. - Framework de Automação Sem Enrolação. Comandos em português brasileiro (pt-BR) sobre o GSD Core para assistentes de IA",
   "type": "module",
   "bin": {
-    "fase-ai": "dist/install.js",
-    "fase": "dist/install.js"
+    "fase-ai": "overlay/bin/fase-ai.mjs",
+    "fase": "overlay/bin/fase-ai.mjs"
   },
   "repository": {
     "type": "git",
@@ -25,22 +25,25 @@
     "brazilian",
     "spec-driven",
     "context-engineering",
-    "meta-prompting"
+    "meta-prompting",
+    "gsd-core",
+    "pt-br",
+    "ai-agents",
+    "github-copilot",
+    "qwen-code"
   ],
   "author": "Isaac Eliape",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/isaaceliape/FASE/issues"
   },
-  "homepage": "https://github.com/isaaceliape/FASE#readme",
+  "homepage": "https://isaaceliape.github.io/FASE/",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=24.0.0"
   },
   "scripts": {
-    "prepare": "husky install || true",
     "build": "tsc",
     "postbuild": "node scripts/fix-shebangs.mjs && node scripts/sync-version.mjs",
-    "postinstall": "node dist/install.js --auto-detect || true",
     "sync-version": "node scripts/sync-version.mjs",
     "verificar-pacote": "npm pack --dry-run",
     "verificar-instalacao": "node dist/verificar-instalacao.js",
@@ -62,8 +65,7 @@
     "test:coverage": "mocha test/unit/*.test.cjs test/integration/*.test.cjs --reporter json > test-results.json",
     "test:watch": "mocha test/unit/*.test.cjs --watch",
     "test:docker:all": "cd test && bash run-docker-tests.sh --all",
-    "test:docker:clean": "cd test && bash run-docker-tests.sh --cleanup",
-    "prepublishOnly": "npm run build"
+    "test:docker:clean": "cd test && bash run-docker-tests.sh --cleanup"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
@@ -96,10 +98,9 @@
     ]
   },
   "files": [
-    "dist/",
-    "agentes/",
-    "comandos/",
-    "fase-shared/",
-    "README.md"
+    "overlay/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ]
 }

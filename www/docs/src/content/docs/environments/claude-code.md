@@ -143,7 +143,7 @@ Hooks rodam comandos shell em pontos específicos do lifecycle:
         "hooks": [
           {
             "type": "command",
-            "command": "if grep -q '/fase-executar-fase' <<< \"$PROMPT\"; then node .fase/bin/validate-plan.cjs && exit 0 || exit 1; fi; exit 0"
+            "command": "if grep -q '/fase-executar-etapa' <<< \"$PROMPT\"; then node .fase/bin/validate-plan.cjs && exit 0 || exit 1; fi; exit 0"
           }
         ]
       }
@@ -290,8 +290,8 @@ No Claude Code, use o prefixo `/fase-`:
 ```bash
 /fase-ajuda
 /fase-novo-projeto
-/fase-planejar-fase
-/fase-executar-fase
+/fase-planejar-etapa
+/fase-executar-etapa
 /fase-verificar-trabalho
 ```
 

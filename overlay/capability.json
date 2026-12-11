@@ -1,0 +1,123 @@
+{
+  "id": "fase",
+  "title": "FASE — português brasileiro para GSD Core",
+  "description": "Comandos em português brasileiro delegando para os workflows do GSD Core, com fragmentos de prompt em pt-BR.",
+  "role": "feature",
+  "tier": "full",
+  "version": "6.0.0",
+  "engines": {
+    "gsd": ">=1.24.0 <2.0.0"
+  },
+  "runtimeCompat": {
+    "supported": [
+      "*"
+    ],
+    "unsupported": []
+  },
+  "skills": [
+    "fase-ajuda",
+    "fase-novo-projeto",
+    "fase-novo-marco",
+    "fase-completar-marco",
+    "fase-auditar-marco",
+    "fase-planejar-etapa",
+    "fase-planejar-fase",
+    "fase-executar-etapa",
+    "fase-executar-fase",
+    "fase-discutir-etapa",
+    "fase-discutir-fase",
+    "fase-pesquisar-etapa",
+    "fase-pesquisar-fase",
+    "fase-validar-etapa",
+    "fase-validar-fase",
+    "fase-adicionar-etapa",
+    "fase-adicionar-fase",
+    "fase-inserir-etapa",
+    "fase-inserir-fase",
+    "fase-remover-etapa",
+    "fase-remover-fase",
+    "fase-listar-premissas",
+    "fase-planejar-lacunas",
+    "fase-verificar-trabalho",
+    "fase-checar-tarefas",
+    "fase-progresso",
+    "fase-rapido",
+    "fase-adicionar-tarefa",
+    "fase-adicionar-testes",
+    "fase-mapear-codigo",
+    "fase-debug",
+    "fase-pausar-trabalho",
+    "fase-retomar-trabalho",
+    "fase-configuracoes",
+    "fase-definir-perfil",
+    "fase-atualizar",
+    "fase-saude",
+    "fase-limpar",
+    "fase-arquitetar",
+    "fase-contexto",
+    "fase-verificar-instalacao",
+    "fase-reaplicar-patches"
+  ],
+  "agents": [],
+  "hooks": [],
+  "steps": [],
+  "gates": [],
+  "requires": [],
+  "config": {
+    "fase.enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Ativa as contribuições em português brasileiro do FASE."
+    }
+  },
+  "contributions": [
+    {
+      "point": "plan:pre",
+      "into": "planner",
+      "fragment": {
+        "inline": "## FASE — português brasileiro\n\nResponda ao usuário em português brasileiro. Mantenha nomes de comandos, arquivos e termos técnicos consolidados em inglês quando forem identificadores. Ao apresentar comandos do GSD, mostre também o equivalente em português do FASE quando ele existir (por exemplo, `/fase-ajuda` para `/gsd-help`, `/fase-planejar-etapa` para `/gsd-plan-phase`).\n",
+        "path": "fragments/plan-pre-pt-br.md"
+      },
+      "when": "fase.enabled",
+      "onError": "skip",
+      "produces": [],
+      "consumes": []
+    },
+    {
+      "point": "discuss:pre",
+      "into": "orchestrator",
+      "fragment": {
+        "inline": "## FASE — português brasileiro\n\nResponda ao usuário em português brasileiro. Mantenha nomes de comandos, arquivos e termos técnicos consolidados em inglês quando forem identificadores. Ao apresentar comandos do GSD, mostre também o equivalente em português do FASE quando ele existir (por exemplo, `/fase-ajuda` para `/gsd-help`, `/fase-planejar-etapa` para `/gsd-plan-phase`).\n",
+        "path": "fragments/discuss-pre-pt-br.md"
+      },
+      "when": "fase.enabled",
+      "onError": "skip",
+      "produces": [],
+      "consumes": []
+    },
+    {
+      "point": "execute:pre",
+      "into": "executor",
+      "fragment": {
+        "inline": "## FASE — português brasileiro\n\nResponda ao usuário em português brasileiro. Mantenha nomes de comandos, arquivos e termos técnicos consolidados em inglês quando forem identificadores. Ao apresentar comandos do GSD, mostre também o equivalente em português do FASE quando ele existir (por exemplo, `/fase-ajuda` para `/gsd-help`, `/fase-planejar-etapa` para `/gsd-plan-phase`).\n",
+        "path": "fragments/execute-pre-pt-br.md"
+      },
+      "when": "fase.enabled",
+      "onError": "skip",
+      "produces": [],
+      "consumes": []
+    },
+    {
+      "point": "verify:pre",
+      "into": "orchestrator",
+      "fragment": {
+        "inline": "## FASE — português brasileiro\n\nResponda ao usuário em português brasileiro. Mantenha nomes de comandos, arquivos e termos técnicos consolidados em inglês quando forem identificadores. Ao apresentar comandos do GSD, mostre também o equivalente em português do FASE quando ele existir (por exemplo, `/fase-ajuda` para `/gsd-help`, `/fase-planejar-etapa` para `/gsd-plan-phase`).\n",
+        "path": "fragments/verify-pre-pt-br.md"
+      },
+      "when": "fase.enabled",
+      "onError": "skip",
+      "produces": [],
+      "consumes": []
+    }
+  ]
+}

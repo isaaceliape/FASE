@@ -138,8 +138,8 @@ No Gemini, use o prefixo `/fase-`:
 ```bash
 /fase-ajuda
 /fase-novo-projeto
-/fase-planejar-fase
-/fase-executar-fase
+/fase-planejar-etapa
+/fase-executar-etapa
 /fase-verificar-trabalho
 ```
 

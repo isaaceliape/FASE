@@ -5,6 +5,21 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-br/1.0.0/),
 e este projeto adiere ao [Versionamento Semântico](https://semver.org/spec/v2.0.0.html).
 
+## [6.0.0] - 2026-12-11
+
+### Changed
+
+- **Arquitetura overlay sobre o GSD Core**: o FASE deixa de ser um fork
+  traduzido do get-shit-done (arquivado upstream) e passa a ser uma
+  capability do GSD Core 1.24.0 com comandos em português brasileiro,
+  fragmentos de prompt em pt-BR e `response_language` em português.
+- Nomes primários com sufixo `-etapa` (como no pacote 5.1.0); variantes
+  `-fase` documentadas como aliases. 34 comandos primários + 8 aliases.
+- O pacote npm passa a ser o instalador wrapper em `overlay/bin/fase-ai.mjs`
+  (`npx fase-ai`, `--opencode`, `--both`, `--dry-run`). Requer Node.js 24+.
+- O código legado da v5 permanece no repositório como referência, fora do
+  pacote publicado.
+
 ## [5.1.1] - 2026-04-24
 
 ### Fixed

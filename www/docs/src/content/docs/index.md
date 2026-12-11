@@ -21,8 +21,8 @@ Escolha seu runtime preferido (Claude Code, OpenCode, Gemini, Codex, GitHub Copi
 
 ```bash
 /fase-novo-projeto
-/fase-planejar-fase
-/fase-executar-fase
+/fase-planejar-etapa
+/fase-executar-etapa
 ```
 
 ## 📚 Documentação Completa

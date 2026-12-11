@@ -35,7 +35,7 @@ Isso mostra o roadmap de fases para seu projeto.
 ## 4. Planeje a Primeira Fase
 
 ```bash
-/fase-planejar-fase
+/fase-planejar-etapa
 ```
 
 FASE cria um plano detalhado (PLAN.md) com:
@@ -46,7 +46,7 @@ FASE cria um plano detalhado (PLAN.md) com:
 ## 5. Execute a Fase
 
 ```bash
-/fase-executar-fase
+/fase-executar-etapa
 ```
 
 FASE implementa tudo automaticamente com:

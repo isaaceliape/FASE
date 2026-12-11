@@ -1,566 +1,106 @@
 <div align="center">
 
-# FASE. v5.1.0
+# FASE. v6.0.0
 
 ## Framework de Automação Sem Enrolação
 
-** Tradução brasileira do [get-shit-done](https://github.com/gsd-build/get-shit-done) para Claude Code, OpenCode, Gemini, Codex e Qwen Code.**
+**Comandos em português brasileiro sobre o [GSD Core](https://github.com/open-gsd/gsd-core).**
 
-Spec-driven development, context engineering e meta-prompting — agora em português brasileiro.
-
-[![Original](https://img.shields.io/badge/Original-get--shit--done-blue?style=for-the-badge&logo=github)](https://github.com/gsd-build/get-shit-done)
 [![npm version](https://img.shields.io/npm/v/fase-ai?style=for-the-badge&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/fase-ai)
-[![npm downloads](https://img.shields.io/npm/dm/fase-ai?style=for-the-badge&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/fase-ai)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
-<br>
 
-**Funciona no Mac e Linux. Node.js 20+**
+**Mac e Linux. Node.js 24+** (requisito do GSD Core)
 
-<br>
-
-> *"Chega de enrolação. Descreve o que quer e FASE acontecer."*
-
-**[ Visite a Landing Page](https://isaaceliape.github.io/FASE/)** — Conheça o projeto de forma visual
-
-**[ Documentação Completa](https://isaaceliape.github.io/FASE/docs/)** — Guias, referência e exemplos
-
-<br>
+**[Landing Page](https://isaaceliape.github.io/FASE/)** · **[Documentação](https://isaaceliape.github.io/FASE/docs/)**
 
 </div>
 
 ---
 
-## O Que É Isso?
+## O que é isso?
 
-O **FASE.** é a versão em português brasileiro do **Get Shit Done (GSD)** — um sistema de meta-prompting e context engineering que faz os assistentes de IA (Claude Code, OpenCode, Gemini, Codex, Qwen Code) funcionarem de verdade em projetos de software.
+A partir da v6.0.0, o FASE é uma **camada em português brasileiro sobre o GSD Core**:
+uma capability do GSD Core com comandos em português, fragmentos de prompt em
+pt-BR e `response_language` configurado para português. O motor — workflows,
+agentes e ferramentas — é o GSD Core, mantido upstream.
 
-Ele traz:
-- **Spec-driven development** — descreva o que quer, o AI constrói
-- **Context engineering avançado** — organize prompts para máximo proveito
-- **Meta-prompting** — direcione o AI com precisão
-- **Workflow estruturado** — 13 agentes especializados
-- **34 comandos** em português brasileiro para um fluxo contínuo
+Sendo honesto sobre os limites: os comandos, a conversa, as perguntas e os
+artefatos de planejamento são em português; os prompts internos dos agentes e
+nomes técnicos consolidados continuam em inglês. Não é mais um fork traduzido
+inteiro do antigo get-shit-done (arquivado upstream em junho de 2026).
 
-**Traduzimos:**
-- 13 agentes de prompt (pesquisadores, verificadores, planejadores, executores)
-- 34 comandos interativos
-- Documentação completa
-- Mensagens e outputs
-
-**Mantivemos em inglês:**
-- Termos técnicos consolidados (ex: "context window", "checkpoint", "hooks")
-- Comandos de terminal e código-fonte
-- Nomes de pacotes npm e APIs
-
-**Suportados agora:**
-- 6 provedores de IA: Claude Code, OpenCode, Gemini, Codex, GitHub Copilot, Qwen Code
-- ⌨ Navegação interativa com setas (↑↓) no menu
-- Opção de saída graceful do instalador
-
----
-
-## Instalação Rápida
-
-### Instalação Interativa (Recomendado)
+## Instalação
 
 ```bash
-npx fase-ai
+npx fase-ai            # Claude Code (padrão)
+npx fase-ai --opencode # OpenCode
+npx fase-ai --both     # os dois
+npx fase-ai --dry-run  # só mostra o que faria
 ```
 
-O instalador perguntará:
-1. **Runtime** — qual assistente você quer usar (Claude Code, OpenCode, Gemini, Codex, Qwen Code, ou todos)
-2. **Escopo** — local (apenas projeto atual)
+O instalador instala o GSD Core 1.24.0, instala a capability `fase`,
+reinstala o core para registrar as skills, disponibiliza os nomes exatos
+`/fase-*` e define `response_language` para português.
 
-### Instalação Direta por Runtime
+## Comandos
 
-```bash
-# Claude Code
-npx fase-ai --claude
+Os nomes primários usam o sufixo **`-etapa`** (como no pacote publicado até a
+v5.1.0). Os variantes **`-fase`** — por exemplo `/fase-planejar-fase` — são
+aliases documentados e também funcionam. São 34 comandos primários e 8 aliases.
 
-# OpenCode
-npx fase-ai --opencode
-
-# Gemini
-npx fase-ai --gemini
-
-# Codex
-npx fase-ai --codex
-
-# Qwen Code
-npx fase-ai --qwen
-
-# Todos os runtimes
-npx fase-ai --all
-```
-
-### Instalação via Dependência de Desenvolvimento (Recomendado para Times)
-
-Para projetos em equipe, instale FASE como dev dependency para garantir **versão consistente** entre todos os desenvolvedores:
-
-```bash
-# Instalar como dev dependency
-npm install --save-dev fase-ai@4.0.0
-
-# Ou com yarn
-yarn add --dev fase-ai@4.0.0
-
-# Ou com pnpm
-pnpm add --save-dev fase-ai@4.0.0
-```
-
-O FASE será instalado automaticamente via `postinstall` após o `npm install`. Para configurar quais runtimes instalar, crie `.fase-ai/config.json`:
-
-```json
-{
-"runtimes": ["claude", "opencode"],
-"auto_install": true
-}
-```
-
-**Benefícios:**
-- **Versão fixa** no `package.json` — todo time usa a mesma versão
-- **Funciona offline** após instalação inicial
-- **CI/CD friendly** — instalação automática no pipeline
-- **Sem conflitos** — cada projeto pode usar versão diferente
-
-### Verificar Instalação
-
-Após instalar, teste o comando de ajuda:
-
-```bash
-# Claude Code / OpenCode / Gemini / Qwen Code
-/fase-ajuda
-
-# Codex
-$fase-ajuda
-```
-
-Se vir a mensagem de boas-vindas, FASE foi instalado com sucesso!
-
-### Desinstalação
-
-```bash
-# Remove FASE do seu sistema
-npx fase-ai --uninstall
-```
-
-### Atualizar FASE
-
-```bash
-# Dentro do Claude Code / assistente
-/fase-atualizar
-```
-
-Ou via npx (sempre usa a versão mais recente):
-
-```bash
-npx fase-ai@latest
-```
-
-### Verificação Automática de Versão
-
-O FASE verifica automaticamente por atualizações em cada sessão:
-
-- **Hook em background**: Um hook `SessionStart` verifica silenciosamente se há novas versões no npm
-- **Notificação**: Quando há atualização disponível, você verá uma mensagem ao iniciar
-- **Prompt interativo**: O FASE pergunta se deseja atualizar automaticamente
-- **Statusline**: A versão disponível também aparece na statusline (` /fase:atualizar`)
-
-Para verificar manualmente:
-```bash
-node ./.claude/fase-ai/hooks/fase-check-update.js
-```
-
----
-
-## Exemplos de Uso
-
-Quer ver FASE em ação? Temos **3 exemplos reais** mostrando diferentes níveis de complexidade:
-
-### Iniciante: [CLI Pomodoro Timer](./examples/01-cli-pomodoro/)
-Construir uma ferramenta de linha de comando simples com FASE.
-
-### Intermediário: [Refatoração de Código Legacy](./examples/02-refactor-legacy/)
-Refatorar um script grande em partes menores e testáveis.
-
-### Avançado: [JWT Authentication Feature](./examples/03-full-feature/)
-Implementar uma feature completa com testes, documentação e múltiplas dependências.
-
-**[Explorar todos os exemplos →](./examples/)**
-
----
-
-## Em Ação
-
-Veja FASE em ação. Abaixo estão gravações de terminal mostrando workflows reais:
-
-### Instalação e Configuração
-
-```bash
-# Grave sua sessão de instalação
-asciinema rec assets/demo-install.cast
-
-# Depois incorpore no README como:
-# <asciinema-player src="assets/demo-install.cast"></asciinema-player>
-```
-
-### Workflow Completo: Da Ideia ao Deploy
-
-```bash
-# Grave uma sessão de workflow com estes passos:
-# 1. /fase-novo-projeto
-# 2. /fase-planejar-etapa 1
-# 3. /fase-executar-etapa 1
-# 4. /fase-validar-etapa 1
-
-asciinema rec assets/demo-workflow.cast
-```
-
-**Ferramentas para gravar seus próprios demos:**
-
-- **[asciinema](https://asciinema.org/)** — Gravações interativas, incorporáveis e compartilháveis
-```bash
-npm install -g asciinema
-asciinema rec my-recording.cast
-asciinema upload my-recording.cast
-```
-
-- **[termtosvg](https://github.com/nbedos/termtosvg)** — Gera animações SVG
-```bash
-pip install termtosvg
-termtosvg record my-recording.svg
-```
-
----
-
-## Novidades em v5.1.0
-
-### Error Handling Standardization (Issue #9)
-Padronização completa de tratamento de erros em toda a codebase:
-- Funções de biblioteca agora lançam erros tipados em vez de chamar `process.exit()`
-- Melhor testabilidade separando lançamento de erros no nível da biblioteca do encerramento no nível do CLI
-- 414/414 testes passando com 0 regressões
-
-### Agent Documentation Patterns
-- Anti-heredoc instruction adicionada a 10 agentes que escrevem arquivos
-- Hooks pattern documentation atualizado
-- Referências de agent corrigidas em todos os comandos
-
-### Arquitetura Melhorada
-- Sistema de erros tipado com 9 classes de erro especializadas
-- Logging unificado com pino
-- Integração de testes estruturada para todos os 6 provedores
-
----
+| Comando FASE | Delega para | Descrição |
+|---|---|---|
+| `/fase-ajuda` | `/gsd-help` | Mostra os comandos disponíveis e o guia de uso |
+| `/fase-novo-projeto` | `/gsd-new-project` | Inicializa um novo projeto com contexto profundo |
+| `/fase-novo-marco` | `/gsd-new-milestone` | Inicia um novo ciclo de marco (milestone) |
+| `/fase-completar-marco` | `/gsd-complete-milestone` | Arquiva o marco concluído e prepara a próxima versão |
+| `/fase-auditar-marco` | `/gsd-audit-milestone` | Audita a conclusão do marco contra a intenção original |
+| `/fase-planejar-etapa` | `/gsd-plan-phase` | Cria o plano detalhado de uma etapa (fase) | Alias: `/fase-planejar-fase`.
+| `/fase-executar-etapa` | `/gsd-execute-phase` | Executa todos os planos de uma etapa | Alias: `/fase-executar-fase`.
+| `/fase-discutir-etapa` | `/gsd-discuss-phase` | Reúne o contexto da etapa com perguntas antes de planejar | Alias: `/fase-discutir-fase`.
+| `/fase-pesquisar-etapa` | `/gsd-plan-phase` | Pesquisa e planeja uma etapa (sem equivalente direto; delega ao plan-phase) | Alias: `/fase-pesquisar-fase`.
+| `/fase-validar-etapa` | `/gsd-validate-phase` | Audita e preenche lacunas de validação de uma etapa concluída | Alias: `/fase-validar-fase`.
+| `/fase-adicionar-etapa` | `/gsd-phase` | Adiciona uma etapa ao roteiro (roadmap) | Alias: `/fase-adicionar-fase`.
+| `/fase-inserir-etapa` | `/gsd-phase` | Insere uma etapa em posição específica do roteiro | Alias: `/fase-inserir-fase`.
+| `/fase-remover-etapa` | `/gsd-phase` | Remove uma etapa do roteiro | Alias: `/fase-remover-fase`.
+| `/fase-listar-premissas` | `/gsd-discuss-phase` | Lista premissas da etapa (via discuss-phase) |
+| `/fase-planejar-lacunas` | `/gsd-plan-phase` | Identifica lacunas no planejamento (via plan-phase) |
+| `/fase-verificar-trabalho` | `/gsd-verify-work` | Valida o que foi construído com testes conversacionais (UAT) |
+| `/fase-checar-tarefas` | `/gsd-progress` | Verifica tarefas e progresso (via progress) |
+| `/fase-progresso` | `/gsd-progress` | Verifica o progresso e avança o fluxo |
+| `/fase-rapido` | `/gsd-quick` | Executa uma tarefa rápida com garantias do GSD |
+| `/fase-adicionar-tarefa` | `/gsd-capture` | Captura uma tarefa, ideia ou nota |
+| `/fase-adicionar-testes` | `/gsd-add-tests` | Gera testes para uma etapa concluída |
+| `/fase-mapear-codigo` | `/gsd-map-codebase` | Analisa o código com agentes mapeadores em paralelo |
+| `/fase-debug` | `/gsd-debug` | Depuração sistemática com estado persistente |
+| `/fase-pausar-trabalho` | `/gsd-pause-work` | Cria o handoff de contexto ao pausar o trabalho |
+| `/fase-retomar-trabalho` | `/gsd-resume-work` | Retoma o trabalho da sessão anterior com contexto |
+| `/fase-configuracoes` | `/gsd-settings` | Configura o fluxo e o perfil de modelo |
+| `/fase-definir-perfil` | `/gsd-profile-user` | Gera o perfil do desenvolvedor |
+| `/fase-atualizar` | `/gsd-update` | Atualiza o GSD para a versão mais recente |
+| `/fase-saude` | `/gsd-health` | Diagnostica a saúde do diretório de planejamento |
+| `/fase-limpar` | `/gsd-cleanup` | Arquiva diretórios de etapas de marcos concluídos |
+| `/fase-arquitetar` | `/gsd-explore` | Explora ideias e arquitetura (via explore; sem equivalente direto) |
+| `/fase-contexto` | `/gsd-progress` | Mostra o contexto e o estado atual (via progress) |
+| `/fase-verificar-instalacao` | `/gsd-health` | Verifica a instalação e a saúde do planejamento |
+| `/fase-reaplicar-patches` | `/gsd-undo` | Reaplica/reverte patches (via undo; sem equivalente direto) |
 
 ## Arquitetura
 
-FASE é organizado em **4 camadas principais**:
-
-### 1. **Agentes (12 especializados)**
-Cada agente tem um propósito específico no ciclo de desenvolvimento:
-
-- **Planejadores**: `fase-planejador`, `fase-roadmapper`
-- **Pesquisadores**: `fase-pesquisador-fase`, `fase-pesquisador-projeto`, `fase-sintetizador-pesquisa`
-- **Executores**: `fase-executor`, `fase-mapeador-codigo`
-- **Verificadores**: `fase-verificador`, `fase-verificador-plano`, `fase-verificador-integracao`
-- **Especialistas**: `fase-depurador`, `fase-auditor-nyquist`
-
-### 2. **Comandos (32 operacionais)**
-Organize em categorias por função (planejamento, pesquisa, execução, verificação, debug, utilitários)
-
-### 3. **Sistema de Hooks**
-Monitoramento de contexto para gerenciar estado e histórico automaticamente via integração nativa (settings.json)
-
-### 4. **Instalador Universal**
-Suporta múltiplos runtimes (Claude Code, OpenCode, Gemini, Codex, Qwen Code) com detecção automática
-
-## Por Que "FASE."?
-
-**FASE.** = **Framework de Automação Sem Enrolação**
-
-É um trocadilho com "fases de desenvolvimento" porque cada entrega é uma fase concluída, sem burocracia.
-
-A filosofia:
-- Sem teatro enterprise (reunião que podia ser email)
-- Sem burocracia desnecessária
-- Sem story points, sprint ceremonies, retrospectives
-- Só você, sua visão, e o assistente de IA construindo
-
----
-
-## Comandos Disponíveis
-
-FASE oferece **34 comandos em português brasileiro**, organizados por função:
-
-### Core / Inicialização
-```bash
-/fase-ajuda # Mostra ajuda completa
-/fase-novo-projeto # Inicializa novo projeto com FASE
-/fase-configuracoes # Abre painel de configurações
-```
-
-### Planning & Roadmapping
-```bash
-/fase-novo-marco # Cria novo milestone
-/fase-planejar-etapa # Detalha planejamento de uma fase
-/fase-adicionar-etapa # Adiciona fase ao roadmap
-/fase-inserir-etapa # Insere fase em posição específica
-/fase-remover-etapa # Remove fase do plano
-/fase-progresso # Mostra status de conclusão
-/fase-roadmapper # Cria roadmap visual (via agente)
-```
-
-### Research & Analysis
-```bash
-/fase-pesquisar-etapa # Pesquisa contexto para uma fase
-/fase-mapear-codigo # Mapeia codebase existente
-/fase-listar-premissas # Lista assunções da fase
-/fase-planejar-lacunas # Identifica gaps no plano
-```
-
-### Verification & Validation
-```bash
-/fase-verificar-trabalho # Valida código executado
-/fase-validar-etapa # Verifica completude de fase
-/fase-auditar-marco # Audita um milestone
-/fase-checar-tarefas # Revisa task list
-```
-
-### Execução e Desenvolvimento
-```bash
-/fase-executar-etapa # Executa uma fase completa
-/fase-rapido # Modo fast-track para tarefas simples
-/fase-adicionar-testes # Gera testes para código
-/fase-adicionar-tarefa # Adiciona task ao histórico
-```
-
-### Debug e Solução de Problemas
-```bash
-/fase-debug # Diagnostica problemas
-/fase-depurador # Invoca agente debugger (via agente)
-/fase-discutir-etapa # Abre discussão estruturada
-```
-
-### Manutenção e Administração
-```bash
-/fase-pausar-trabalho # Pausa execução
-/fase-retomar-trabalho # Continua de onde parou
-/fase-completar-marco # Marca milestone como concluído
-/fase-reaplicar-patches # Reaplica correções versionadas
-/fase-definir-perfil # Configura perfil de modelo/agente
-/fase-limpar # Remove arquivos temporários
-/fase-saude # Checkup de saúde do projeto
-/fase-atualizar # Atualiza FASE para versão latest
-/fase-verificar-instalacao # Verifica instalação e sugere correções
-```
-
-**→ Documentação completa:** [ COMANDOS.md](docs/COMANDOS.md)
-
----
-
-## Pra Quem É Isso?
-
-### Perfil Ideal
-- **Solo devs** que não querem fingir que são uma empresa de 50 pessoas
-- **Devs brasileiros** que preferem trabalhar em português
-- **Pessoas criativas** que querem construir coisas que *funcionam*
-- **Quem cansou** de descrever algo e receber respostas inconsistentes do AI
-
-### Casos de Uso
-Projetos pessoais com requisitos bem definidos
-MVPs que precisam ir para produção rápido
-Refatorações estruturadas de legacies
-Automation scripts e ferramentas internas
-Prototipagem rápida de ideias
-Aprendizado de novas tecnologias/linguagens
-
-### O Que FASE Não É
-Substituto para design de sistema em time
-Solução para requisitos vagos ou mal definidos
-Ferramenta para escrever documentação de produto
-Gerenciador de sprint/kanban (use Jira/Linear para isso)
-
----
-
-## Documentação Completa
-
-### Guias Essenciais
-- [ Guia do Usuário](docs/GUIA-DO-USUARIO.md) — Como usar FASE passo-a-passo
-- [ Todos os Comandos](docs/COMANDOS.md) — Referência completa com exemplos
-- [ System Hooks](docs/HOOKS.md) — Como adicionar automações
-
-### Para Contribuidores
-- [ Como Contribuir](CONTRIBUTING.md) — Instruções para contribuições
-- [ Path Standardization](docs/technical/COMMAND_PATHS.md) — Como comandos funcionam em diferentes runtimes
-- [ Testes](docs/TESTING.md) — Guia de testes, como rodar e contribuir
-- [ Resultados de Testes](TEST_RESULTS.md) — Últimos resultados de validação
-
-### Compilação e Desenvolvimento
-- **Build:** `npm run build` — Compila TypeScript e copia arquivos estáticos
-- **Teste:** `npm test` — Executa testes de casos extremos
-- **Teste Tudo:** `npm run test:all` — Executa todos os testes (legado + moderno)
-- **Estrutura:** `src/` (TypeScript) → `dist/` (compilado com static files)
-
-### GitHub Actions e CI/CD
-
-FASE possui um pipeline completo de CI/CD automatizado:
-
-#### **Testes Multi-Plataforma** (test-multi-platform.yml)
-- **Plataformas suportadas:** Linux (ubuntu-latest) e macOS (macos-latest)
-- **Versões Node.js:** 20 e 22 (total de 4 combinações)
-- **Testes:** Compilação, testes unitários e verificação de instalação
-- **Integração:** Testa instalação multi-provider (--claude, --opencode)
-- **Performance:** Matriz otimizada com 60% mais rápida que versões anteriores
-
-**Execução:** Automaticamente em cada push para `main` ou pull request
-
-#### **Publicação npm Inteligente** (publicar-npm.yml)
-- **Detecção de versão:** Compara `package.json` com registro npm
-- **Publicação condicional:** Só publica se versão mudou
-- **Git tags automáticos:** Cria `v{version}` automaticamente
-- **GitHub Releases:** Geradas automaticamente de `CHANGELOG.md`
-- **Sem erro em push sem versão:** Skip silencioso se versão não mudou
-
-**Como usar:**
-```bash
-# 1. Atualize versão em package.json
-echo '"version": "4.0.3"' > package.json
-
-# 2. Atualize CHANGELOG.md
-echo '## 4.0.3\n- New feature' >> CHANGELOG.md
-
-# 3. Commit e push
-git add package.json CHANGELOG.md
-git commit -m "chore: bump version 4.0.2 → 4.0.3"
-git push origin main
-
-# Workflow automaticamente:
-# Detecta mudança de versão
-# Publica no npm
-# Cria tag v4.0.3
-# Cria GitHub Release
-```
-
-#### **Outras Workflows**
-- **deploy-pages.yml:** Deploy de documentação para GitHub Pages
-- **track-adoption.yml:** Rastreamento de adoção e métricas
-
-**Documentação detalhada:** Ver [specs/PUBLICAR_NPM_WORKFLOW.md](specs/PUBLICAR_NPM_WORKFLOW.md)
-
-### Informações do Projeto
-- [ Histórico de Mudanças](CHANGELOG.md) — Todas as versões
-- [ Maintainers](docs/maintainers/MAINTAINERS.md) — Quem cuida do projeto
-
----
-
-## Recursos Principais
-
-### Spec-Driven Development
-Trabalhe com especificações claras e deixe o AI transformar em código funcional. Cada fase é uma entrega concreta.
-
-### Context Engineering
-FASE organiza automaticamente o contexto da sua sessão para que o AI sempre tenha as informações certas no local certo.
-
-### Ciclo de Vida Estruturado
-**Pesquisa → Planejamento → Execução → Verificação → Iteração**
-
-Cada etapa tem seu agente especializado.
-
-### Rastreamento de Estado
-Histórico automático de fases, tarefas e checkpoints. Retome trabalho de onde parou, semanas depois.
-
-### Extensível
-Crie seus próprios hooks e customize o comportamento via `settings.json` nativa.
-
-### Multi-Runtime
-Funciona com:
-- **Claude Code** (Anthropic)
-- **OpenCode** (OpenAI)
-- **Gemini Code** (Google)
-- **Codex** (Microsoft)
-
----
-
-## Créditos & Origem
-
-**FASE.** é uma **tradução comunitária em português brasileiro** do projeto original:
-
-- **Original:** [gsd-build/get-shit-done](https://github.com/gsd-build/get-shit-done) por TÂCHES
-- **Tradução & Manutenção:** Isaac Eliape
-- **Licença:** MIT (mesma do original)
-
-Sem o trabalho incrível da comunidade GSD, isso não existiria.
-
-**Compatibilidade com GSD:** FASE mantém total compatibilidade com GSD — todos os agents e comandos usam a mesma arquitetura subjacente, apenas traduzidos para português.
-
----
-
-## Como Contribuir
-
-Quer ajudar a traduzir ou melhorar o FASE.?
-
-1. **Fork** este repo
-2. **Traduza** um agent ou documento
-3. **Abra um PR** descrevendo o que mudou
-
-**Precisa de ajuda?** Abre uma issue no GitHub.
-
----
-
-## Quick Start
-
-1. **Instale FASE:**
-```bash
-npx fase-ai
-```
-
-2. **Abra seu IDE e inicie um novo projeto:**
-```bash
-/fase-novo-projeto
-```
-
-3. **Descreva o que quer construir:**
-- Use `/fase-planejar-etapa` para quebrar em fases
-- Cada fase é uma entrega concreta
-
-4. **Execute as fases:**
-```bash
-/fase-executar-etapa
-```
-
-5. **Verifique o trabalho:**
-```bash
-/fase-verificar-trabalho
-```
-
-Para mais detalhes, veja [ Guia do Usuário](docs/GUIA-DO-USUARIO.md).
-
----
-
-## Comunidade & Suporte
-
-### Reportar Issues
-- [Bugs](https://github.com/isaaceliape/FASE/issues/new?labels=bug)
-- [Sugestões](https://github.com/isaaceliape/FASE/issues/new?labels=enhancement)
-- [Traduções](https://github.com/isaaceliape/FASE/issues/new?labels=traducao)
-
-### Discussões
-- [Discussions no GitHub](https://github.com/isaaceliape/FASE/discussions)
-- Compartilhe workflows, dicas e best practices
-
----
-
-<div align="center">
-
-### Filosofia FASE
-
-**"Se você sabe claramente o que quer, isso VAI construir pra você. Sem burocracia, sem enrolação."**
-
----
-
-Feito com e para a comunidade brasileira de devs.
-
-[ Dê uma star se FASE foi útil!](https://github.com/isaaceliape/FASE)
-
-</div>
+- `overlay/` — a capability: `capability.json`, `mapping.json` (fonte da
+  verdade nome português → comando GSD), `skills/fase-*/SKILL.md` (42 skills:
+  34 primárias + 8 aliases), `fragments/*-pt-br.md` e o instalador
+  `bin/fase-ai.mjs`.
+- O pacote npm `fase-ai` é esse instalador. Os comandos `fase-ai` e `fase`
+  apontam para ele.
+- O código legado da v5 (`src/`, `dist/`, `agentes/`, `comandos/` etc.)
+  permanece no repositório como referência histórica, mas não faz mais parte
+  do pacote publicado nem é instalado.
+
+## Créditos
+
+- **Motor:** [GSD Core](https://github.com/open-gsd/gsd-core) (sucessor do get-shit-done)
+- **Camada em português e manutenção:** Isaac Eliape
+- **Licença:** MIT
+
+> "Chega de enrolação. Descreve o que quer e FASE acontecer."

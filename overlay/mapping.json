@@ -1,0 +1,240 @@
+[
+  {
+    "legacy": "ajuda",
+    "name": "fase-ajuda",
+    "alias": null,
+    "gsd": "gsd-help",
+    "description_pt": "Mostra os comandos disponíveis e o guia de uso"
+  },
+  {
+    "legacy": "novo-projeto",
+    "name": "fase-novo-projeto",
+    "alias": null,
+    "gsd": "gsd-new-project",
+    "description_pt": "Inicializa um novo projeto com contexto profundo"
+  },
+  {
+    "legacy": "novo-marco",
+    "name": "fase-novo-marco",
+    "alias": null,
+    "gsd": "gsd-new-milestone",
+    "description_pt": "Inicia um novo ciclo de marco (milestone)"
+  },
+  {
+    "legacy": "completar-marco",
+    "name": "fase-completar-marco",
+    "alias": null,
+    "gsd": "gsd-complete-milestone",
+    "description_pt": "Arquiva o marco concluído e prepara a próxima versão"
+  },
+  {
+    "legacy": "auditar-marco",
+    "name": "fase-auditar-marco",
+    "alias": null,
+    "gsd": "gsd-audit-milestone",
+    "description_pt": "Audita a conclusão do marco contra a intenção original"
+  },
+  {
+    "legacy": "planejar-etapa",
+    "name": "fase-planejar-etapa",
+    "alias": "fase-planejar-fase",
+    "gsd": "gsd-plan-phase",
+    "description_pt": "Cria o plano detalhado de uma etapa (fase)"
+  },
+  {
+    "legacy": "executar-etapa",
+    "name": "fase-executar-etapa",
+    "alias": "fase-executar-fase",
+    "gsd": "gsd-execute-phase",
+    "description_pt": "Executa todos os planos de uma etapa"
+  },
+  {
+    "legacy": "discutir-etapa",
+    "name": "fase-discutir-etapa",
+    "alias": "fase-discutir-fase",
+    "gsd": "gsd-discuss-phase",
+    "description_pt": "Reúne o contexto da etapa com perguntas antes de planejar"
+  },
+  {
+    "legacy": "pesquisar-etapa",
+    "name": "fase-pesquisar-etapa",
+    "alias": "fase-pesquisar-fase",
+    "gsd": "gsd-plan-phase",
+    "description_pt": "Pesquisa e planeja uma etapa (sem equivalente direto; delega ao plan-phase)"
+  },
+  {
+    "legacy": "validar-etapa",
+    "name": "fase-validar-etapa",
+    "alias": "fase-validar-fase",
+    "gsd": "gsd-validate-phase",
+    "description_pt": "Audita e preenche lacunas de validação de uma etapa concluída"
+  },
+  {
+    "legacy": "adicionar-etapa",
+    "name": "fase-adicionar-etapa",
+    "alias": "fase-adicionar-fase",
+    "gsd": "gsd-phase",
+    "description_pt": "Adiciona uma etapa ao roteiro (roadmap)"
+  },
+  {
+    "legacy": "inserir-etapa",
+    "name": "fase-inserir-etapa",
+    "alias": "fase-inserir-fase",
+    "gsd": "gsd-phase",
+    "description_pt": "Insere uma etapa em posição específica do roteiro"
+  },
+  {
+    "legacy": "remover-etapa",
+    "name": "fase-remover-etapa",
+    "alias": "fase-remover-fase",
+    "gsd": "gsd-phase",
+    "description_pt": "Remove uma etapa do roteiro"
+  },
+  {
+    "legacy": "listar-premissas",
+    "name": "fase-listar-premissas",
+    "alias": null,
+    "gsd": "gsd-discuss-phase",
+    "description_pt": "Lista premissas da etapa (via discuss-phase)"
+  },
+  {
+    "legacy": "planejar-lacunas",
+    "name": "fase-planejar-lacunas",
+    "alias": null,
+    "gsd": "gsd-plan-phase",
+    "description_pt": "Identifica lacunas no planejamento (via plan-phase)"
+  },
+  {
+    "legacy": "verificar-trabalho",
+    "name": "fase-verificar-trabalho",
+    "alias": null,
+    "gsd": "gsd-verify-work",
+    "description_pt": "Valida o que foi construído com testes conversacionais (UAT)"
+  },
+  {
+    "legacy": "checar-tarefas",
+    "name": "fase-checar-tarefas",
+    "alias": null,
+    "gsd": "gsd-progress",
+    "description_pt": "Verifica tarefas e progresso (via progress)"
+  },
+  {
+    "legacy": "progresso",
+    "name": "fase-progresso",
+    "alias": null,
+    "gsd": "gsd-progress",
+    "description_pt": "Verifica o progresso e avança o fluxo"
+  },
+  {
+    "legacy": "rapido",
+    "name": "fase-rapido",
+    "alias": null,
+    "gsd": "gsd-quick",
+    "description_pt": "Executa uma tarefa rápida com garantias do GSD"
+  },
+  {
+    "legacy": "adicionar-tarefa",
+    "name": "fase-adicionar-tarefa",
+    "alias": null,
+    "gsd": "gsd-capture",
+    "description_pt": "Captura uma tarefa, ideia ou nota"
+  },
+  {
+    "legacy": "adicionar-testes",
+    "name": "fase-adicionar-testes",
+    "alias": null,
+    "gsd": "gsd-add-tests",
+    "description_pt": "Gera testes para uma etapa concluída"
+  },
+  {
+    "legacy": "mapear-codigo",
+    "name": "fase-mapear-codigo",
+    "alias": null,
+    "gsd": "gsd-map-codebase",
+    "description_pt": "Analisa o código com agentes mapeadores em paralelo"
+  },
+  {
+    "legacy": "debug",
+    "name": "fase-debug",
+    "alias": null,
+    "gsd": "gsd-debug",
+    "description_pt": "Depuração sistemática com estado persistente"
+  },
+  {
+    "legacy": "pausar-trabalho",
+    "name": "fase-pausar-trabalho",
+    "alias": null,
+    "gsd": "gsd-pause-work",
+    "description_pt": "Cria o handoff de contexto ao pausar o trabalho"
+  },
+  {
+    "legacy": "retomar-trabalho",
+    "name": "fase-retomar-trabalho",
+    "alias": null,
+    "gsd": "gsd-resume-work",
+    "description_pt": "Retoma o trabalho da sessão anterior com contexto"
+  },
+  {
+    "legacy": "configuracoes",
+    "name": "fase-configuracoes",
+    "alias": null,
+    "gsd": "gsd-settings",
+    "description_pt": "Configura o fluxo e o perfil de modelo"
+  },
+  {
+    "legacy": "definir-perfil",
+    "name": "fase-definir-perfil",
+    "alias": null,
+    "gsd": "gsd-profile-user",
+    "description_pt": "Gera o perfil do desenvolvedor"
+  },
+  {
+    "legacy": "atualizar",
+    "name": "fase-atualizar",
+    "alias": null,
+    "gsd": "gsd-update",
+    "description_pt": "Atualiza o GSD para a versão mais recente"
+  },
+  {
+    "legacy": "saude",
+    "name": "fase-saude",
+    "alias": null,
+    "gsd": "gsd-health",
+    "description_pt": "Diagnostica a saúde do diretório de planejamento"
+  },
+  {
+    "legacy": "limpar",
+    "name": "fase-limpar",
+    "alias": null,
+    "gsd": "gsd-cleanup",
+    "description_pt": "Arquiva diretórios de etapas de marcos concluídos"
+  },
+  {
+    "legacy": "arquitetar",
+    "name": "fase-arquitetar",
+    "alias": null,
+    "gsd": "gsd-explore",
+    "description_pt": "Explora ideias e arquitetura (via explore; sem equivalente direto)"
+  },
+  {
+    "legacy": "contexto",
+    "name": "fase-contexto",
+    "alias": null,
+    "gsd": "gsd-progress",
+    "description_pt": "Mostra o contexto e o estado atual (via progress)"
+  },
+  {
+    "legacy": "verificar-instalacao",
+    "name": "fase-verificar-instalacao",
+    "alias": null,
+    "gsd": "gsd-health",
+    "description_pt": "Verifica a instalação e a saúde do planejamento"
+  },
+  {
+    "legacy": "reaplicar-patches",
+    "name": "fase-reaplicar-patches",
+    "alias": null,
+    "gsd": "gsd-undo",
+    "description_pt": "Reaplica/reverte patches (via undo; sem equivalente direto)"
+  }
+]

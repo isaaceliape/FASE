@@ -1,5 +1,7 @@
 # <i class="fa fa-wrench"></i> Comandos do FASE
 
+> **Nomes primários:** sufixo `-etapa` (ex.: `/fase-planejar-etapa`). As variantes `-fase` (ex.: `/fase-planejar-fase`) são aliases e também funcionam. A partir da v6.0.0, os comandos delegam para os workflows do GSD Core.
+
 > **Versão**: 4.0.0 ✅ | Última atualização: 2026-04-20
 
 **34 comandos em português brasileiro para Claude Code.**
@@ -53,7 +55,7 @@ Inicia um novo projeto FASE no diretório atual.
 
 ---
 
-### `/fase-planejar-fase`
+### `/fase-planejar-etapa`
 
 Cria um plano detalhado para uma fase específica.
 
@@ -65,12 +67,12 @@ Cria um plano detalhado para uma fase específica.
 
 **Exemplo:**
 ```bash
-/fase-planejar-fase "Implementar login com email/senha"
+/fase-planejar-etapa "Implementar login com email/senha"
 ```
 
 ---
 
-### `/fase-executar-fase`
+### `/fase-executar-etapa`
 
 Executa o plano de uma fase, tarefa por tarefa.
 
@@ -82,7 +84,7 @@ Executa o plano de uma fase, tarefa por tarefa.
 
 **Exemplo:**
 ```bash
-/fase-executar-fase "fase-1"
+/fase-executar-etapa "fase-1"
 ```
 
 ---
@@ -124,7 +126,7 @@ Cria um novo marco (milestone) no roadmap.
 
 ---
 
-### `/fase-adicionar-fase`
+### `/fase-adicionar-etapa`
 
 Adiciona uma nova fase ao projeto.
 
@@ -135,12 +137,12 @@ Adiciona uma nova fase ao projeto.
 
 **Exemplo:**
 ```bash
-/fase-adicionar-fase "Autenticação de usuários"
+/fase-adicionar-etapa "Autenticação de usuários"
 ```
 
 ---
 
-### `/fase-inserir-fase`
+### `/fase-inserir-etapa`
 
 Insere uma fase em uma posição específica (entre outras fases).
 
@@ -151,12 +153,12 @@ Insere uma fase em uma posição específica (entre outras fases).
 
 **Exemplo:**
 ```bash
-/fase-inserir-fase "Validação de inputs" --depois "fase-2"
+/fase-inserir-etapa "Validação de inputs" --depois "fase-2"
 ```
 
 ---
 
-### `/fase-remover-fase`
+### `/fase-remover-etapa`
 
 Remove uma fase do projeto.
 
@@ -167,7 +169,7 @@ Remove uma fase do projeto.
 
 **Exemplo:**
 ```bash
-/fase-remover-fase "fase-3"
+/fase-remover-etapa "fase-3"
 ```
 
 ---
@@ -224,7 +226,7 @@ Mostra o progresso atual do projeto.
 
 Comandos para pesquisar e mapear o projeto.
 
-### `/fase-pesquisar-fase`
+### `/fase-pesquisar-etapa`
 
 Realiza pesquisa para embasar uma fase.
 
@@ -236,7 +238,7 @@ Realiza pesquisa para embasar uma fase.
 
 **Exemplo:**
 ```bash
-/fase-pesquisar-fase "Implementar WebSockets para chat em tempo real"
+/fase-pesquisar-etapa "Implementar WebSockets para chat em tempo real"
 ```
 
 ---
@@ -301,7 +303,7 @@ Verifica se o trabalho foi feito corretamente.
 
 ---
 
-### `/fase-validar-fase`
+### `/fase-validar-etapa`
 
 Valida que uma fase está completa e pronta.
 
@@ -313,7 +315,7 @@ Valida que uma fase está completa e pronta.
 
 **Exemplo:**
 ```bash
-/fase-validar-fase "fase-1"
+/fase-validar-etapa "fase-1"
 ```
 
 ---
@@ -409,7 +411,7 @@ Adiciona testes para uma funcionalidade.
 
 Comandos para discussão e conclusão.
 
-### `/fase-discutir-fase`
+### `/fase-discutir-etapa`
 
 Inicia discussão sobre uma fase.
 
@@ -421,7 +423,7 @@ Inicia discussão sobre uma fase.
 
 **Exemplo:**
 ```bash
-/fase-discutir-fase "Autenticação: JWT vs Session"
+/fase-discutir-etapa "Autenticação: JWT vs Session"
 ```
 
 ---

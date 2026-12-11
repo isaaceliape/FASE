@@ -424,7 +424,7 @@ i[class*="fa"] {
 <pre><code class="language-bash">/fase-novo-projeto &quot;Sistema de autenticação JWT&quot;
 </code></pre>
 <hr>
-<h3><code>/fase-planejar-fase</code></h3>
+<h3><code>/fase-planejar-etapa</code></h3>
 <p>Cria um plano detalhado para uma fase específica.</p>
 <p><strong>O que faz:</strong></p>
 <ul>
@@ -434,10 +434,10 @@ i[class*="fa"] {
 <li>Estima complexidade</li>
 </ul>
 <p><strong>Exemplo:</strong></p>
-<pre><code class="language-bash">/fase-planejar-fase &quot;Implementar login com email/senha&quot;
+<pre><code class="language-bash">/fase-planejar-etapa &quot;Implementar login com email/senha&quot;
 </code></pre>
 <hr>
-<h3><code>/fase-executar-fase</code></h3>
+<h3><code>/fase-executar-etapa</code></h3>
 <p>Executa o plano de uma fase, tarefa por tarefa.</p>
 <p><strong>O que faz:</strong></p>
 <ul>
@@ -447,7 +447,7 @@ i[class*="fa"] {
 <li>Pausa em checkpoints quando necessário</li>
 </ul>
 <p><strong>Exemplo:</strong></p>
-<pre><code class="language-bash">/fase-executar-fase &quot;fase-1&quot;
+<pre><code class="language-bash">/fase-executar-etapa &quot;fase-1&quot;
 </code></pre>
 <hr>
 <h3><code>/fase-configuracoes</code></h3>
@@ -477,7 +477,7 @@ i[class*="fa"] {
 <pre><code class="language-bash">/fase-novo-marco &quot;MVP funcional até sexta&quot;
 </code></pre>
 <hr>
-<h3><code>/fase-adicionar-fase</code></h3>
+<h3><code>/fase-adicionar-etapa</code></h3>
 <p>Adiciona uma nova fase ao projeto.</p>
 <p><strong>O que faz:</strong></p>
 <ul>
@@ -486,10 +486,10 @@ i[class*="fa"] {
 <li>Linka com marco relevante</li>
 </ul>
 <p><strong>Exemplo:</strong></p>
-<pre><code class="language-bash">/fase-adicionar-fase &quot;Autenticação de usuários&quot;
+<pre><code class="language-bash">/fase-adicionar-etapa &quot;Autenticação de usuários&quot;
 </code></pre>
 <hr>
-<h3><code>/fase-inserir-fase</code></h3>
+<h3><code>/fase-inserir-etapa</code></h3>
 <p>Insere uma fase em uma posição específica (entre outras fases).</p>
 <p><strong>O que faz:</strong></p>
 <ul>
@@ -498,10 +498,10 @@ i[class*="fa"] {
 <li>Ajusta dependências</li>
 </ul>
 <p><strong>Exemplo:</strong></p>
-<pre><code class="language-bash">/fase-inserir-fase &quot;Validação de inputs&quot; --depois &quot;fase-2&quot;
+<pre><code class="language-bash">/fase-inserir-etapa &quot;Validação de inputs&quot; --depois &quot;fase-2&quot;
 </code></pre>
 <hr>
-<h3><code>/fase-remover-fase</code></h3>
+<h3><code>/fase-remover-etapa</code></h3>
 <p>Remove uma fase do projeto.</p>
 <p><strong>O que faz:</strong></p>
 <ul>
@@ -510,7 +510,7 @@ i[class*="fa"] {
 <li>Arquiva plano da fase removida</li>
 </ul>
 <p><strong>Exemplo:</strong></p>
-<pre><code class="language-bash">/fase-remover-fase &quot;fase-3&quot;
+<pre><code class="language-bash">/fase-remover-etapa &quot;fase-3&quot;
 </code></pre>
 <hr>
 <h3><code>/fase-pausar-trabalho</code></h3>
@@ -551,7 +551,7 @@ i[class*="fa"] {
 <hr>
 <h2>Pesquisa</h2>
 <p>Comandos para pesquisar e mapear o projeto.</p>
-<h3><code>/fase-pesquisar-fase</code></h3>
+<h3><code>/fase-pesquisar-etapa</code></h3>
 <p>Realiza pesquisa para embasar uma fase.</p>
 <p><strong>O que faz:</strong></p>
 <ul>
@@ -561,7 +561,7 @@ i[class*="fa"] {
 <li>Cria documento de pesquisa</li>
 </ul>
 <p><strong>Exemplo:</strong></p>
-<pre><code class="language-bash">/fase-pesquisar-fase &quot;Implementar WebSockets para chat em tempo real&quot;
+<pre><code class="language-bash">/fase-pesquisar-etapa &quot;Implementar WebSockets para chat em tempo real&quot;
 </code></pre>
 <hr>
 <h3><code>/fase-mapear-codigo</code></h3>
@@ -611,7 +611,7 @@ i[class*="fa"] {
 <pre><code class="language-bash">/fase-verificar-trabalho &quot;fase-1&quot;
 </code></pre>
 <hr>
-<h3><code>/fase-validar-fase</code></h3>
+<h3><code>/fase-validar-etapa</code></h3>
 <p>Valida que uma fase está completa e pronta.</p>
 <p><strong>O que faz:</strong></p>
 <ul>
@@ -621,7 +621,7 @@ i[class*="fa"] {
 <li>Aprova para próximo passo</li>
 </ul>
 <p><strong>Exemplo:</strong></p>
-<pre><code class="language-bash">/fase-validar-fase &quot;fase-1&quot;
+<pre><code class="language-bash">/fase-validar-etapa &quot;fase-1&quot;
 </code></pre>
 <hr>
 <h3><code>/fase-auditar-marco</code></h3>
@@ -691,7 +691,7 @@ i[class*="fa"] {
 <hr>
 <h2>Discussão</h2>
 <p>Comandos para discussão e conclusão.</p>
-<h3><code>/fase-discutir-fase</code></h3>
+<h3><code>/fase-discutir-etapa</code></h3>
 <p>Inicia discussão sobre uma fase.</p>
 <p><strong>O que faz:</strong></p>
 <ul>
@@ -701,7 +701,7 @@ i[class*="fa"] {
 <li>Prepara para decisão humana</li>
 </ul>
 <p><strong>Exemplo:</strong></p>
-<pre><code class="language-bash">/fase-discutir-fase &quot;Autenticação: JWT vs Session&quot;
+<pre><code class="language-bash">/fase-discutir-etapa &quot;Autenticação: JWT vs Session&quot;
 </code></pre>
 <hr>
 <h3><code>/fase-completar-marco</code></h3>
