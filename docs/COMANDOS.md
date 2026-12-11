@@ -2,7 +2,7 @@
 
 > **Nomes primários:** sufixo `-etapa` (ex.: `/fase-planejar-etapa`). As variantes `-fase` (ex.: `/fase-planejar-fase`) são aliases e também funcionam. A partir da v6.0.0, os comandos delegam para os workflows do GSD Core.
 
-> **Versão**: 4.0.0 ✅ | Última atualização: 2026-04-20
+> **Versão**: 6.0.0 ✅ | Última atualização: 2026-04-20
 
 **34 comandos em português brasileiro para Claude Code.**
 
@@ -612,7 +612,7 @@ Define o perfil de modelo a ser usado.
 
 **Problemas com algum comando?**
 
-- 📖 [Guia do Usuário](guia-do-usuario.html)
+- 📖 [Guia do Usuário](GUIA-DO-USUARIO.html)
 - 🐛 [Reportar bug](https://github.com/isaaceliape/FASE/issues)
 
 ---
