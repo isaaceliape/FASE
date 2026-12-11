@@ -15,10 +15,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       
-      - name: Setup Node.js 20
+      - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
       
       - name: Install dependencies
@@ -50,7 +50,7 @@ jobs:
     needs: [lint]
     strategy:
       matrix:
-        node: [20, 22]
+        node: [24]
     
     steps:
       - name: Checkout
@@ -98,12 +98,12 @@ jobs:
         run: npm test
       
       - name: Generate coverage report
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.node == '20'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.node == '24'
         run: npm run test:coverage
         continue-on-error: true
       
       - name: Upload coverage artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.node == '20'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.node == '24'
         uses: actions/upload-artifact@v4
         with:
           name: coverage-report
@@ -128,7 +128,7 @@ jobs:
     needs: [lint]
     strategy:
       matrix:
-        node: [20, 22]
+        node: [24]
     
     steps:
       - name: Checkout
@@ -201,7 +201,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
       
       - name: Install dependencies
@@ -268,10 +268,10 @@ jobs:
           echo "" >> test-report.md
           echo "### Results Summary" >> test-report.md
           echo "" >> test-report.md
-          echo "| Platform | Node 20 | Node 22 |" >> test-report.md
+          echo "| Platform | Node 24 |" >> test-report.md
           echo "|----------|---------|---------|" >> test-report.md
-          echo "| Linux    | ${{ needs.test-linux.result }} | ${{ needs.test-linux.result }} |" >> test-report.md
-          echo "| macOS    | ${{ needs.test-macos.result }} | ${{ needs.test-macos.result }} |" >> test-report.md
+          echo "| Linux    | ${{ needs.test-linux.result }} |" >> test-report.md
+          echo "| macOS    | ${{ needs.test-macos.result }} |" >> test-report.md
           echo "" >> test-report.md
           echo "### Integration Tests" >> test-report.md
           echo "Status: ${{ needs.integration-test.result }}" >> test-report.md

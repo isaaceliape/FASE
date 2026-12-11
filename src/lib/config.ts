@@ -184,7 +184,9 @@ export function cmdConfigEnsureSection(cwd: string, raw: boolean): void {
     return;
   }
 
-  const hasBraveSearch = !!process.env['BRAVE_API_KEY'];
+  const hasBraveSearch =
+    !!process.env['BRAVE_API_KEY'] ||
+    fs.existsSync(path.join(os.homedir(), '.gsd', 'brave_api_key'));
   let userDefaults: Record<string, unknown> = {};
   const defaultsPath = path.join(os.homedir(), '.gsd', 'defaults.json');
   try {

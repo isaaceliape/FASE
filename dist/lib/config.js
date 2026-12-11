@@ -151,7 +151,8 @@ export function cmdConfigEnsureSection(cwd, raw) {
         output({ created: false, reason: 'already_exists' }, raw, 'exists');
         return;
     }
-    const hasBraveSearch = !!process.env['BRAVE_API_KEY'];
+    const hasBraveSearch = !!process.env['BRAVE_API_KEY'] ||
+        fs.existsSync(path.join(os.homedir(), '.gsd', 'brave_api_key'));
     let userDefaults = {};
     const defaultsPath = path.join(os.homedir(), '.gsd', 'defaults.json');
     try {
